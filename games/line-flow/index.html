@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#070b14">
+<meta name="description" content="컨베이어 라인의 병목을 찾아 업그레이드하고 목표 생산량을 달성하는 원터치 라인 퍼즐">
+<title>LINE FLOW · 공정 병목 탈출 퍼즐</title>
+<link rel="canonical" href="https://juyongpark0330.github.io/games/line-flow/">
+<meta name="google-adsense-account" content="ca-pub-4320194362581074">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GAME HUB · @Marin78826">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="LINE FLOW — 공정 병목 탈출 퍼즐 | 게임 허브">
+<meta property="og:description" content="컨베이어 라인의 병목을 찾아 업그레이드하고 제한 시간 안에 목표 생산량을 달성하는 원터치 라인 퍼즐. 설치 없이 브라우저에서 바로 플레이.">
+<meta property="og:url" content="https://juyongpark0330.github.io/games/line-flow/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LINE FLOW — 공정 병목 탈출 퍼즐 | 게임 허브">
+<meta name="twitter:description" content="컨베이어 라인의 병목을 찾아 업그레이드하고 제한 시간 안에 목표 생산량을 달성하는 원터치 라인 퍼즐. 설치 없이 브라우저에서 바로 플레이.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4320194362581074" crossorigin="anonymous"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2343e0c8'/%3E%3Cpath d='M11 8.5l13 7.5-13 7.5z' fill='%23071017'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"LINE FLOW","alternateName":"공정 병목 탈출 퍼즐","url":"https://juyongpark0330.github.io/games/line-flow/","description":"컨베이어 라인의 병목을 찾아 업그레이드하고 제한 시간 안에 목표 생산량을 달성하는 원터치 라인 퍼즐. 설치 없이 브라우저에서 바로 플레이.","applicationCategory":"PuzzleGame","operatingSystem":"Any (browser)","genre":"Puzzle","inLanguage":"ko","isFamilyFriendly":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"author":{"@type":"Person","name":"@Marin78826"},"isPartOf":{"@type":"CollectionPage","name":"게임 허브","url":"https://juyongpark0330.github.io/games/"}}
+</script>
+<style>
+:root{
+  --bg:#070b14; --card:#121c2e; --line:#25344f;
+  --txt:#e8eefb; --dim:#8fa2c0;
+  --cyan:#43e0c8; --amber:#ffb43a; --red:#ff5f5f; --violet:#9b8cff; --mint:#6ef2c0; --blue:#5cb8e6;
+  --spd:1;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;padding:0;overflow:hidden;background:var(--bg);color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;user-select:none;touch-action:manipulation;
+  font-variant-numeric:tabular-nums}
+body{display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(900px 520px at 50% -6%,#16233c 0%,#0a1120 48%,#06090f 100%)}
+#game{position:relative;width:100%;max-width:440px;height:100%;max-height:100dvh;
+  display:flex;flex-direction:column;gap:6px;padding:8px;overflow:hidden}
+@media (min-width:640px){
+  #game{height:min(800px,96vh);max-width:520px;border-radius:24px;padding:12px;gap:8px;
+    background:linear-gradient(180deg,#0e1729 0%,#0a111d 100%);
+    border:1px solid #1d2b45;box-shadow:0 30px 80px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.04)}
+}
+
+/* ---------- HUD ---------- */
+#hud{display:flex;flex-direction:column;gap:5px;flex:0 0 auto}
+.hrow{display:flex;align-items:center;gap:5px}
+.chip{display:flex;align-items:center;gap:4px;height:29px;padding:0 8px;border-radius:9px;
+  background:linear-gradient(180deg,#152238,#101a2b);border:1px solid #22314b;
+  font-size:11px;font-weight:700;color:#c7d6ee;letter-spacing:.2px;white-space:nowrap}
+.chip .k{font-size:8.5px;font-weight:700;color:#5f7695;letter-spacing:.8px}
+.chip b{font-size:13px;color:#fff}
+#cStage{color:#9fd8ff}
+#cGoal{margin-left:auto}
+#cGoal b{color:var(--cyan)}
+#cGoal .sep{color:#3d4f6b;font-size:11px}
+#cTime{min-width:66px;justify-content:center;color:#ffd166;background:linear-gradient(180deg,#221c10,#141a27);
+  border-color:#3a3221}
+#cTime.low{color:#ff6b6b;border-color:#4a2029;animation:lowp .7s infinite}
+@keyframes lowp{50%{background:linear-gradient(180deg,#3a1a1a,#1a1220)}}
+#cCoin{color:#ffd166}
+#cDef{color:#ff9a9a}
+#cDef i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#2c3a52;margin-left:2px}
+#cDef i.on{background:var(--red);box-shadow:0 0 6px rgba(255,95,95,.8)}
+.tb{margin-left:auto;display:flex;gap:4px}
+.tog{height:29px;min-width:34px;padding:0 8px;border-radius:9px;border:1px solid #22314b;
+  background:linear-gradient(180deg,#152238,#101a2b);color:#c7d6ee;font-size:12px;font-weight:800;
+  font-family:inherit;cursor:pointer;display:grid;place-items:center;transition:transform .1s,border-color .15s}
+.tog:active{transform:scale(.93)}
+.tog.on{border-color:rgba(67,224,200,.55);color:#8ff5e4;background:linear-gradient(180deg,#12333a,#0f2230)}
+.tog.off{color:#5d7090}
+#timebar{height:3px;border-radius:2px;background:#101a2b;overflow:hidden;border:1px solid #1a2740}
+#timebar i{display:block;height:100%;width:100%;transform-origin:left;
+  background:linear-gradient(90deg,#43e0c8,#5cb8e6);transition:transform .12s linear}
+#timebar.low i{background:linear-gradient(90deg,#ff5f5f,#ffb43a)}
+
+/* ---------- FIELD ---------- */
+#fieldwrap{flex:1 1 auto;min-height:0;position:relative}
+#field{position:absolute;inset:0;border-radius:16px;overflow:hidden;
+  background:linear-gradient(180deg,#0c1424 0%,#0a1120 55%,#080e19 100%);
+  border:1px solid #1b2942;
+  box-shadow:inset 0 14px 34px rgba(0,0,0,.55),inset 0 -14px 34px rgba(0,0,0,.45)}
+#field::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(67,224,200,.045) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(67,224,200,.045) 1px,transparent 1px);
+  background-size:24px 24px;opacity:.55}
+#field.shake{animation:shk .28s}
+@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}50%{transform:translateX(3px)}75%{transform:translateX(-2px)}}
+
+#track{position:absolute;top:0;bottom:0;width:40px;transform:translateX(-50%);
+  background:linear-gradient(90deg,#0a1220,#15233c 50%,#0a1220);
+  border-left:1px solid #1c2a42;border-right:1px solid #1c2a42;z-index:1}
+#track::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;
+  background:repeating-linear-gradient(180deg,rgba(67,224,200,.55) 0 6px,rgba(0,0,0,0) 6px 18px);
+  opacity:.45;animation:belt calc(1.15s / var(--spd)) linear infinite}
+@keyframes belt{from{background-position:0 0}to{background-position:0 18px}}
+#railTop,#railBot{position:absolute;left:50%;transform:translateX(-50%);z-index:2;
+  width:28px;height:6px;border-radius:3px;background:#1b2b45;border:1px solid #2a3d5c}
+
+#stations{position:absolute;inset:0;z-index:3}
+#parts{position:absolute;inset:0;z-index:6;pointer-events:none}
+#fx{position:absolute;inset:0;z-index:8;pointer-events:none;overflow:hidden}
+
+.station{position:absolute;border-radius:14px;padding:9px 11px;display:flex;flex-direction:column;gap:5px;justify-content:space-between;
+  background:linear-gradient(180deg,#16233a 0%,#101a2c 100%);
+  border:1px solid #24334f;box-shadow:0 6px 16px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.045);
+  cursor:pointer;transition:border-color .16s,box-shadow .16s;overflow:hidden}
+.stub{position:absolute;height:3px;border-radius:2px;z-index:2;
+  background:linear-gradient(90deg,#1e3049,#2c4162);box-shadow:0 0 6px rgba(67,224,200,.08)}
+.station .sh{display:flex;align-items:center;gap:7px;height:22px;flex:0 0 auto}
+.badge{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:800;
+  background:linear-gradient(180deg,#23375a,#182842);color:#a8d8ff;border:1px solid #2f466b;flex:0 0 auto}
+.sname{font-size:14px;font-weight:800;color:#d3dff2;letter-spacing:.2px;white-space:nowrap}
+.smeta{margin-left:auto;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.tm{font-size:12.5px;font-weight:800;color:#93a7c4;transition:color .15s}
+.tm.slow{color:#ffc25c}
+.tm.fast{color:#7fe6d6}
+.btag{font-size:10px;font-weight:800;padding:0 6px;height:17px;line-height:17px;border-radius:5px;
+  background:rgba(255,180,58,.16);color:#ffc25c;border:1px solid rgba(255,180,58,.35);display:none}
+.station.bneck .btag{display:block}
+.station.bneck{border-color:rgba(255,180,58,.5)}
+.station.sel{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan),0 0 20px rgba(67,224,200,.22),0 6px 16px rgba(0,0,0,.45)}
+.station.sel.crit{border-color:#ff5f5f}
+.station.sel.warn{border-color:#ffb43a}
+.station.sel .badge{background:linear-gradient(180deg,#1d4a48,#123a3a);color:#8ff5e4;border-color:#2a6b66}
+.led{width:9px;height:9px;border-radius:50%;background:#2b3c58;flex:0 0 auto;transition:background .2s}
+.station.run .led{background:var(--cyan);box-shadow:0 0 7px rgba(67,224,200,.85)}
+.station.warn .led{background:var(--amber);box-shadow:0 0 8px rgba(255,180,58,.9);animation:blink .5s steps(2,end) infinite}
+.station.crit .led{background:var(--red);box-shadow:0 0 10px rgba(255,95,95,.95);animation:blink .26s steps(2,end) infinite}
+@keyframes blink{50%{opacity:.2}}
+.station.crit{border-color:#8d3038;animation:critB .5s steps(2,end) infinite}
+@keyframes critB{50%{border-color:#ff5f5f;box-shadow:0 0 0 1px rgba(255,95,95,.55),0 0 22px rgba(255,95,95,.18)}}
+.station.warn{border-color:#7a5e22}
+.station.down{border-color:#4b3a5f;background:linear-gradient(180deg,#231a30,#161222)}
+.station.down .sname{color:#c0a8e0}
+.station.rush{animation:rushA .45s ease-out}
+@keyframes rushA{0%{box-shadow:0 0 0 0 rgba(67,224,200,.55),0 0 26px rgba(67,224,200,.35)}
+  100%{box-shadow:0 0 0 10px rgba(67,224,200,0),0 6px 16px rgba(0,0,0,.4)}}
+.lanes{height:26px;display:flex;flex-direction:column;justify-content:center;gap:4px;flex:0 0 auto}
+.lanes.two{height:28px}
+.lane{position:relative;height:26px;border-radius:7px;background:linear-gradient(180deg,#080f1c,#0c1626);
+  border:1px solid #1b2941;overflow:hidden;flex:0 0 auto}
+.lanes.two .lane{height:13px;border-radius:5px}
+.lane i{position:absolute;left:0;top:0;bottom:0;width:0%;border-radius:6px;
+  background:linear-gradient(90deg,#1e63d8,#2fbfae);transition:width .08s linear}
+.lane .pt{position:absolute;top:50%;left:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:3px;
+  background:#dff6ff;box-shadow:0 0 10px rgba(140,230,255,.95);opacity:0;z-index:2}
+.lane.has .pt{opacity:1}
+.lane .pt.ty1{background:#ffe1a0;box-shadow:0 0 10px rgba(255,190,90,.95);border-radius:2px}
+.lane .pt.ty2{background:#b8ffe6;box-shadow:0 0 10px rgba(110,242,192,.95)}
+.lane.done{border-color:rgba(67,224,200,.55)}
+.lane.done i{background:linear-gradient(90deg,#2fbfae,#b6fff3);box-shadow:0 0 12px rgba(67,224,200,.55)}
+.lane.done .pt{background:#eafffb}
+.lane.w{background:linear-gradient(180deg,#1a1018,#221019);border-color:#5a2630}
+.lane.w i{background:linear-gradient(90deg,#8a3a3a,#ff8a5f)}
+.foot{display:flex;align-items:center;gap:9px;height:11px;flex:0 0 auto;overflow:hidden}
+.foot b{display:flex;align-items:center;gap:3px;font-size:8.5px;font-weight:700;color:#4f6285;letter-spacing:.3px}
+.foot b i{width:5px;height:5px;border-radius:50%;background:#22314b;display:block}
+.foot b i.on{background:#43e0c8;box-shadow:0 0 5px rgba(67,224,200,.7)}
+.foot b.bufv i.on{background:#8fa2c0;box-shadow:none}
+.foot b.pv{margin-left:auto;color:#c9b8ff;font-size:8.5px;letter-spacing:.2px;visibility:hidden}
+.foot b.pv.on{visibility:visible}
+.buf{display:flex;align-items:center;gap:5px;height:20px;flex:0 0 auto;overflow:hidden}
+.buf .lbl{font-size:9.5px;font-weight:800;color:#4f6285;letter-spacing:.8px;margin-right:1px;flex:0 0 auto}
+.slot{width:15px;height:15px;border-radius:4px;border:1px solid #24334f;background:#0b1424;flex:0 0 auto;
+  transition:background .12s,box-shadow .12s}
+.slot.on0{background:radial-gradient(circle at 35% 30%,#cdefff,#5cb8e6);border-color:#8fd8ff}
+.slot.on1{background:linear-gradient(160deg,#ffd98a,#e09a2b);border-color:#ffc25c;border-radius:2px}
+.slot.on2{background:linear-gradient(160deg,#9cf7d5,#2fc79a);border-color:#6ef2c0;border-radius:2px}
+.slot.pend{opacity:.55}
+.repair{position:absolute;inset:0;display:none;place-items:center;gap:5px;
+  background:rgba(20,12,30,.74);border-radius:14px;font-size:12px;font-weight:800;color:#ffd166;z-index:2}
+.station.down .repair{display:grid}
+.repair b{font-size:15px;animation:blink .6s infinite}
+
+.part{position:absolute;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;z-index:6;will-change:transform}
+.part .b{width:100%;height:100%;box-shadow:0 2px 6px rgba(0,0,0,.5),0 0 10px rgba(0,0,0,.35)}
+.part.t0 .b{border-radius:50%;background:radial-gradient(circle at 34% 30%,#d9f4ff,#5cb8e6 68%,#2f7fa8)}
+.part.t1 .b{border-radius:4px;background:linear-gradient(160deg,#ffe1a0,#e09a2b 70%,#b8781a)}
+.part.t2 .b{border-radius:0;clip-path:polygon(50% 0,100% 26%,100% 74%,50% 100%,0 74%,0 26%);
+  background:linear-gradient(160deg,#b8ffe6,#2fc79a 70%,#1e9c78)}
+
+/* ---------- TOAST ---------- */
+#toast{position:absolute;left:50%;bottom:9px;transform:translate(-50%,0) scale(.94);z-index:30;
+  padding:6px 12px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap;
+  background:rgba(20,32,52,.92);border:1px solid #2c4162;color:#dbe9ff;opacity:0;
+  transition:opacity .2s,transform .2s;pointer-events:none;max-width:94%;overflow:hidden;text-overflow:ellipsis}
+#toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+#toast.bad{border-color:#6b2731;color:#ffb3b3;background:rgba(40,16,22,.94)}
+#toast.good{border-color:#1f6459;color:#9ff5e6;background:rgba(12,40,38,.94)}
+
+/* ---------- PANEL ---------- */
+#panel{flex:0 0 auto;display:flex;flex-direction:column;gap:5px}
+.phead{display:flex;align-items:baseline;gap:6px;padding:0 3px;font-size:10px;color:#7f92b0}
+.phead b{font-size:11.5px;color:#dbe8ff;letter-spacing:.2px}
+.phead span{margin-left:auto;font-size:10px;color:#8fa2c0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.btn{position:relative;height:50px;border-radius:13px;border:1px solid #24334f;
+  background:linear-gradient(180deg,#182741,#111c2e);color:#dbe6f8;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-family:inherit;
+  transition:transform .1s,opacity .15s,border-color .15s}
+.btn b{font-size:11.5px;font-weight:800;letter-spacing:.2px;display:flex;align-items:center;gap:4px}
+.btn .ic{font-style:normal;font-size:10px;color:#7fe6d6;opacity:.9;line-height:1}
+.btn:disabled .ic{color:#8fa2c0}
+.btn small{font-size:10px;font-weight:800;color:#ffd166;line-height:1.1}
+.btn small.free{color:#6ef2c0}
+.btn:active:not(:disabled){transform:scale(.955)}
+.btn:disabled{opacity:.34;cursor:default}
+.btn.up{border-color:rgba(67,224,200,.45);background:linear-gradient(180deg,#16303a,#101f2c)}
+.btn.up small{color:#8ff5e4}
+.btn.up:not(:disabled){box-shadow:0 0 16px rgba(67,224,200,.14)}
+.btn.up::after{content:"";position:absolute;top:6px;right:8px;width:5px;height:5px;border-radius:50%;
+  background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:blink 1s infinite}
+#tip{flex:0 0 auto;height:14px;display:flex;align-items:center;justify-content:center;
+  font-size:9.5px;color:#61748f;letter-spacing:.2px;white-space:nowrap;overflow:hidden}
+
+/* ---------- OVERLAY ---------- */
+#overlay{position:absolute;inset:0;z-index:60;display:none;place-items:center;padding:16px;
+  background:radial-gradient(circle at 50% 38%,rgba(12,20,35,.96),rgba(4,6,10,.99));
+  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+#overlay.show{display:grid}
+.sheet{width:100%;max-width:352px;max-height:100%;overflow:auto;border-radius:20px;padding:20px 18px;
+  background:linear-gradient(180deg,#142033 0%,#0d1524 100%);
+  border:1px solid #23344f;box-shadow:0 24px 60px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.05);
+  text-align:center;animation:pop .22s ease-out}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.brand{font-size:9px;font-weight:800;letter-spacing:3px;color:#3f5a7d}
+.title{font-size:31px;font-weight:900;letter-spacing:.5px;line-height:1.05;margin:5px 0 2px;
+  background:linear-gradient(120deg,#8ff5e4,#5cb8e6 45%,#b8b0ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:11.5px;color:#8fa2c0;line-height:1.55}
+.hr{height:1px;background:linear-gradient(90deg,transparent,#25344f,transparent);margin:14px 0}
+.big{width:100%;height:48px;border-radius:14px;border:1px solid rgba(67,224,200,.5);cursor:pointer;
+  background:linear-gradient(180deg,#1c4f4b,#123a3a);color:#dffffa;font-family:inherit;
+  font-size:14px;font-weight:900;letter-spacing:.4px;box-shadow:0 8px 22px rgba(67,224,200,.16);
+  transition:transform .1s}
+.big:active{transform:scale(.97)}
+.big.ghost{background:linear-gradient(180deg,#182741,#111c2e);border-color:#2a3c5b;color:#c7d6ee;
+  box-shadow:none;font-size:12.5px;height:42px;font-weight:800}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.kv{display:flex;justify-content:space-between;font-size:11px;color:#8fa2c0;padding:4px 2px}
+.kv b{color:#e8eefb;font-weight:800}
+.stars{font-size:34px;letter-spacing:4px;color:#2a3a52;margin:6px 0 2px;line-height:1}
+.stars i{font-style:normal;display:inline-block;opacity:.25}
+.stars i.on{color:#ffd166;opacity:1;text-shadow:0 0 18px rgba(255,209,102,.6);animation:starPop .45s backwards}
+.stars i.on:nth-child(2){animation-delay:.12s}
+.stars i.on:nth-child(3){animation-delay:.24s}
+@keyframes starPop{from{transform:scale(.4) rotate(-30deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.slist{display:flex;flex-direction:column;gap:7px;margin:4px 0 2px}
+.srow{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:12px;cursor:pointer;
+  background:linear-gradient(180deg,#16233a,#101a2c);border:1px solid #24334f;text-align:left;
+  font-family:inherit;color:#dbe6f8;transition:transform .1s,border-color .15s}
+.srow:active{transform:scale(.985)}
+.srow.now{border-color:rgba(67,224,200,.6)}
+.srow.lock{opacity:.42;cursor:not-allowed;background:#0e1626}
+.srow .no{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:11px;font-weight:900;
+  background:#1b2c46;color:#9fd8ff;flex:0 0 auto}
+.srow .tx{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.srow .tx b{font-size:12px;font-weight:800}
+.srow .tx span{font-size:9.5px;color:#7f92b0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .st{font-size:11px;letter-spacing:1px;color:#33445e;flex:0 0 auto}
+.srow .st i{font-style:normal}
+.srow .st i.on{color:#ffd166}
+.pauseBig{font-size:26px;font-weight:900;letter-spacing:2px;color:#cfe0f7;margin:2px 0 4px}
+.mini{font-size:9.5px;color:#5d7090;line-height:1.5;margin-top:10px}
+</style>
+<style>
+/* 게임 허브 복귀 버튼 (게임 조작에는 관여하지 않음) */
+.tb a.tog.hub{text-decoration:none;min-width:30px;padding:0 6px;color:#9fd8ff}
+.tb a.tog.hub:hover{color:#d7f3ff;border-color:rgba(67,224,200,.45)}
+.sheet a.hubline{display:inline-block;margin-top:10px;padding:5px 10px;border-radius:8px;
+  font-size:11px;font-weight:800;color:#8fa2c0;text-decoration:none;border:1px solid #22314b}
+.sheet a.hubline:hover{color:#d7f3ff;border-color:rgba(67,224,200,.45)}
+</style>
+</head>
+<body>
+<div id="game" aria-label="LINE FLOW 게임">
+
+  <div id="hud">
+    <div class="hrow">
+      <div class="chip" id="cStage"><span class="k">STAGE</span><b>1</b></div>
+      <div class="chip" id="cGoal"><span class="k">생산</span><b id="goalNow">0</b><span class="sep">/</span><span id="goalMax">12</span></div>
+      <div class="chip" id="cTime"><span id="timeTxt">70.0</span><span style="font-size:9px;color:#8a6f3a">s</span></div>
+    </div>
+    <div class="hrow">
+      <div class="chip" id="cCoin">💰 <b id="coinTxt">70</b></div>
+      <div class="chip" id="cDef"><span class="k">실수</span><span id="defTxt">0/5</span></div>
+      <div class="tb">
+        <button class="tog" id="btnSpeedTop" aria-label="배속 전환">1×</button>
+        <button class="tog" id="btnPause" aria-label="일시정지">❚❚</button>
+        <button class="tog" id="btnMute" aria-label="음소거">🔊</button>
+        <a class="tog hub" href="/games/" aria-label="게임 허브로 이동" title="게임 허브"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg></a>
+      </div>
+    </div>
+    <div id="timebar"><i></i></div>
+  </div>
+
+  <div id="fieldwrap">
+    <div id="field">
+      <div id="track"></div>
+      <div id="railTop"></div>
+      <div id="railBot"></div>
+      <div id="stations"></div>
+      <div id="parts"></div>
+      <div id="fx"></div>
+      <div id="toast"></div>
+    </div>
+  </div>
+
+  <div id="panel">
+    <div class="phead"><b id="pName">B · 도장</b><span id="pStat">처리 1.6s · 버퍼 0/2</span></div>
+    <div class="pbtns">
+      <button class="btn" id="btnSpd"><b><i class="ic">▲</i>속도↑</b><small id="costSpd">25</small></button>
+      <button class="btn" id="btnBuf"><b><i class="ic">▤</i>버퍼+</b><small id="costBuf">18</small></button>
+      <button class="btn" id="btnSplit"><b><i class="ic">⇉</i>병렬</b><small id="costSplit">72</small></button>
+    </div>
+  </div>
+
+  <div id="tip">공정을 탭해 업그레이드 · 병목이 자동 선택됩니다</div>
+
+  <div id="overlay"><div class="sheet" id="sheet"></div></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   0. 상수 / 스테이지 정의
+   ============================================================ */
+var COST = { spd:[25,42,60], buf:[18,27,38], split:72 };
+var MAXLVL = 3, MAXBUF = 3, MAXDEF = 5;
+var SAVE_KEY = 'lineflow.save.v1';
+var STAR3_TIME = 0.22, STAR2_TIME = 0.07;
+
+var STAGES = [
+  { n:'라인 입문', sub:'병목을 찾아 손보는 법', target:12, limit:42, coins:70,
+    spawn:1.55, holds:5, mix:[1,0,0], tmul:[1,1.25,1.5], shift:0, brk:0,
+    st:[{n:'프레스',t:0.90,buf:3},{n:'도장',t:1.60,buf:2},{n:'조립',t:0.85,buf:3},{n:'검사',t:0.75,buf:3}] },
+
+  { n:'병목은 하나', sub:'한 공정만 느리면 라인이 멈춘다', target:20, limit:52, coins:80,
+    spawn:1.30, holds:5, mix:[0.55,0.45,0], tmul:[1,1.25,1.5], shift:0, brk:0,
+    st:[{n:'프레스',t:1.00,buf:3},{n:'도장',t:2.30,buf:2},{n:'조립',t:0.90,buf:3},{n:'검사',t:0.80,buf:3}] },
+
+  { n:'다품종 라인', sub:'무거운 부품은 오래 걸린다', target:24, limit:60, coins:92,
+    spawn:1.25, holds:5, mix:[0.45,0.35,0.20], tmul:[1,1.25,1.5], shift:0, brk:0,
+    st:[{n:'프레스',t:1.00,buf:3},{n:'도장',t:1.50,buf:2},{n:'조립',t:1.10,buf:3},{n:'검사',t:0.90,buf:3}] },
+
+  { n:'병목 이동', sub:'가끔 병목이 다른 공정으로 옮겨간다', target:28, limit:68, coins:100,
+    spawn:1.15, holds:5, mix:[0.50,0.40,0.10], tmul:[1,1.25,1.5], shift:20, brk:0,
+    st:[{n:'프레스',t:1.00,buf:3},{n:'도장',t:1.15,buf:2},{n:'조립',t:1.00,buf:3},{n:'검사',t:0.90,buf:3}] },
+
+  { n:'풀 라인', sub:'고장까지 터지는 실전 라인', target:34, limit:80, coins:112,
+    spawn:1.00, holds:5, mix:[0.40,0.40,0.20], tmul:[1,1.25,1.5], shift:16, brk:15,
+    st:[{n:'프레스',t:1.00,buf:3},{n:'도장',t:1.20,buf:2},{n:'조립',t:1.00,buf:3},{n:'검사',t:0.95,buf:3}] }
+];
+
+/* ============================================================
+   1. DOM / 상태
+   ============================================================ */
+var $ = function(s){ return document.querySelector(s); };
+var fieldEl = $('#field'), stationsEl = $('#stations'), partsEl = $('#parts'), fxEl = $('#fx');
+
+var S = {
+  si:0, cfg:null, stations:[], holds:[], parts:[], floats:[],
+  running:false, paused:false, over:false, speed:1, muted:false,
+  timeLeft:0, produced:0, defects:0, coins:0, sel:1,
+  spawnAcc:0, shiftT:0, breakT:0, pid:0, lastTs:0, panelT:0,
+  cleared:false
+};
+
+var G = { w:0, h:0, rowH:0, cardH:0, cardX:0, cardW:0, trackX:0, cards:[] };
+
+var prog = { unlocked:1, stars:{}, best:{} };
+try{
+  var raw = localStorage.getItem(SAVE_KEY);
+  if(raw){
+    var d = JSON.parse(raw);
+    if(d && typeof d==='object'){
+      prog.unlocked = Math.max(1, Math.min(5, d.unlocked|0 || 1));
+      prog.stars = d.stars || {};
+      prog.best = d.best || {};
+    }
+  }
+}catch(e){}
+
+/* ============================================================
+   2. 사운드 (Web Audio 자체 합성)
+   ============================================================ */
+var Sfx = {
+  ctx:null, muted:false, _warnAt:0, _doneAt:0, _doneN:0,
+  ensure:function(){
+    if(!this.ctx){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return null;
+      try{ this.ctx = new AC(); }catch(e){ return null; }
+    }
+    if(this.ctx.state === 'suspended'){ try{ this.ctx.resume(); }catch(e){} }
+    return this.ctx;
+  },
+  blip:function(f, dur, type, vol, to, at){
+    if(this.muted) return;
+    var c = this.ensure(); if(!c) return;
+    var t = c.currentTime + (at||0) + 0.001;
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = type || 'square';
+    o.frequency.setValueAtTime(f, t);
+    if(to) o.frequency.exponentialRampToValueAtTime(Math.max(30,to), t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || 0.05, t + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(c.destination);
+    o.start(t); o.stop(t + dur + 0.03);
+  },
+  tap:function(){ this.blip(660, 0.055, 'triangle', 0.045, 900); },
+  upgrade:function(){ this.blip(520,0.09,'square',0.045,0); this.blip(780,0.09,'square',0.045,0,0.06); this.blip(1040,0.12,'square',0.042,0,0.12); },
+  done:function(){
+    var now = (this.ctx? this.ctx.currentTime : 0);
+    if(now - this._doneAt < 0.09) return;
+    this._doneAt = now;
+    this.blip(880, 0.05, 'sine', 0.028, 1320);
+  },
+  warn:function(){
+    var now = (this.ctx? this.ctx.currentTime : 0);
+    if(now - this._warnAt < 0.9) return;
+    this._warnAt = now;
+    this.blip(190, 0.14, 'sawtooth', 0.032, 130);
+  },
+  nope:function(){ this.blip(180, 0.09, 'square', 0.03, 120); },
+  clear:function(){ [523,659,784,1047].forEach(function(f,i){ Sfx.blip(f, 0.22, 'triangle', 0.05, 0, i*0.09); }); },
+  fail:function(){ [400,320,240,170].forEach(function(f,i){ Sfx.blip(f, 0.24, 'sawtooth', 0.042, 0, i*0.11); }); },
+  repair:function(){ this.blip(300,0.06,'square',0.05,600); this.blip(900,0.09,'square',0.04,0,0.07); }
+};
+
+/* ============================================================
+   3. 레이아웃
+   ============================================================ */
+function layout(){
+  var w = fieldEl.clientWidth || 360;
+  var h = fieldEl.clientHeight || 420;
+  G.w = w; G.h = h;
+  var padY = 14, padX = 8, trackW = 40, gapC = 7;
+  G.trackX = padX + trackW/2;
+  G.rowH = (h - padY*2) / 4;
+  var capH = Math.min(112, G.rowH - 26);
+  G.cardH = Math.max(60, capH);
+  if(G.cardH > G.rowH - 6) G.cardH = Math.max(52, G.rowH - 6);
+  G.cardX = padX + trackW + gapC;
+  G.cardW = w - G.cardX - padX;
+  G.cards = [];
+  for(var i=0;i<4;i++){
+    var cy = padY + G.rowH*i + (G.rowH - G.cardH)/2;
+    G.cards.push({ x:G.cardX, y:cy, w:G.cardW, h:G.cardH, cy: cy + G.cardH/2 });
+  }
+  $('#track').style.left = G.trackX + 'px';
+  var rt = $('#railTop'); rt.style.left = G.trackX + 'px'; rt.style.top = (padY/2 - 4) + 'px';
+  var rb = $('#railBot'); rb.style.left = G.trackX + 'px'; rb.style.top = (h - padY/2 - 4) + 'px';
+  S.stations.forEach(function(st, i){
+    var c = G.cards[i]; if(!c) return;
+    st.el.style.left = c.x + 'px';
+    st.el.style.top = c.y + 'px';
+    st.el.style.width = c.w + 'px';
+    st.el.style.height = c.h + 'px';
+    if(st.stub){
+      st.stub.style.left = (c.x - 9) + 'px';
+      st.stub.style.top = (c.cy - 1.5) + 'px';
+      st.stub.style.width = '9px';
+    }
+  });
+  S.parts.forEach(function(p){ placePart(p, 0, true); });
+}
+
+/* ============================================================
+   4. 스테이지 빌드
+   ============================================================ */
+function buildField(cfg){
+  coinPopEl = null; coinPopVal = 0;
+  stationsEl.innerHTML = '';
+  partsEl.innerHTML = '';
+  fxEl.innerHTML = '';
+  S.stations = [];
+  S.holds = [];
+  S.parts = [];
+  S.pid = 0;
+
+  for(var i=0;i<4;i++){
+    var def = cfg.st[i];
+    var el = document.createElement('div');
+    el.className = 'station';
+    el.setAttribute('data-i', i);
+    el.innerHTML =
+      '<div class="sh">' +
+        '<span class="badge">' + 'ABCD'[i] + '</span>' +
+        '<span class="sname">' + def.n + '</span>' +
+        '<span class="smeta"><span class="btag">🔥병목</span><b class="tm">' + def.t.toFixed(2) + 's</b><i class="led"></i></span>' +
+      '</div>' +
+      '<div class="lanes"><div class="lane"><i></i><b class="pt"></b></div></div>' +
+      '<div class="buf"><span class="lbl">BUF</span></div>' +
+      '<div class="foot"><b class="spdv">속도<i></i><i></i><i></i></b>' +
+        '<b class="bufv">버퍼<i></i><i></i><i></i></b>' +
+        '<b class="pv">병렬 2</b></div>' +
+      '<div class="repair"><b>🔧 수리!</b></div>';
+    stationsEl.appendChild(el);
+
+    var stub = document.createElement('div');
+    stub.className = 'stub';
+    stationsEl.appendChild(stub);
+
+    var st = {
+      i:i, key:'ABCD'[i], name:def.n, base:def.t, bufBase:def.buf,
+      lvl:0, bufLvl:0, bufCap:def.buf, split:false,
+      queue:[], lanes:null, slowMul:1, slowT:0, down:0,
+      el:el, stub:stub, tmEl:el.querySelector('.tm'), laneWrap:el.querySelector('.lanes'), bufBox:el.querySelector('.buf'),
+      pipsS:el.querySelectorAll('.spdv i'), pipsB:el.querySelectorAll('.bufv i'), pv:el.querySelector('.pv'),
+      chips:[], sig:'', state:'', prog:[0,0], done:[false,false]
+    };
+    st.lanes = [{type:0,prog:0,done:false,used:false},{type:0,prog:0,done:false,used:false}];
+    S.stations.push(st);
+    buildChips(st);
+    bindStation(st);
+  }
+}
+
+function addLaneEl(st, idx){
+  var l = document.createElement('div');
+  l.className = 'lane';
+  l.innerHTML = '<i></i><b class="pt"></b>';
+  st.laneWrap.appendChild(l);
+  st.laneWrap.classList.add('two');
+}
+function addLane(st){
+  st.split = true;
+  addLaneEl(st, 1);
+}
+
+function buildChips(st){
+  st.bufBox.innerHTML = '<span class="lbl">BUF</span>';
+  st.chips = [];
+  for(var i=0;i<st.bufCap;i++){
+    var d = document.createElement('i');
+    d.className = 'slot';
+    st.bufBox.appendChild(d);
+    st.chips.push(d);
+  }
+}
+
+function bindStation(st){
+  var onClick = function(ev){
+    ev.preventDefault();
+    Sfx.tap();
+    if(st.down > 0){ repair(st); return; }
+    select(st.i);
+  };
+  st.el.addEventListener('pointerdown', onClick, {passive:false});
+}
+
+/* ============================================================
+   5. 게임 진행
+   ============================================================ */
+function startStage(i, keepLoop){
+  S.si = i;
+  S.cfg = STAGES[i];
+  buildField(S.cfg);
+  S.timeLeft = S.cfg.limit;
+  S.produced = 0;
+  S.defects = 0;
+  S.coins = S.cfg.coins;
+  S.spawnAcc = S.cfg.spawn * 0.35;
+  S.shiftT = 0; S.breakT = 0;
+  S.over = false; S.paused = false; S.cleared = false;
+  S.speed = 1; S.lastTs = 0; S.panelT = 0;
+  S.parts = []; S.floats = [];
+  layout();
+  S.sel = bottleneckIndex();
+  select(S.sel, true);
+  $('#overlay').classList.remove('show');
+  S.running = true;
+  updateHud(true);
+  updatePanel();
+  setSpeed(1, true);
+  $('#cStage b').textContent = String(i+1);
+  $('#goalMax').textContent = String(S.cfg.target);
+  toast('STAGE ' + (i+1) + ' · ' + S.cfg.n + ' 시작!', 'good');
+}
+
+function effTime(st, type){
+  var tm = (S.cfg.tmul && S.cfg.tmul[type]) || 1;
+  return st.base * tm * Math.pow(0.72, st.lvl) * st.slowMul;
+}
+function effBase(st){ return st.base * Math.pow(0.72, st.lvl) * st.slowMul; }
+
+function bottleneckIndex(){
+  var bi = 0, bv = -1;
+  for(var i=0;i<S.stations.length;i++){
+    var st = S.stations[i];
+    var v = st.down > 0 ? -1 : effBase(st) / (st.split ? 2 : 1);
+    if(v > bv){ bv = v; bi = i; }
+  }
+  return bi;
+}
+
+function pickType(mix){
+  var r = Math.random(), a = 0;
+  for(var i=0;i<mix.length;i++){ a += mix[i]; if(r <= a) return i; }
+  return 0;
+}
+
+function step(dt){
+  S.timeLeft -= dt;
+  if(S.timeLeft <= 0){ S.timeLeft = 0; fail('시간 초과'); return; }
+
+  var cfg = S.cfg;
+
+  /* 이벤트 */
+  if(cfg.shift){
+    S.shiftT += dt;
+    if(S.shiftT >= cfg.shift){ S.shiftT = 0; triggerShift(); }
+  }
+  if(cfg.brk){
+    S.breakT += dt;
+    if(S.breakT >= cfg.brk){ S.breakT = 0; triggerBreak(); }
+  }
+
+  /* 공정 타이머 */
+  for(var i=0;i<S.stations.length;i++){
+    var st = S.stations[i];
+    if(st.slowT > 0){
+      st.slowT -= dt;
+      if(st.slowT <= 0){ st.slowT = 0; st.slowMul = 1; }
+    }
+    if(st.down > 0){
+      st.down -= dt;
+      if(st.down <= 0){ st.down = 0; toast(st.key + ' 공정 자동 복구', 'good'); }
+    }
+  }
+
+  /* 투입 */
+  S.spawnAcc += dt;
+  var guard = 0;
+  while(S.spawnAcc >= cfg.spawn && guard++ < 4){
+    S.spawnAcc -= cfg.spawn;
+    spawnPart();
+  }
+
+  /* 대기 → A 버퍼 */
+  var a = S.stations[0];
+  while(S.holds.length > 0 && a.queue.length < a.bufCap){
+    var hp = S.holds.shift();
+    hp.t = 0;
+    a.queue.push(hp);
+    removePart(hp);
+  }
+
+  /* 공정 처리 */
+  for(var j=0;j<S.stations.length;j++){
+    var s = S.stations[j];
+    for(var q=0;q<s.queue.length;q++){
+      if(s.queue[q].t < 1) s.queue[q].t = Math.min(1, s.queue[q].t + dt*3.4);
+    }
+    if(s.down > 0) continue;
+    for(var li=0; li<(s.split?2:1); li++){
+      var slot = s.lanes[li];
+      if(slot.used && slot.done){ deliver(s, li); continue; }
+      if(!slot.used){
+        if(s.queue.length > 0){
+          var p = s.queue.shift();
+          slot.used = true; slot.type = p.type; slot.prog = 0; slot.done = false;
+        } else continue;
+      }
+      slot.prog += dt / effTime(s, slot.type);
+      if(slot.prog >= 1){
+        slot.prog = 1; slot.done = true;
+        deliver(s, li);
+      }
+    }
+  }
+}
+
+function addPartEl(p, x, y){
+  var el = document.createElement('div');
+  el.className = 'part t' + p.type;
+  el.innerHTML = '<div class="b"></div>';
+  el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+  partsEl.appendChild(el);
+  p.el = el; p.x = x; p.y = y;
+}
+
+function removePart(p){
+  if(p.el && p.el.parentNode) p.el.parentNode.removeChild(p.el);
+  p.el = null;
+  var k = S.parts.indexOf(p);
+  if(k >= 0) S.parts.splice(k, 1);
+}
+
+function spawnPart(){
+  var cfg = S.cfg;
+  var p = { type: pickType(cfg.mix), t:0, id: ++S.pid, el:null, kind:'hold' };
+  if(S.holds.length < cfg.holds){
+    S.holds.push(p);
+    addPartEl(p, G.trackX, 14);
+    S.parts.push(p);
+    placePart(p, 0, true);
+  }else{
+    defect('입구 넘침');
+  }
+}
+
+/* 공정 사이를 실제로 이동하는 부품 (벨트 위의 흐름) */
+/* 업그레이드 직후 라인이 쭉 빠져나가는 연출 (시뮬레이션에는 영향 없음) */
+function burst(i){
+  for(var k=0;k<4;k++){
+    (function(k){
+      setTimeout(function(){
+        if(!S.running || S.over) return;
+        var to = Math.min(3, i + 1);
+        var p = { type:k % 3, el:null, kind:'travel', tx:G.trackX, ty:G.cards[to].cy + (k%2?6:-6), life:0 };
+        addPartEl(p, G.trackX, G.cards[i].cy);
+        S.parts.push(p);
+      }, k * 65);
+    })(k);
+  }
+}
+
+function travelPart(fromI, toI, type){
+  var p = { type:type, el:null, kind:'travel', tx:G.trackX, ty:G.cards[toI].cy, life:0 };
+  addPartEl(p, G.trackX, G.cards[fromI].cy);
+  S.parts.push(p);
+}
+
+function deliver(st, li){
+  var slot = st.lanes[li];
+  if(!slot.used || !slot.done) return;
+  if(st.i === 3){
+    slot.used = false; slot.done = false; slot.prog = 0;
+    produce(st);
+    return;
+  }
+  var nx = S.stations[st.i + 1];
+  if(nx.queue.length < nx.bufCap){
+    slot.used = false; slot.done = false; slot.prog = 0;
+    nx.queue.push({ type: slot.type, t:0, id: ++S.pid, el:null });
+    travelPart(st.i, st.i + 1, slot.type);
+    Sfx.done();
+    popCard(st);
+  }
+  /* 버퍼가 가득 차면 완료된 부품이 공정에 걸려 대기 (블로킹) */
+}
+
+function produce(st){
+  S.produced++;
+  S.coins += 3;
+  coinPop(3);
+  spawnOutPart(st);
+  popCard(st);
+  if(S.produced >= S.cfg.target){ clearStage(); return; }
+  updateHud(true);
+}
+
+var coinPopEl = null, coinPopVal = 0, coinPopT = 0;
+function coinPop(n){
+  coinPopVal += n;
+  if(!coinPopEl){
+    coinPopEl = document.createElement('div');
+    coinPopEl.style.cssText = 'position:absolute;font-size:15px;font-weight:900;color:#ffd166;' +
+      'text-shadow:0 2px 8px rgba(0,0,0,.85);transform:translate(-50%,-50%);animation:flt2 .9s ease-out forwards;white-space:nowrap;z-index:9';
+    fxEl.appendChild(coinPopEl);
+  }
+  coinPopEl.textContent = '+' + coinPopVal;
+  coinPopEl.style.left = (G.cards[3].x + G.cards[3].w * 0.62) + 'px';
+  coinPopEl.style.top  = (G.cards[3].y + G.cardH + 22) + 'px';
+  coinPopEl.style.animation = 'none';
+  void coinPopEl.offsetWidth;
+  coinPopEl.style.animation = 'flt2 .9s ease-out forwards';
+  clearTimeout(coinPopT);
+  coinPopT = setTimeout(function(){
+    if(coinPopEl && coinPopEl.parentNode) coinPopEl.parentNode.removeChild(coinPopEl);
+    coinPopEl = null; coinPopVal = 0;
+  }, 880);
+}
+
+function spawnOutPart(st){
+  var p = { type: Math.random() < 0.5 ? 0 : 1, el:null, kind:'out', life:0 };
+  addPartEl(p, G.trackX, G.cards[3].cy);
+  p.tx = G.trackX; p.ty = G.h - 8;
+  S.parts.push(p);
+}
+
+function defect(msg){
+  if(S.over) return;
+  S.defects++;
+  S.timeLeft = Math.max(0.1, S.timeLeft - 4);
+  Sfx.warn();
+  shake();
+  floatText('-4s', G.trackX + 26, 40, '#ff6b6b', 14);
+  toast('⚠ ' + msg + ' — 부품 1개 손실 (-4초)', 'bad');
+  if(S.defects >= MAXDEF){ fail('라인 정지'); return; }
+  updateHud(true);
+}
+
+function triggerShift(){
+  var cand = [];
+  for(var i=0;i<4;i++){
+    if(S.stations[i].slowT <= 0 && S.stations[i].down <= 0) cand.push(i);
+  }
+  if(!cand.length) return;
+  var pick = cand[Math.floor(Math.random()*cand.length)];
+  var st = S.stations[pick];
+  st.slowMul = 1.9;
+  st.slowT = 8;
+  toast('🌀 병목 이동 — ' + st.key + ' ' + st.name + ' 8초 지연', '');
+}
+
+function triggerBreak(){
+  var cand = [];
+  for(var i=0;i<4;i++){ if(S.stations[i].down <= 0) cand.push(i); }
+  if(!cand.length) return;
+  var st = S.stations[cand[Math.floor(Math.random()*cand.length)]];
+  st.down = 5;
+  toast('🔧 ' + st.key + ' ' + st.name + ' 고장! 공정을 탭해 수리', 'bad');
+  Sfx.warn();
+}
+
+function repair(st){
+  st.down = 0;
+  Sfx.repair();
+  toast(st.key + ' 공정 수리 완료', 'good');
+  floatText('수리!', G.cards[st.i].x + 30, G.cards[st.i].cy, '#6ef2c0', 14);
+}
+
+/* ============================================================
+   6. 업그레이드
+   ============================================================ */
+function upgrade(kind){
+  if(!S.running || S.over || S.paused) return;
+  var st = S.stations[S.sel];
+  if(!st) return;
+  var cost = 0;
+  if(kind === 'spd'){
+    if(st.lvl >= MAXLVL){ Sfx.nope(); return; }
+    cost = COST.spd[st.lvl];
+  }else if(kind === 'buf'){
+    if(st.bufLvl >= MAXBUF){ Sfx.nope(); return; }
+    cost = COST.buf[st.bufLvl];
+  }else if(kind === 'split'){
+    if(st.split){ Sfx.nope(); return; }
+    cost = COST.split;
+  }
+  if(S.coins < cost){ Sfx.nope(); toast('코인이 부족합니다 (' + cost + ')', 'bad'); return; }
+
+  S.coins -= cost;
+  var fx = G.cards[st.i].x + 54, fy = Math.min(G.h - 12, G.cards[st.i].y + G.cardH + 28);
+  if(kind === 'spd'){ st.lvl++; floatText('속도 LV' + st.lvl, fx, fy, '#8ff5e4', 12); }
+  if(kind === 'buf'){ st.bufLvl++; st.bufCap += 1; buildChips(st); floatText('버퍼 +1', fx, fy, '#8ff5e4', 12); }
+  if(kind === 'split'){ addLane(st); floatText('병렬 라인', fx, fy, '#c9b8ff', 12); }
+  st.el.classList.remove('rush');
+  void st.el.offsetWidth;
+  st.el.classList.add('rush');
+  if(kind === 'spd' || kind === 'split') burst(st.i);
+  Sfx.upgrade();
+  updatePanel();
+  updateHud(true);
+  select(st.i, true);
+}
+
+/* ============================================================
+   7. 렌더
+   ============================================================ */
+function placePart(p, dt, snap){
+  if(!p.el) return;
+  var tx, ty;
+  if(p.kind === 'hold'){
+    var idx = S.holds.indexOf(p);
+    if(idx < 0){ tx = G.trackX; ty = -24; }
+    else { tx = G.trackX; ty = 20 + idx * 22; }
+  }else{
+    tx = p.tx; ty = p.ty;
+  }
+  if(snap){ p.x = tx; p.y = ty; }
+  else{
+    var k = 1 - Math.pow(p.kind === 'travel' ? 0.0025 : 0.0009, dt || 0.016);
+    p.x += (tx - p.x) * k;
+    p.y += (ty - p.y) * k;
+  }
+  p.el.style.transform = 'translate3d(' + p.x + 'px,' + p.y + 'px,0)';
+}
+
+function renderFrame(dt){
+  /* 이동 부품 */
+  for(var i=S.parts.length-1;i>=0;i--){
+    var p = S.parts[i];
+    if(!p.el){ S.parts.splice(i,1); continue; }
+    if(p.kind === 'travel'){
+      placePart(p, dt, false);
+      if(Math.abs(p.y - p.ty) < 1.5){ removePart(p); }
+      continue;
+    }
+    if(p.kind === 'out'){
+      p.life += dt;
+      p.y += dt * 46;
+      p.el.style.opacity = String(Math.max(0, 0.95 - p.life*1.45));
+      p.el.style.transform = 'translate3d(' + p.x + 'px,' + p.y + 'px,0)';
+      if(p.life > 0.55){ removePart(p); }
+      continue;
+    }
+    placePart(p, dt, false);
+  }
+
+  /* 공정 카드 */
+  var bn = bottleneckIndex();
+  for(var j=0;j<S.stations.length;j++){
+    var st = S.stations[j];
+    var active = 0, blocked = false, maxProg = 0;
+    for(var li=0; li<(st.split?2:1); li++){
+      var s = st.lanes[li];
+      if(s.used){ active++; if(s.done) blocked = true; }
+      maxProg = Math.max(maxProg, s.used ? s.prog : 0);
+    }
+    var qf = st.bufCap > 0 ? st.queue.length / st.bufCap : 0;
+    var state = 'idle';
+    if(st.down > 0) state = 'down';
+    else if(st.queue.length >= st.bufCap || blocked) state = 'crit';
+    else if(qf >= 0.66) state = 'warn';
+    else if(active > 0) state = 'run';
+
+    if(state !== st.state || st.bneck !== (j===bn)){
+      st.state = state; st.bneck = (j===bn);
+      st.el.classList.remove('idle','run','warn','crit','down');
+      if(state !== 'idle') st.el.classList.add(state);
+      st.el.classList.toggle('bneck', j === bn);
+    }
+
+    /* 레벨 표시 */
+    var sig2 = st.lvl + '/' + st.bufLvl + '/' + (st.split ? 1 : 0);
+    if(st.sig2 !== sig2){
+      st.sig2 = sig2;
+      for(var q2=0;q2<3;q2++){
+        st.pipsS[q2].className = q2 < st.lvl ? 'on' : '';
+        st.pipsB[q2].className = q2 < st.bufLvl ? 'on' : '';
+      }
+      st.pv.className = 'pv' + (st.split ? ' on' : '');
+    }
+
+    /* 처리 시간 라이브 표시 */
+    var effNow = effBase(st).toFixed(2) + 's';
+    if(st.tmTxt !== effNow){
+      st.tmTxt = effNow;
+      st.tmEl.textContent = effNow;
+      st.tmEl.className = 'tm' + (st.slowT > 0 ? ' slow' : (st.lvl > 0 ? ' fast' : ''));
+    }
+
+    /* 진행 바 */
+    var lanes = st.laneWrap.children;
+    for(var k=0;k<lanes.length;k++){
+      var s2 = st.lanes[k];
+      if(!s2) continue;
+      var bar = lanes[k].querySelector('i');
+      var dot = lanes[k].querySelector('.pt');
+      var w = s2.used ? Math.round(s2.prog*100) : 0;
+      bar.style.width = w + '%';
+      dot.style.left = Math.min(99, w) + '%';
+      dot.className = 'pt' + (s2.used ? ' ty' + s2.type : '');
+      lanes[k].classList.toggle('has', !!s2.used);
+      lanes[k].classList.toggle('done', !!(s2.used && s2.done));
+      lanes[k].classList.toggle('w', !!(s2.used && s2.done));
+    }
+
+    /* 버퍼 칩 */
+    var sig = st.bufCap + '|' + st.queue.length;
+    for(var c=0;c<st.queue.length;c++) sig += st.queue[c].type;
+    if(sig !== st.sig){
+      st.sig = sig;
+      if(st.chips.length !== st.bufCap) buildChips(st);
+      for(var m=0;m<st.chips.length;m++){
+        var it = st.queue[m];
+        st.chips[m].className = it ? ('slot on' + it.type + (it.t < 1 ? ' pend' : '')) : 'slot';
+      }
+    }
+  }
+
+  /* 코인이 바뀌면 버튼 상태 즉시 갱신 */
+  if(S.coinShown !== S.coins){ S.coinShown = S.coins; updatePanel(); }
+
+  /* 타이머 텍스트 */
+  updateHud(false);
+}
+
+function shake(){
+  fieldEl.classList.remove('shake');
+  void fieldEl.offsetWidth;
+  fieldEl.classList.add('shake');
+}
+function popCard(st){
+  st.el.classList.remove('rush');
+  void st.el.offsetWidth;
+  st.el.classList.add('rush');
+}
+
+function floatText(txt, x, y, color, size){
+  var d = document.createElement('div');
+  d.textContent = txt;
+  d.style.cssText = 'position:absolute;left:' + x + 'px;top:' + y + 'px;transform:translate(-50%,-50%);' +
+    'font-size:' + (size||13) + 'px;font-weight:900;color:' + (color||'#fff') + ';' +
+    'text-shadow:0 2px 8px rgba(0,0,0,.8);animation:flt .8s ease-out forwards;white-space:nowrap;z-index:9';
+  fxEl.appendChild(d);
+  setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, 820);
+}
+
+var toastT = 0;
+function toast(msg, kind){
+  var t = $('#toast');
+  t.textContent = msg;
+  t.className = 'show' + (kind ? ' ' + kind : '');
+  clearTimeout(toastT);
+  toastT = setTimeout(function(){ t.className = ''; }, 1900);
+}
+
+/* ============================================================
+   8. HUD / 패널
+   ============================================================ */
+var hudCache = {};
+function updateHud(force){
+  var go = String(S.produced), gm = String(S.cfg ? S.cfg.target : 12);
+  if(force || hudCache.go !== go){ $('#goalNow').textContent = go; hudCache.go = go; }
+  if(force || hudCache.gm !== gm){ $('#goalMax').textContent = gm; hudCache.gm = gm; }
+
+  var tl = S.timeLeft;
+  var ts = tl.toFixed(1);
+  if(hudCache.t !== ts){
+    $('#timeTxt').textContent = ts;
+    hudCache.t = ts;
+  }
+  var low = tl <= 12;
+  if(hudCache.low !== low){
+    hudCache.low = low;
+    $('#cTime').classList.toggle('low', low);
+    $('#timebar').classList.toggle('low', low);
+  }
+  if(S.cfg){
+    $('#timebar').firstChild.style.transform = 'scaleX(' + Math.max(0, Math.min(1, tl / S.cfg.limit)) + ')';
+  }
+  var co = String(S.coins);
+  if(force || hudCache.co !== co){ $('#coinTxt').textContent = co; hudCache.co = co; }
+
+  var df = S.defects + '/' + MAXDEF;
+  if(force || hudCache.df !== df){
+    $('#defTxt').textContent = df;
+    hudCache.df = df;
+  }
+}
+
+function select(i, silent){
+  S.sel = i;
+  S.stations.forEach(function(st, k){ st.el.classList.toggle('sel', k === i); });
+  if(!silent) Sfx.tap();
+  updatePanel();
+}
+
+function updatePanel(){
+  var st = S.stations[S.sel];
+  if(!st) return;
+  var bn = bottleneckIndex();
+  $('#pName').textContent = st.key + ' · ' + st.name + (st.i === bn ? ' · 병목' : '');
+  var stat = '처리 ' + effBase(st).toFixed(2) + 's · 버퍼 ' + st.queue.length + '/' + st.bufCap;
+  if(st.split) stat += ' · 병렬 2';
+  if(st.slowT > 0) stat += ' · 지연 ' + st.slowT.toFixed(0) + 's';
+  if(st.down > 0) stat += ' · 고장';
+  $('#pStat').textContent = stat;
+
+  var b1 = $('#btnSpd'), b2 = $('#btnBuf'), b3 = $('#btnSplit');
+  if(st.lvl >= MAXLVL){ b1.disabled = true; $('#costSpd').textContent = 'MAX'; $('#costSpd').className = ''; b1.classList.remove('up'); }
+  else{
+    var c1 = COST.spd[st.lvl];
+    b1.disabled = S.coins < c1;
+    $('#costSpd').textContent = c1;
+    $('#costSpd').className = S.coins >= c1 ? 'free' : '';
+    b1.classList.toggle('up', S.coins >= c1);
+  }
+  if(st.bufLvl >= MAXBUF){ b2.disabled = true; $('#costBuf').textContent = 'MAX'; $('#costBuf').className = ''; }
+  else{
+    var c2 = COST.buf[st.bufLvl];
+    b2.disabled = S.coins < c2;
+    $('#costBuf').textContent = c2;
+    $('#costBuf').className = S.coins >= c2 ? 'free' : '';
+  }
+  if(st.split){ b3.disabled = true; $('#costSplit').textContent = '완료'; $('#costSplit').className = ''; }
+  else{
+    b3.disabled = S.coins < COST.split;
+    $('#costSplit').textContent = COST.split;
+    $('#costSplit').className = S.coins >= COST.split ? 'free' : '';
+  }
+
+  /* 팁 */
+  var tip = $('#tip');
+  var crit = null;
+  for(var i=0;i<S.stations.length;i++){ if(S.stations[i].state === 'crit'){ crit = S.stations[i]; break; } }
+  if(!S.running) tip.textContent = 'START를 눌러 라인을 가동하세요';
+  else if(crit) tip.textContent = '⚠ ' + crit.key + ' 버퍼 포화 — 병목 ' + 'ABCD'[bn] + ' 속도를 올리세요';
+  else if(st.down > 0) tip.textContent = '🔧 고장 — 카드를 탭해 즉시 수리';
+  else tip.textContent = '병목 ' + 'ABCD'[bn] + ' · ' + S.stations[bn].name + ' — 탭해서 업그레이드';
+}
+
+/* ============================================================
+   9. 클리어 / 실패
+   ============================================================ */
+function starsFor(){
+  if(!S.cfg) return 1;
+  var t = S.timeLeft / S.cfg.limit;
+  if(S.defects === 0 && t >= STAR3_TIME) return 3;
+  if(S.defects <= 2 && t >= STAR2_TIME) return 2;
+  return 1;
+}
+
+function saveResult(stars){
+  prog.stars[S.si] = Math.max(prog.stars[S.si]||0, stars);
+  var used = S.cfg.limit - S.timeLeft;
+  if(!prog.best[S.si] || used < prog.best[S.si]) prog.best[S.si] = Math.round(used*10)/10;
+  prog.unlocked = Math.max(prog.unlocked, Math.min(5, S.si + 2));
+  try{ localStorage.setItem(SAVE_KEY, JSON.stringify(prog)); }catch(e){}
+}
+
+function clearStage(){
+  if(S.over) return;
+  S.over = true; S.running = false; S.cleared = true;
+  var stars = starsFor();
+  saveResult(stars);
+  Sfx.clear();
+  var last = S.si >= STAGES.length - 1;
+  var used = (S.cfg.limit - S.timeLeft).toFixed(1);
+  var st = '';
+  for(var i=0;i<3;i++) st += '<i class="' + (i<stars?'on':'') + '">★</i>';
+  sheet(
+    '<div class="brand">STAGE ' + (S.si+1) + ' CLEAR</div>' +
+    '<div class="stars">' + st + '</div>' +
+    '<div class="sub">' + (stars===3 ? '완벽한 라인 밸런싱입니다!' : stars===2 ? '좋습니다. 병목을 조금만 더 다듬어 보세요.' : '클리어! 실수를 줄이면 별이 늘어납니다.') + '</div>' +
+    '<div class="hr"></div>' +
+    '<div class="kv"><span>출하 수량</span><b>' + S.produced + ' / ' + S.cfg.target + '</b></div>' +
+    '<div class="kv"><span>소요 시간</span><b>' + used + 's</b></div>' +
+    '<div class="kv"><span>부품 손실</span><b>' + S.defects + '회</b></div>' +
+    '<div class="hr"></div>' +
+    (last
+      ? '<button class="big" id="btnAgain">다시 플레이</button>'
+      : '<button class="big" id="btnNext">다음 스테이지 →</button>') +
+    '<div class="row2">' +
+      '<button class="big ghost" id="btnRetry">다시 하기</button>' +
+      '<button class="big ghost" id="btnMenu">스테이지 선택</button>' +
+    '</div>',
+    true
+  );
+  $('#btnRetry').onclick = function(){ startStage(S.si); };
+  $('#btnMenu').onclick = function(){ showStageSelect(); };
+  if($('#btnNext')) $('#btnNext').onclick = function(){ startStage(S.si + 1); };
+  if($('#btnAgain')) $('#btnAgain').onclick = function(){ startStage(S.si); };
+}
+
+function fail(reason){
+  if(S.over) return;
+  S.over = true; S.running = false;
+  Sfx.fail();
+  sheet(
+    '<div class="brand">STAGE ' + (S.si+1) + '</div>' +
+    '<div class="pauseBig" style="color:#ff8f8f">라인 정지</div>' +
+    '<div class="sub">' + reason + ' · 목표 ' + S.cfg.target + '개 중 ' + S.produced + '개 출하</div>' +
+    '<div class="hr"></div>' +
+    '<div class="kv"><span>남은 시간</span><b>' + S.timeLeft.toFixed(1) + 's</b></div>' +
+    '<div class="kv"><span>부품 손실</span><b>' + S.defects + '회</b></div>' +
+    '<div class="hr"></div>' +
+    '<button class="big" id="btnRetry">다시 도전</button>' +
+    '<div class="row2"><button class="big ghost" id="btnMenu">스테이지 선택</button>' +
+    '<button class="big ghost" id="btnSlowDown">천천히 보기</button></div>' +
+    '<div class="mini">병목 공정의 속도를 먼저 올리고, 버퍼가 차오르면 그 앞 공정의 버퍼를 늘려보세요.</div>',
+    true
+  );
+  $('#btnRetry').onclick = function(){ startStage(S.si); };
+  $('#btnMenu').onclick = function(){ showStageSelect(); };
+  $('#btnSlowDown').onclick = function(){ startStage(S.si); setSpeed(1, true); };
+}
+
+/* ============================================================
+   10. 화면(오버레이)
+   ============================================================ */
+function sheet(html, closable){
+  $('#sheet').innerHTML = html;
+  $('#overlay').classList.add('show');
+}
+
+function totalStars(){
+  var n = 0;
+  for(var k in prog.stars){ if(prog.stars.hasOwnProperty(k)) n += prog.stars[k]||0; }
+  return n;
+}
+
+function showTitle(){
+  S.running = false; S.paused = false;
+  var startIdx = Math.min(prog.unlocked - 1, STAGES.length - 1);
+  if(startIdx < 0) startIdx = 0;
+  sheet(
+    '<div class="brand">INDUSTRIAL ENGINEERING PUZZLE</div>' +
+    '<div class="title">LINE FLOW</div>' +
+    '<div class="sub">공정 병목 탈출 퍼즐</div>' +
+    '<div class="hr"></div>' +
+    '<div class="sub" style="text-align:left;line-height:1.7">' +
+      '부품이 <b style="color:#cfe0f7">A→B→C→D</b> 공정을 지나 출하됩니다.<br>' +
+      '가장 느린 <b style="color:#ffc25c">병목</b>을 찾아 <b style="color:#8ff5e4">속도</b>를 올리고,<br>' +
+      '쌓이면 <b style="color:#8ff5e4">버퍼</b>를 늘리고, 막히면 <b style="color:#c9b8ff">병렬 라인</b>을 놓으세요.<br>' +
+      '제한 시간 안에 목표 수량을 출하하면 클리어!' +
+    '</div>' +
+    '<div class="hr"></div>' +
+    '<button class="big" id="btnStart">▶ 라인 가동 (STAGE ' + (startIdx+1) + ')</button>' +
+    '<div class="row2">' +
+      '<button class="big ghost" id="btnSel">스테이지 선택</button>' +
+      '<button class="big ghost" id="btnReset">기록 초기화</button>' +
+    '</div>' +
+    '<div class="mini">★ ' + totalStars() + ' / 15 · 최고 기록 ' +
+      (prog.best[startIdx] ? prog.best[startIdx] + 's' : '—') + '</div>' +
+    '<a class="hubline" href="/games/">← 게임 허브</a>',
+    false
+  );
+  $('#btnStart').onclick = function(){ startStage(startIdx); };
+  $('#btnSel').onclick = function(){ showStageSelect(); };
+  $('#btnReset').onclick = function(){
+    prog = { unlocked:1, stars:{}, best:{} };
+    try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
+    showTitle();
+    toast('기록을 초기화했습니다', '');
+  };
+}
+
+function showStageSelect(){
+  S.running = false; S.paused = false;
+  var html = '<div class="brand">SELECT STAGE</div><div class="title" style="font-size:22px">라인 선택</div>' +
+             '<div class="sub">별을 모아 모든 라인을 완성하세요 · ★ ' + totalStars() + ' / 15</div><div class="hr"></div><div class="slist">';
+  for(var i=0;i<STAGES.length;i++){
+    var unlocked = i < prog.unlocked;
+    var stars = prog.stars[i] || 0;
+    var s = '';
+    for(var k=0;k<3;k++) s += '<i class="' + (k<stars?'on':'') + '">★</i>';
+    html += '<button class="srow' + (unlocked?'':' lock') + (i===Math.min(prog.unlocked-1,4)?' now':'') + '" data-i="' + i + '"' +
+            (unlocked?'':' disabled') + '>' +
+              '<span class="no">' + (unlocked ? (i+1) : '🔒') + '</span>' +
+              '<span class="tx"><b>' + STAGES[i].n + '</b><span>' + STAGES[i].sub + ' · 목표 ' + STAGES[i].target + '개</span></span>' +
+              '<span class="st">' + s + '</span>' +
+            '</button>';
+  }
+  html += '</div><div class="hr"></div><button class="big ghost" id="btnBack">← 처음으로</button>';
+  sheet(html, true);
+  var rows = $('#sheet').querySelectorAll('.srow');
+  for(var r=0;r<rows.length;r++){
+    (function(btn){
+      btn.onclick = function(){
+        var idx = parseInt(btn.getAttribute('data-i'), 10);
+        if(idx < prog.unlocked){ Sfx.tap(); startStage(idx); }
+      };
+    })(rows[r]);
+  }
+  $('#btnBack').onclick = function(){ showTitle(); };
+}
+
+function showPause(){
+  if(!S.running || S.over) return;
+  S.paused = true;
+  sheet(
+    '<div class="brand">PAUSED</div>' +
+    '<div class="pauseBig">일시정지</div>' +
+    '<div class="sub">STAGE ' + (S.si+1) + ' · ' + S.cfg.n + '<br>출하 ' + S.produced + ' / ' + S.cfg.target + ' · 남은 ' + S.timeLeft.toFixed(1) + 's</div>' +
+    '<div class="hr"></div>' +
+    '<button class="big" id="btnResume">▶ 계속하기</button>' +
+    '<div class="row2"><button class="big ghost" id="btnRestart">다시 하기</button>' +
+    '<button class="big ghost" id="btnQuit">스테이지 선택</button></div>',
+    true
+  );
+  $('#btnResume').onclick = function(){ resume(); };
+  $('#btnRestart').onclick = function(){ $('#overlay').classList.remove('show'); startStage(S.si); };
+  $('#btnQuit').onclick = function(){ showStageSelect(); };
+}
+
+function resume(){
+  $('#overlay').classList.remove('show');
+  S.paused = false;
+  S.lastTs = 0;
+}
+
+/* ============================================================
+   11. 속도 / 일시정지 / 음소거
+   ============================================================ */
+function setSpeed(v, silent){
+  S.speed = v;
+  document.documentElement.style.setProperty('--spd', String(v));
+  var b = $('#btnSpeedTop');
+  b.textContent = v + '×';
+  b.classList.toggle('on', v > 1);
+  if(!silent) Sfx.tap();
+}
+
+function setMuted(m){
+  S.muted = m; Sfx.muted = m;
+  var b = $('#btnMute');
+  b.textContent = m ? '🔇' : '🔊';
+  b.classList.toggle('off', m);
+  try{ localStorage.setItem('lineflow.muted', m ? '1' : '0'); }catch(e){}
+}
+
+try{ if(localStorage.getItem('lineflow.muted') === '1') S.muted = true; }catch(e){}
+Sfx.muted = S.muted;
+
+/* ============================================================
+   12. 메인 루프
+   ============================================================ */
+function loop(ts){
+  requestAnimationFrame(loop);
+  var now = ts / 1000;
+  var dt = S.lastTs ? now - S.lastTs : 0;
+  S.lastTs = now;
+  if(dt > 0.06) dt = 0.06;
+  if(dt < 0) dt = 0;
+
+  if(S.running && !S.paused && !S.over){
+    step(dt * S.speed);
+    S.panelT += dt;
+  }
+  renderFrame(dt);
+  if(S.running && !S.paused && S.panelT > 0.2){
+    S.panelT = 0;
+    updatePanel();
+  }
+}
+
+/* ============================================================
+   13. 초기화 / 이벤트
+   ============================================================ */
+document.addEventListener('pointerdown', function(){ Sfx.ensure(); }, {passive:true});
+
+$('#btnSpd').addEventListener('click', function(){ upgrade('spd'); });
+$('#btnBuf').addEventListener('click', function(){ upgrade('buf'); });
+$('#btnSplit').addEventListener('click', function(){ upgrade('split'); });
+$('#btnSpeedTop').addEventListener('click', function(){ setSpeed(S.speed === 1 ? 2 : 1); });
+$('#btnPause').addEventListener('click', function(){ if(S.paused) resume(); else showPause(); });
+$('#btnMute').addEventListener('click', function(){ setMuted(!S.muted); });
+
+document.addEventListener('visibilitychange', function(){
+  if(document.hidden && S.running && !S.paused && !S.over){ showPause(); }
+});
+
+var rz = null;
+function onResize(){
+  clearTimeout(rz);
+  rz = setTimeout(function(){ layout(); }, 60);
+}
+window.addEventListener('resize', onResize);
+window.addEventListener('orientationchange', onResize);
+
+/* 스타일 키프레임 (flt) 주입 */
+var kf = document.createElement('style');
+kf.textContent = '@keyframes flt{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}' +
+  '25%{opacity:1;transform:translate(-50%,-90%) scale(1.1)}' +
+  '100%{opacity:0;transform:translate(-50%,-190%) scale(.95)}}' +
+  '@keyframes flt2{0%{opacity:0;transform:translate(-50%,-50%) scale(.75)}' +
+  '20%{opacity:1;transform:translate(-50%,-70%) scale(1.12)}' +
+  '100%{opacity:0;transform:translate(-50%,-135%) scale(1)}}';
+document.head.appendChild(kf);
+
+/* 키보드: 1/2/3 업그레이드, Space 일시정지 */
+window.addEventListener('keydown', function(e){
+  if(e.key === '1') upgrade('spd');
+  else if(e.key === '2') upgrade('buf');
+  else if(e.key === '3') upgrade('split');
+  else if(e.key === ' '){ e.preventDefault(); if(S.paused) resume(); else showPause(); }
+});
+
+/* 테스트 훅 */
+window.LF = {
+  S:S, G:G, STAGES:STAGES, prog:prog,
+  start: function(i){ startStage(i); },
+  upgrade: upgrade,
+  select: select,
+  setSpeed: setSpeed,
+  pause: showPause,
+  resume: resume,
+  menu: showStageSelect,
+  title: showTitle,
+  state: function(){
+    return {
+      stage:S.si, running:S.running, paused:S.paused, over:S.over,
+      produced:S.produced, target:S.cfg?S.cfg.target:0, defects:S.defects,
+      coins:S.coins, timeLeft:Math.round(S.timeLeft*10)/10, speed:S.speed,
+      sel:S.sel,
+      stations:S.stations.map(function(st){
+        return {k:st.key, lvl:st.lvl, bufLvl:st.bufLvl, split:st.split, bufCap:st.bufCap,
+                queue:st.queue.length, down:st.down>0, slow:st.slowT>0, eff:Math.round(effBase(st)*100)/100};
+      })
+    };
+  }
+};
+
+/* 시작 */
+buildField(STAGES[0]);
+layout();
+setMuted(S.muted);
+showTitle();
+requestAnimationFrame(loop);
+
+/* 레이아웃 안정화 후 재계산 */
+setTimeout(layout, 50);
+setTimeout(layout, 300);
+window.addEventListener('load', function(){ layout(); });
+
+})();
+</script>
+</body>
+</html>
