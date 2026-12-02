@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="light"
+      data-title-en="UPH: Units per Hour, Effective Cycle and Shift Planning — IE Field Kit"
+      data-title-kr="UPH: 시간당 생산량, 유효 사이클, 교대조 계획 — IE Field Kit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UPH: Units per Hour, Effective Cycle and Shift Planning — IE Field Kit</title>
+<meta name="description" content="How UPH is calculated from cycle time and efficiency, why the effective cycle matters more than the rated one, a worked example in both modes, and how to turn UPH into a shift plan that holds." data-desc-kr="사이클타임과 효율에서 UPH를 구하는 방법, 정격 사이클보다 유효 사이클이 중요한 이유, 두 방식의 계산 예시, 그리고 지켜지는 교대조 계획으로 바꾸는 법.">
+<meta name="theme-color" content="#0b1626">
+<meta name="google-adsense-account" content="ca-pub-4320194362581074">
+<link rel="canonical" href="https://juyongpark0330.github.io/guides/uph.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M9 23V9h3v14H9zm6 0V9h3l5 8V9h3v14h-3l-5-8v8h-3z' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IE Field Kit">
+<meta property="og:title" content="UPH: Units per Hour, Effective Cycle and Shift Planning">
+<meta property="og:description" content="Cycle time and efficiency into UPH, a worked example in both modes, and how to convert UPH into a shift plan.">
+<meta property="og:url" content="https://juyongpark0330.github.io/guides/uph.html">
+<meta name="twitter:card" content="summary">
+<script>
+try{
+  var st=localStorage.getItem('iekit.theme.v1');
+  if(st==='dark'||(!st&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){
+    document.documentElement.dataset.theme='dark';
+  }
+}catch(e){}
+</script>
+<link rel="stylesheet" href="/assets/doc.css">
+<script src="/assets/doc.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4320194362581074" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"UPH: Units per Hour, Effective Cycle and Shift Planning","description":"How UPH is calculated from cycle time and efficiency, a worked example, and how to turn UPH into a shift plan.","url":"https://juyongpark0330.github.io/guides/uph.html","inLanguage":["en","ko"],"datePublished":"2026-12-02","dateModified":"2026-12-02","author":{"@type":"Person","name":"@Marin78826","url":"https://www.youtube.com/@Marin78826"},"publisher":{"@type":"Organization","name":"IE Field Kit","url":"https://juyongpark0330.github.io/"},"isPartOf":{"@type":"WebSite","name":"IE Field Kit","url":"https://juyongpark0330.github.io/"}}
+</script>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true">IE</span>
+      <span>
+        <span class="bname">IE Field Kit</span>
+        <span class="btag" data-i18n="brand.tag">Shop-floor calculators for industrial engineers</span>
+      </span>
+    </a>
+    <div class="tools">
+      <a class="ghost" href="/" data-i18n="nav.calc">Calculators</a>
+      <a class="ghost" href="/guides/" data-i18n="nav.guides" aria-current="page">Guides</a>
+      <a class="ghost" href="/games/" data-i18n="nav.games">Games</a>
+      <div class="seg" role="group" aria-label="Language" data-i18n-aria="lang.label">
+        <button class="langbtn on" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="langbtn" type="button" data-lang="kr" aria-pressed="false">한국어</button>
+      </div>
+      <button class="iconbtn" type="button" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article class="doc">
+      <p class="crumb"><a href="/guides/" data-i18n="crumb.guides">Guides</a><span aria-hidden="true">/</span><span data-i18n="crumb.here">UPH</span></p>
+      <span class="kicker" data-i18n="kicker">Method guide 04 · Output planning</span>
+      <h1 data-i18n="h1">UPH: turning a cycle time into an hour of output</h1>
+      <p class="lede" data-i18n="lede">UPH — units per hour — is the language production plans are usually written in: so many pieces an hour, so many per shift, so many shifts to finish the order. It is a simple division, and it is wrong in a predictable way whenever the rated cycle is used instead of the effective one.</p>
+      <p class="meta-line">
+        <span data-i18n="meta.time">About 8 minutes to read</span>
+        <span data-i18n="meta.level">Level: works with a calculator</span>
+        <span data-i18n="meta.updated">Updated 2 December 2026</span>
+      </p>
+
+      <div class="toc">
+        <p class="tt" data-i18n="toc.t">On this page</p>
+        <ol>
+          <li><a href="#what" data-i18n="toc1">What UPH answers</a></li>
+          <li><a href="#formula" data-i18n="toc2">The formula and the effective cycle</a></li>
+          <li><a href="#example" data-i18n="toc3">A worked example</a></li>
+          <li><a href="#staff" data-i18n="toc4">The same line, by staffing</a></li>
+          <li><a href="#compare" data-i18n="toc5">UPH, takt and capacity</a></li>
+          <li><a href="#read" data-i18n="toc6">Reading an output number</a></li>
+          <li><a href="#mistakes" data-i18n="toc7">Seven common mistakes</a></li>
+          <li><a href="#plan" data-i18n="toc8">From UPH to a shift plan</a></li>
+        </ol>
+      </div>
+
+      <h2 id="what" data-i18n="s1.h">1. What UPH answers</h2>
+      <p data-i18n="s1.p1">UPH is the number of good units a line or cell completes in one hour. It answers the questions a supervisor and a planner ask all day: how many do we finish this shift, how many hours will this order take, do we need a second shift. It is a <b>rate at the constraint</b>, so it describes the whole line, not the average station.</p>
+      <p data-i18n="s1.p2">Two versions of the number exist and they must not be mixed. <b>Theoretical UPH</b> assumes the rated cycle with no losses — useful for comparing equipment. <b>Effective UPH</b> includes the losses that always happen: pace variation, minor stops, allowances, waiting for material. Plans should use the effective figure; equipment comparisons should use the theoretical one, with the basis stated.</p>
+
+      <h2 id="formula" data-i18n="s2.h">2. The formula and the effective cycle</h2>
+      <div class="formula">
+        <p>UPH = 3,600 ÷ effective cycle time (seconds)
+Effective cycle = cycle time ÷ efficiency
+Effective cycle = work content ÷ (operators × efficiency)</p>
+        <span class="sub" data-i18n="s2.fsub">Efficiency is a fraction: 90% enters the formula as 0.90. A lower efficiency lengthens the effective cycle and lowers UPH.</span>
+      </div>
+      <p data-i18n="s2.p1">The first route starts from a measured cycle at the bottleneck. The second starts from work content and a crew, which is more useful when you are choosing a crew size rather than measuring an existing line. Both produce a cycle time, and everything else follows from it:</p>
+      <div class="formula">
+        <p>Shift output = UPH × (shift minutes − planned stops) ÷ 60</p>
+      </div>
+      <p data-i18n="s2.p2">Note where efficiency goes and where it does not. It belongs in the cycle time, once. If the measured cycle already includes the operator's normal pace, applying an efficiency factor on top double-counts the loss and makes the plan pessimistic — a common way for a plan to be quietly ignored.</p>
+
+      <h2 id="example" data-i18n="s3.h">3. A worked example</h2>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th data-i18n="t.input">Input</th><th data-i18n="t.value">Value</th></tr></thead>
+          <tbody>
+            <tr><td data-i18n="t.i1">Cycle time at the bottleneck</td><td class="num">60 s per unit</td></tr>
+            <tr><td data-i18n="t.i2">Efficiency (allowances, minor stops, pace)</td><td class="num">90 %</td></tr>
+            <tr><td data-i18n="t.i3">Shift length</td><td class="num">480 min</td></tr>
+            <tr><td data-i18n="t.i4">Planned stops in the shift</td><td class="num">30 min</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 data-i18n="s3.h1">Effective cycle and UPH</h3>
+      <div class="formula">
+        <p>Effective cycle = 60 ÷ 0.90 = 66.7 s
+UPH = 3,600 ÷ 66.7 = 54.0 units/h</p>
+      </div>
+      <h3 data-i18n="s3.h2">Shift output</h3>
+      <div class="formula">
+        <p>Production minutes = 480 − 30 = 450 min = 7.5 h
+Shift output = 54.0 × 7.5 = 405 units</p>
+      </div>
+      <p data-i18n="s3.p3">The rated cycle of 60 seconds would have promised 60 units an hour and 450 a shift. The effective calculation promises 54 and 405 — a 10% difference, which is exactly the efficiency assumption and not a rounding error. A plan built on the first number misses by 45 units every shift, and the line gets the reputation of not delivering when the plan was simply optimistic.</p>
+
+      <h2 id="staff" data-i18n="s4.h">4. The same line, by staffing</h2>
+      <p data-i18n="s4.p1">Suppose the line is four operators and the work content is 240 seconds per unit. The second route gives the same answer, which is a useful check that the two definitions agree:</p>
+      <div class="formula">
+        <p>Effective cycle = 240 ÷ (4 × 0.90) = 66.7 s
+UPH = 3,600 ÷ 66.7 = 54.0 units/h</p>
+      </div>
+      <p data-i18n="s4.p2">Now change one input at a time and the sensitivity becomes visible:</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th data-i18n="t.change">Change</th><th data-i18n="t.eff">Effective cycle</th><th data-i18n="t.uph">UPH</th><th data-i18n="t.shift">Shift output</th></tr></thead>
+          <tbody>
+            <tr><td data-i18n="t.c0">Base case</td><td class="num">66.7 s</td><td class="num">54.0</td><td class="num">405</td></tr>
+            <tr><td data-i18n="t.c1">Efficiency 90% → 95%</td><td class="num">63.2 s</td><td class="num">57.0</td><td class="num">427</td></tr>
+            <tr><td data-i18n="t.c2">One more operator (5 total)</td><td class="num">53.3 s</td><td class="num">67.5</td><td class="num">506</td></tr>
+            <tr><td data-i18n="t.c3">Work content 240 → 220 s</td><td class="num">61.1 s</td><td class="num">58.9</td><td class="num">442</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p data-i18n="s4.p3">The table shows why UPH conversations go wrong. A five-point efficiency gain is worth 22 units a shift; one more operator is worth 101; a 20-second work-content reduction is worth 37. Management tends to ask for effort, which is the first row, while the larger answers sit in the crew and the method.</p>
+
+      <h2 id="compare" data-i18n="s5.h">5. UPH, takt and capacity</h2>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th data-i18n="t.term">Term</th><th data-i18n="t.means">What it is</th><th data-i18n="t.why">Where it is used</th></tr></thead>
+          <tbody>
+            <tr><td><b>UPH</b></td><td data-i18n="t.up">Good units per hour at the effective cycle</td><td data-i18n="t.upw">Shift and order planning, labour and line comparisons</td></tr>
+            <tr><td><b>Takt time</b></td><td data-i18n="t.tk">Seconds per unit the customer demand requires</td><td data-i18n="t.tkw">Setting the pace and the crew; comparing demand against capability</td></tr>
+            <tr><td><b>Capacity</b></td><td data-i18n="t.cap">Units possible in a given window at a given crew</td><td data-i18n="t.capw">Deciding whether an order fits, and what it would take if it does not</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p data-i18n="s5.p1">The useful comparison is UPH against the required rate. Required rate = demand ÷ production hours. In the example, 405 units per 7.5 hours is 54 an hour; if the order needs 420 a shift, the required rate is 56 an hour, and the line falls 4% short — which is a crew, method or overtime decision, not a matter of asking people to try harder.</p>
+
+      <h2 id="read" data-i18n="s6.h">6. Reading an output number</h2>
+      <p data-i18n="s6.p1">An output figure on a board is a claim until it is qualified. Four things change what it means:</p>
+      <ul>
+        <li data-i18n="s6.li1"><b>Good or total.</b> Units started, units completed and good units are three different numbers. Plans should be written in good units, because that is what ships.</li>
+        <li data-i18n="s6.li2"><b>Which hours.</b> Output in the first hour after start-up is lower than the fourth. A single average hides the ramp-up, and a plan that assumes a flat hour will miss early and catch up late.</li>
+        <li data-i18n="s6.li3"><b>What the crew size was.</b> 405 units from four operators and 405 from six are different performances. That is what units per labour hour is for.</li>
+        <li data-i18n="s6.li4"><b>Whether the line was fed.</b> An output number reached by starving the line of material at the end of the shift is not a rate; it is a withdrawal from inventory.</li>
+      </ul>
+      <div class="callout">
+        <p class="ch" data-i18n="s6.ch">Units per labour hour</p>
+        <p data-i18n="s6.p2">UPLH = units ÷ (operators × hours). In the example, 405 ÷ (4 × 7.5) = 13.5 units per labour hour. It is the fairer comparison between two lines with different crewing, and it moves in the opposite direction when a line is overstaffed even though UPH looks fine.</p>
+      </div>
+
+      <h2 id="mistakes" data-i18n="s7.h">7. Seven common mistakes</h2>
+      <ol>
+        <li data-i18n="s7.li1"><b>Using the rated cycle.</b> The nameplate or the fastest observed cycle ignores the losses that happen every hour. Plans built on it are missed by design.</li>
+        <li data-i18n="s7.li2"><b>Applying efficiency twice.</b> If the measured cycle already reflects normal pace, multiplying by efficiency again makes the plan too low and trains people to ignore it.</li>
+        <li data-i18n="s7.li3"><b>Dividing by a shift that includes breaks.</b> Paid minutes are not production minutes; subtract planned stops first.</li>
+        <li data-i18n="s7.li4"><b>Confusing UPH with UPLH.</b> Output per hour and output per labour hour answer different questions and one can improve while the other falls.</li>
+        <li data-i18n="s7.li5"><b>Assuming one efficiency all day.</b> Start-up, shift change and the last hour before maintenance are not the same. Use a weighted efficiency or plan hourly.</li>
+        <li data-i18n="s7.li6"><b>Planning to 100% of capacity.</b> A plan with no room for a minor stop is a plan that fails on the first one. Leave a margin, or state the risk explicitly.</li>
+        <li data-i18n="s7.li7"><b>Forgetting yield.</b> If 2% is scrapped, 405 completed units give about 397 good ones. An order is measured in good units.</li>
+      </ol>
+
+      <h2 id="plan" data-i18n="s8.h">8. From UPH to a shift plan</h2>
+      <p data-i18n="s8.p1">Once UPH is trustworthy, an order becomes arithmetic. An order of 5,000 good units at 405 per shift needs 5,000 ÷ 405 = 12.35, so 13 shifts — with the last one partly used. If 2% is expected to be scrapped, the completed quantity must be 5,000 ÷ 0.98 = 5,102, and the answer becomes 12.6 → 13 shifts, with a little more margin.</p>
+      <p data-i18n="s8.p2">Two refinements make the plan survive contact with the floor. First, add ramp-up and changeover time as blocks, not as an efficiency haircut spread over the whole order. Second, express the plan in the unit the line counts in — if the line counts completed units and the customer counts good ones, the plan needs both numbers on it, or the gap will be discovered at the end.</p>
+
+      <div class="cta">
+        <div>
+          <p class="ct" data-i18n="cta.t">Simulate output for your line</p>
+          <p class="cs" data-i18n="cta.s">By cycle time or by staffing: UPH, effective cycle, shift output and the efficiency you used, updated as you type.</p>
+        </div>
+        <a href="/#uph" data-i18n="cta.a">Open the UPH calculator →</a>
+      </div>
+
+      <h2 id="related" data-i18n="rel.h">Related guides</h2>
+      <ul class="rel">
+        <li><a href="/guides/takt-time.html" data-i18n="rel.1">Takt time: the required pace UPH has to beat</a></li>
+        <li><a href="/guides/oee.html" data-i18n="rel.2">OEE: where the efficiency in the effective cycle comes from</a></li>
+        <li><a href="/guides/line-balancing.html" data-i18n="rel.3">Line balancing: lowering the bottleneck cycle that sets UPH</a></li>
+      </ul>
+
+      <nav class="pager" aria-label="Guides">
+        <a href="/guides/line-balancing.html"><span class="pl" data-i18n="pager.prev">Previous</span><span class="pt" data-i18n="pager.prev.t">Line balancing and bottlenecks</span></a>
+        <a href="/guides/"><span class="pl" data-i18n="pager.all">All guides</span><span class="pt" data-i18n="pager.all.t">Four method guides for shop-floor numbers</span></a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <div class="bname">IE Field Kit</div>
+      <p data-i18n="foot.note">No account, no tracking. Every calculation runs in your browser and saved results stay on your device.</p>
+    </div>
+    <nav class="foot-links" aria-label="Site information">
+      <a href="/" data-i18n="nav.calc">Calculators</a>
+      <a href="/guides/" data-i18n="foot.guides">Guides</a>
+      <a href="/about.html" data-i18n="foot.about">About</a>
+      <a href="/privacy.html" data-i18n="foot.privacy">Privacy Policy</a>
+      <a href="/contact.html" data-i18n="foot.contact">Contact</a>
+      <a href="/games/" data-i18n="foot.games">Games</a>
+      <a href="/chajazak/" data-i18n="foot.chajazak">Chajazak app</a>
+      <a href="https://www.youtube.com/@Marin78826" target="_blank" rel="noopener">YouTube · @Marin78826</a>
+    </nav>
+    <p class="copy" data-i18n="foot.rights">© 2026 IE Field Kit · Built by an industrial engineer · Content and videos © @Marin78826</p>
+  </div>
+</footer>
+
+<script type="application/json" id="i18n-kr">
+{
+  "crumb.guides": "가이드",
+  "crumb.here": "UPH",
+  "kicker": "방법론 가이드 04 · 생산량 계획",
+  "h1": "UPH: 사이클타임을 한 시간의 생산량으로",
+  "lede": "UPH(시간당 생산량)는 생산계획이 쓰는 언어입니다. 시간당 몇 개, 교대조당 몇 개, 주문을 끝내려면 몇 교대조. 단순한 나눗셈이고, 정격 사이클 대신 유효 사이클을 쓰지 않으면 예측 가능한 방식으로 틀립니다.",
+  "meta.time": "읽는 데 약 8분",
+  "meta.level": "수준: 계산기와 함께 쓰는 단계",
+  "meta.updated": "2026년 12월 2일 갱신",
+
+  "toc.t": "이 페이지의 목차",
+  "toc1": "UPH가 답하는 질문",
+  "toc2": "공식과 유효 사이클",
+  "toc3": "계산 예시",
+  "toc4": "같은 라인을 인원 기준으로",
+  "toc5": "UPH, 탁트, 능력",
+  "toc6": "생산량 숫자 읽기",
+  "toc7": "흔한 실수 일곱 가지",
+  "toc8": "UPH에서 교대조 계획으로",
+
+  "s1.h": "1. UPH가 답하는 질문",
+  "s1.p1": "UPH는 라인이나 셀이 한 시간에 완성하는 양품 수입니다. 관리자와 계획 담당자가 하루 종일 묻는 질문에 답합니다. 이번 교대조에 몇 개를 끝내나, 이 주문에 몇 시간이 걸리나, 두 번째 교대조가 필요한가. <b>제약 공정의 속도</b>이므로 라인 전체를 설명하고, 평균 공정을 설명하지 않습니다.",
+  "s1.p2": "이 숫자에는 두 가지 판본이 있고 섞으면 안 됩니다. <b>이론 UPH</b>는 손실이 전혀 없는 정격 사이클을 가정합니다. 설비 비교에 쓸모 있습니다. <b>유효 UPH</b>는 항상 일어나는 손실 — 페이스 변동, 순간 정지, 여유율, 자재 대기 — 을 포함합니다. 계획에는 유효 값을 쓰고, 설비 비교에는 이론 값을 쓰되 근거를 밝혀야 합니다.",
+
+  "s2.h": "2. 공식과 유효 사이클",
+  "t.input": "입력",
+  "t.value": "값",
+  "t.i1": "병목 공정의 사이클타임",
+  "t.i2": "효율(여유율, 순간 정지, 페이스)",
+  "t.i3": "교대조 길이",
+  "t.i4": "교대조 내 계획 정지",
+  "s2.fsub": "효율은 소수로 넣습니다. 90%는 0.90입니다. 효율이 낮을수록 유효 사이클이 길어지고 UPH가 낮아집니다.",
+  "s2.p1": "첫 번째 방식은 병목에서 측정한 사이클에서 출발합니다. 두 번째는 작업량과 인원에서 출발하며, 기존 라인을 재는 것이 아니라 인원 규모를 고를 때 더 유용합니다. 둘 다 사이클타임을 만들고 나머지는 거기서 따라옵니다.",
+  "s2.p2": "효율이 어디에 들어가고 어디에 들어가지 않는지 보세요. 사이클타임 안에 한 번만 들어갑니다. 측정한 사이클이 이미 작업자의 정상 페이스를 담고 있다면 그 위에 효율을 또 곱하는 것은 손실을 두 번 세는 일이고 계획을 비관적으로 만듭니다. 계획이 조용히 무시되는 흔한 이유입니다.",
+
+  "s3.h": "3. 계산 예시",
+  "s3.h1": "유효 사이클과 UPH",
+  "s3.h2": "교대조 생산량",
+  "s3.p3": "정격 사이클 60초는 시간당 60개, 교대조 450개를 약속했을 것입니다. 유효 계산은 54개와 405개를 약속합니다. 10% 차이는 정확히 효율 가정만큼이고 반올림 오차가 아닙니다. 첫 숫자로 세운 계획은 교대조마다 45개씩 모자라고, 라인은 일을 못 한다는 평판을 얻습니다. 계획이 그냥 낙관적이었을 뿐인데도요.",
+
+  "s4.h": "4. 같은 라인을 인원 기준으로",
+  "s4.p1": "인원이 네 명이고 제품 하나의 작업량이 240초라고 해 봅시다. 두 번째 방식도 같은 답을 냅니다. 두 정의가 맞는다는 좋은 검산입니다.",
+  "s4.p2": "이제 입력을 하나씩 바꾸면 민감도가 보입니다.",
+  "t.change": "변화",
+  "t.eff": "유효 사이클",
+  "t.uph": "UPH",
+  "t.shift": "교대조 생산량",
+  "t.c0": "기준",
+  "t.c1": "효율 90% → 95%",
+  "t.c2": "인원 한 명 추가(총 5명)",
+  "t.c3": "작업량 240 → 220초",
+  "s4.p3": "이 표가 UPH 논의가 어긋나는 이유를 보여 줍니다. 효율 5%p 개선은 교대조 22개, 인원 한 명은 101개, 작업량 20초 감소는 37개입니다. 경영은 대개 첫 줄인 노력을 요구하는데, 더 큰 답은 인원과 방법 쪽에 있습니다.",
+
+  "s5.h": "5. UPH, 탁트, 능력",
+  "t.term": "용어",
+  "t.means": "무엇인가",
+  "t.why": "어디에 쓰나",
+  "t.up": "유효 사이클 기준 시간당 양품 수",
+  "t.upw": "교대조·주문 계획, 인력·라인 비교",
+  "t.tk": "고객 수요가 요구하는 제품당 초",
+  "t.tkw": "속도와 인원 설정, 수요와 능력의 비교",
+  "t.cap": "주어진 시간과 인원으로 가능한 수량",
+  "t.capw": "주문이 들어가는지, 안 되면 무엇이 필요한지 판단",
+  "s5.p1": "쓸모 있는 비교는 UPH 대 필요 속도입니다. 필요 속도 = 수요 ÷ 생산시간. 예시에서 7.5시간에 405개는 시간당 54개입니다. 주문이 교대조 420개라면 필요 속도는 56개이고 라인은 4% 모자랍니다. 그것은 인원·방법·잔업의 결정이지 더 애써 달라는 문제가 아닙니다.",
+
+  "s6.h": "6. 생산량 숫자 읽기",
+  "s6.p1": "게시판의 생산량은 조건이 붙기 전까지는 주장입니다. 뜻을 바꾸는 것이 네 가지 있습니다.",
+  "s6.li1": "<b>양품인가 총량인가.</b> 착수, 완성, 양품은 서로 다른 숫자입니다. 계획은 양품으로 써야 합니다. 출하되는 것이 양품이니까요.",
+  "s6.li2": "<b>어느 시간대인가.</b> 시동 후 첫 시간의 생산량은 네 번째 시간보다 낮습니다. 평균 하나는 램프업을 가리고, 매 시간이 평평하다고 가정한 계획은 초반에 모자라고 후반에 만회합니다.",
+  "s6.li3": "<b>인원이 몇 명이었나.</b> 네 명으로 405개와 여섯 명으로 405개는 다른 성과입니다. 노동시간당 생산량이 필요한 이유입니다.",
+  "s6.li4": "<b>라인에 자재가 공급됐나.</b> 교대조 끝에 자재를 끊어 만든 생산량은 속도가 아니라 재고에서 꺼낸 것입니다.",
+  "s6.ch": "노동시간당 생산량",
+  "s6.p2": "UPLH = 생산량 ÷ (인원 × 시간). 예시에서 405÷(4×7.5)=13.5개/노동시간입니다. 인원 구성이 다른 두 라인을 공정하게 비교하는 지표이고, UPH는 멀쩡해 보여도 라인에 인원이 과할 때 반대 방향으로 움직입니다.",
+
+  "s7.h": "7. 흔한 실수 일곱 가지",
+  "s7.li1": "<b>정격 사이클 쓰기.</b> 명판이나 관측된 최고 사이클은 매시간 일어나는 손실을 무시합니다. 그 위에 세운 계획은 설계상 어긋납니다.",
+  "s7.li2": "<b>효율을 두 번 적용.</b> 측정 사이클이 이미 정상 페이스를 담고 있다면 효율을 또 곱하는 것은 계획을 낮게 만들고 사람들에게 무시하도록 훈련시킵니다.",
+  "s7.li3": "<b>휴식 포함 교대조로 나누기.</b> 유급 분은 생산 분이 아닙니다. 계획 정지를 먼저 빼세요.",
+  "s7.li4": "<b>UPH와 UPLH 혼동.</b> 시간당 생산량과 노동시간당 생산량은 다른 질문에 답하고, 하나가 좋아지는 동안 다른 하나가 나빠질 수 있습니다.",
+  "s7.li5": "<b>하루 종일 같은 효율 가정.</b> 시동, 교대 인수인계, 정비 전 마지막 시간은 같지 않습니다. 가중 효율을 쓰거나 시간대별로 계획하세요.",
+  "s7.li6": "<b>능력 100%로 계획.</b> 작은 정지 한 번의 여유도 없는 계획은 첫 정지에서 실패합니다. 여유를 두거나 위험을 분명히 적으세요.",
+  "s7.li7": "<b>수율 잊기.</b> 2%가 폐기되면 완성 405개는 양품 약 397개입니다. 주문은 양품으로 셉니다.",
+
+  "s8.h": "8. UPH에서 교대조 계획으로",
+  "s8.p1": "UPH를 믿을 수 있게 되면 주문은 산수가 됩니다. 양품 5,000개 주문에 교대조당 405개면 5,000÷405=12.35이므로 13교대조이고 마지막은 일부만 씁니다. 2% 폐기가 예상되면 완성 수량은 5,000÷0.98=5,102개가 되어 12.6, 즉 13교대조에 여유가 조금 더 붙습니다.",
+  "s8.p2": "계획이 현장에서 살아남게 하는 다듬기 두 가지. 첫째, 램프업과 체인지오버 시간은 주문 전체에 뿌리는 효율 깎기가 아니라 덩어리로 넣으세요. 둘째, 라인이 세는 단위로 계획을 적으세요. 라인은 완성품을 세고 고객은 양품을 센다면 두 숫자가 계획서에 함께 있어야 하고, 아니면 차이는 마지막에 발견됩니다.",
+
+  "cta.t": "내 라인의 생산량을 시뮬레이션하세요",
+  "cta.s": "사이클 기준 또는 인원 기준으로: UPH, 유효 사이클, 교대조 생산량, 사용한 효율이 입력하는 대로 바뀝니다.",
+  "cta.a": "UPH 계산기 열기 →",
+
+  "rel.h": "관련 가이드",
+  "rel.1": "탁트타임: UPH가 넘어야 하는 필요 속도",
+  "rel.2": "OEE: 유효 사이클의 효율은 어디서 오는가",
+  "rel.3": "라인 밸런싱: UPH를 정하는 병목 사이클 낮추기",
+
+  "pager.prev": "이전",
+  "pager.prev.t": "라인 밸런싱과 병목",
+  "pager.all": "가이드 전체",
+  "pager.all.t": "현장 숫자를 위한 방법론 가이드 네 편",
+
+  "foot.note": "회원가입도 추적도 없습니다. 계산은 브라우저 안에서만 이루어지고 저장한 결과는 이 기기에 남습니다.",
+  "foot.guides": "가이드",
+  "foot.about": "소개",
+  "foot.privacy": "개인정보 처리방침",
+  "foot.contact": "문의",
+  "foot.games": "게임",
+  "foot.chajazak": "차자작 앱",
+  "foot.rights": "© 2026 IE Field Kit · 현장에서 쓴 도구 · 콘텐츠 © @Marin78826",
+  "brand.tag": "산업공학 엔지니어를 위한 현장 계산기",
+  "nav.calc": "계산기",
+  "nav.guides": "가이드",
+  "nav.games": "게임",
+  "lang.label": "언어"
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="light"
+      data-title-en="Takt Time: Formula, Worked Example and Crewing — IE Field Kit"
+      data-title-kr="탁트타임: 공식, 계산 예시, 필요 인원 산정 — IE Field Kit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Takt Time: Formula, Worked Example and Crewing — IE Field Kit</title>
+<meta name="description" content="How takt time is derived from available time and demand, how to turn it into a required crew, a worked example with every step shown, and the mistakes that quietly break a line plan." data-desc-kr="가용시간과 수요에서 탁트타임을 구하는 방법, 그것으로 필요 인원을 계산하는 방법, 전 과정을 보여 주는 계산 예시, 그리고 라인 계획을 조용히 망가뜨리는 실수들.">
+<meta name="theme-color" content="#0b1626">
+<meta name="google-adsense-account" content="ca-pub-4320194362581074">
+<link rel="canonical" href="https://juyongpark0330.github.io/guides/takt-time.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M9 23V9h3v14H9zm6 0V9h3l5 8V9h3v14h-3l-5-8v8h-3z' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IE Field Kit">
+<meta property="og:title" content="Takt Time: Formula, Worked Example and Crewing">
+<meta property="og:description" content="Derive takt time from available time and demand, then turn it into a crew size. Worked example, floor interpretation and common mistakes.">
+<meta property="og:url" content="https://juyongpark0330.github.io/guides/takt-time.html">
+<meta name="twitter:card" content="summary">
+<script>
+try{
+  var st=localStorage.getItem('iekit.theme.v1');
+  if(st==='dark'||(!st&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){
+    document.documentElement.dataset.theme='dark';
+  }
+}catch(e){}
+</script>
+<link rel="stylesheet" href="/assets/doc.css">
+<script src="/assets/doc.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4320194362581074" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"Takt Time: Formula, Worked Example and Crewing","description":"How takt time is derived from available time and demand, how to convert it into a required crew, a worked example, and common mistakes.","url":"https://juyongpark0330.github.io/guides/takt-time.html","inLanguage":["en","ko"],"datePublished":"2026-12-02","dateModified":"2026-12-02","author":{"@type":"Person","name":"@Marin78826","url":"https://www.youtube.com/@Marin78826"},"publisher":{"@type":"Organization","name":"IE Field Kit","url":"https://juyongpark0330.github.io/"},"isPartOf":{"@type":"WebSite","name":"IE Field Kit","url":"https://juyongpark0330.github.io/"}}
+</script>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true">IE</span>
+      <span>
+        <span class="bname">IE Field Kit</span>
+        <span class="btag" data-i18n="brand.tag">Shop-floor calculators for industrial engineers</span>
+      </span>
+    </a>
+    <div class="tools">
+      <a class="ghost" href="/" data-i18n="nav.calc">Calculators</a>
+      <a class="ghost" href="/guides/" data-i18n="nav.guides" aria-current="page">Guides</a>
+      <a class="ghost" href="/games/" data-i18n="nav.games">Games</a>
+      <div class="seg" role="group" aria-label="Language" data-i18n-aria="lang.label">
+        <button class="langbtn on" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="langbtn" type="button" data-lang="kr" aria-pressed="false">한국어</button>
+      </div>
+      <button class="iconbtn" type="button" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article class="doc">
+      <p class="crumb"><a href="/guides/" data-i18n="crumb.guides">Guides</a><span aria-hidden="true">/</span><span data-i18n="crumb.here">Takt time</span></p>
+      <span class="kicker" data-i18n="kicker">Method guide 01 · Line pacing</span>
+      <h1 data-i18n="h1">Takt time: the pace a line has to keep</h1>
+      <p class="lede" data-i18n="lede">Takt time is the single number that connects what the customer ordered to how fast one unit has to leave the line. Get it wrong and every other plan on the floor is built on sand: the crew is sized to the wrong pace and the line either idles or misses the shipment.</p>
+      <p class="meta-line">
+        <span data-i18n="meta.time">About 9 minutes to read</span>
+        <span data-i18n="meta.level">Level: works with a calculator</span>
+        <span data-i18n="meta.updated">Updated 2 December 2026</span>
+      </p>
+
+      <div class="toc">
+        <p class="tt" data-i18n="toc.t">On this page</p>
+        <ol>
+          <li><a href="#what" data-i18n="toc1">What takt time says</a></li>
+          <li><a href="#formula" data-i18n="toc2">The formula in workable units</a></li>
+          <li><a href="#example" data-i18n="toc3">A worked example</a></li>
+          <li><a href="#crew" data-i18n="toc4">From takt to a crew</a></li>
+          <li><a href="#read" data-i18n="toc5">Reading the result on the floor</a></li>
+          <li><a href="#demand" data-i18n="toc6">When demand changes</a></li>
+          <li><a href="#inputs" data-i18n="toc7">Measuring the two inputs honestly</a></li>
+          <li><a href="#mistakes" data-i18n="toc8">Seven common mistakes</a></li>
+          <li><a href="#limits" data-i18n="toc9">Where takt stops being useful</a></li>
+        </ol>
+      </div>
+
+      <h2 id="what" data-i18n="s1.h">1. What takt time says — and what it does not</h2>
+      <p data-i18n="s1.p1">Takt time is the available production time divided by the quantity the customer needs in that time. It is a <b>pace</b>: one finished unit every so many seconds. It is not the cycle time of any particular station, and it is not a target that operations sets for itself — it comes from outside, from demand.</p>
+      <p data-i18n="s1.p2">The word comes from the German <i>Takt</i>, the beat of music. That is the right picture: the line is a metronome, and every process along it has to finish its share of the work inside one beat. A station faster than the beat builds inventory; a station slower than the beat sets the pace for everyone and the beat is lost.</p>
+      <p data-i18n="s1.p3">Two things follow, and they explain most of the confusion around takt:</p>
+      <ul>
+        <li data-i18n="s1.li1">Every station's cycle time must be <b>at or below</b> takt time. Being well below is not a virtue; it is idle capacity that someone is paying for.</li>
+        <li data-i18n="s1.li2">The line's actual output is governed by its <b>bottleneck</b>, never by the average. A line with four stations at 40 seconds and one at 75 seconds does not produce at 47 seconds per unit; it produces at 75.</li>
+      </ul>
+
+      <h2 id="formula" data-i18n="s2.h">2. The formula in units that work</h2>
+      <div class="formula">
+        <p>Takt time = available production time ÷ customer demand
+<span class="sub">Both sides in the same period. Seconds per unit is the most useful unit on a line.</span></p>
+      </div>
+      <p data-i18n="s2.p1">Two conversions cause almost every wrong answer. The first is time: shifts are given in minutes or hours, while cycle times are measured in seconds, so multiply before dividing. The second is the period: if time is per shift, demand must be per shift as well — not per day, not per month.</p>
+      <div class="formula">
+        <p>Available seconds = (shift minutes − planned stops) × 60
+Takt time (s/unit) = available seconds ÷ units required in that shift</p>
+      </div>
+      <p data-i18n="s2.p2">“Available” is doing real work in that formula. It means the time the line is genuinely able to run, after breaks, start-up meetings, planned maintenance and the cleaning at the end of the shift. It does <b>not</b> mean the clock from the first to the last minute of paid time. A 480-minute shift with two 10-minute breaks, a 10-minute meeting and 15 minutes of planned cleaning has 435 minutes available, not 480 — a 9% difference that lands straight on the takt time and on the crew size.</p>
+
+      <h2 id="example" data-i18n="s3.h">3. A worked example</h2>
+      <p data-i18n="s3.p1">The numbers below are invented and rounded, and they are the same ones loaded into the calculator, so every figure can be checked by hand.</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th data-i18n="t.input">Input</th><th data-i18n="t.value">Value</th><th data-i18n="t.note">Note</th></tr></thead>
+          <tbody>
+            <tr><td data-i18n="t.i1">Available production time</td><td class="num">480 min per shift</td><td data-i18n="t.i1n">Already net of breaks, meetings and planned stops</td></tr>
+            <tr><td data-i18n="t.i2">Customer demand</td><td class="num">400 units per shift</td><td data-i18n="t.i2n">Good units required, not units started</td></tr>
+            <tr><td data-i18n="t.i3">Work content per unit</td><td class="num">160 s</td><td data-i18n="t.i3n">Total touch work from a time study, summed over all stations</td></tr>
+            <tr><td data-i18n="t.i4">Operators on the line now</td><td class="num">3 people</td><td data-i18n="t.i4n">The crew as it is today</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 data-i18n="s3.h1">Step 1 — available time in seconds</h3>
+      <div class="formula"><p>480 min × 60 = 28,800 s per shift</p></div>
+      <h3 data-i18n="s3.h2">Step 2 — takt time</h3>
+      <div class="formula"><p>Takt = 28,800 s ÷ 400 units = 72.0 s per unit</p></div>
+      <p data-i18n="s3.p2">So the line must complete one unit every 72 seconds, on average, all shift. That is the beat.</p>
+      <h3 data-i18n="s3.h3">Step 3 — how many operators the work needs</h3>
+      <div class="formula">
+        <p>Required operators = work content ÷ takt time, rounded up
+= 160 ÷ 72 = 2.22 → 3 operators</p>
+        <span class="sub" data-i18n="s3.sub1">People come in whole numbers: 2.22 of an operator is not a person, so the requirement rounds up.</span>
+      </div>
+      <h3 data-i18n="s3.h4">Step 4 — what that crew actually achieves</h3>
+      <div class="formula">
+        <p>Cycle with 3 operators = 160 ÷ 3 = 53.3 s per unit
+Capacity = 28,800 ÷ 53.3 = 540 units per shift
+Utilisation = 160 ÷ (3 × 72) = 74.1 %</p>
+      </div>
+      <p data-i18n="s3.p3">The line can make 540 units against a demand of 400, so demand coverage is 135%. Three operators are needed because two cannot hold the beat (2 × 72 = 144 s of capacity against 160 s of work), but three of them run at about 74% utilisation — roughly 19 seconds of slack inside every 72-second beat.</p>
+      <div class="callout">
+        <p class="ch" data-i18n="s3.ch">What the crew really means</p>
+        <p data-i18n="s3.p4">Utilisation of 74% is not a failure. It is the arithmetic of whole people: the work needs 2.22 operators' worth of time, and the nearest whole number above it is 3. The interesting question is not how to push the figure to 100% but whether that 26% of slack can carry something useful — inspection, material handling, changeover preparation, or a fourth station's work moved off the bottleneck.</p>
+      </div>
+
+      <h2 id="crew" data-i18n="s4.h">4. From takt to a crew — and back</h2>
+      <p data-i18n="s4.p1">The crewing formula is the part most people skip, and it is where takt becomes a decision. Work content divided by takt gives the number of operators the required pace needs; the ceiling of that number is the crew. Run the same relationship backwards and it answers the questions that actually get asked in a meeting:</p>
+      <ul>
+        <li data-i18n="s4.li1"><b>“Can we take one operator off?”</b> Only if the remaining crew's cycle (work content ÷ operators) stays at or below takt. In the example, two operators give 80 s against a 72 s beat — no.</li>
+        <li data-i18n="s4.li2"><b>“What output would one more operator buy?”</b> Below the takt-limited capacity, more operators raise capacity until the crew's cycle falls under demand; above it, they add idle time unless the line's structure changes.</li>
+        <li data-i18n="s4.li3"><b>“What if we cut the work content by 20 seconds?”</b> 140 ÷ 72 = 1.94 → 2 operators. A 12.5% reduction in work can remove a whole person; that is why kaizen on the largest work elements beats shaving seconds off many small ones.</li>
+      </ul>
+      <p data-i18n="s4.p2">This is also why takt time is a design tool and not only a reporting figure: it tells you how much work one operator can carry before you need another, which sets the layout, the station split and the material presentation.</p>
+
+      <h2 id="read" data-i18n="s5.h">5. Reading the result on the floor</h2>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th data-i18n="t.sit">What you see</th><th data-i18n="t.mean">What it means</th><th data-i18n="t.step">Usual next step</th></tr></thead>
+          <tbody>
+            <tr>
+              <td data-i18n="t.r1a">Coverage above 100%, utilisation below 80%</td>
+              <td data-i18n="t.r1b">The crew is larger than the work needs at this demand.</td>
+              <td data-i18n="t.r1c">Consolidate work, move an operator, run a shorter shift, or use the slack for changeover and inspection.</td>
+            </tr>
+            <tr>
+              <td data-i18n="t.r2a">Coverage below 100%</td>
+              <td data-i18n="t.r2b">The crew cannot make the demand inside the available time.</td>
+              <td data-i18n="t.r2c">Add an operator, extend available time, or cut work content — in that order of cost for most lines.</td>
+            </tr>
+            <tr>
+              <td data-i18n="t.r3a">Utilisation above 95%</td>
+              <td data-i18n="t.r3b">There is no slack: one minor stop and the shift misses demand.</td>
+              <td data-i18n="t.r3c">Build margin into the plan, or attack the losses that eat the theoretical pace.</td>
+            </tr>
+            <tr>
+              <td data-i18n="t.r4a">Takt falls below the bottleneck cycle</td>
+              <td data-i18n="t.r4b">The line is structurally unable to meet demand, whatever the crew size.</td>
+              <td data-i18n="t.r4c">Rebalance or split the bottleneck before discussing people.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p data-i18n="s5.p1">One caution on the first row: “utilisation” here is only the operator's touch time against the beat. Walking, waiting for material and machine-watching time are real work that the figure does not see. A crew at 74% calculated utilisation may still be fully occupied all shift.</p>
+
+      <h2 id="demand" data-i18n="s6.h">6. When demand changes</h2>
+      <p data-i18n="s6.p1">Takt is only valid for the demand it was calculated from, so it should be recalculated whenever the plan changes — and the answer does not move smoothly. Same line, same 160 seconds of work, same 480 minutes:</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th data-i18n="t.dem">Demand (units/shift)</th><th data-i18n="t.takt">Takt (s)</th><th data-i18n="t.work">Work ÷ takt</th><th data-i18n="t.crew">Crew</th><th data-i18n="t.cap">Capacity</th><th data-i18n="t.util">Utilisation</th></tr></thead>
+          <tbody>
+            <tr><td class="num">300</td><td class="num">96.0</td><td class="num">1.67</td><td class="num">2</td><td class="num">360</td><td class="num">83.3%</td></tr>
+            <tr><td class="num">400</td><td class="num">72.0</td><td class="num">2.22</td><td class="num">3</td><td class="num">540</td><td class="num">74.1%</td></tr>
+            <tr><td class="num">500</td><td class="num">57.6</td><td class="num">2.78</td><td class="num">3</td><td class="num">540</td><td class="num">92.6%</td></tr>
+            <tr><td class="num">700</td><td class="num">41.1</td><td class="num">3.89</td><td class="num">4</td><td class="num">720</td><td class="num">97.2%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p data-i18n="s6.p2">Between 400 and 500 units the crew does not change: the same three people absorb the extra demand by using slack they already had. At 700 the fourth operator appears — and with it a 33% jump in labour cost for a 40% jump in output. Demand changes that cross one of these steps are exactly when a line needs a rebalance rather than a bigger crew.</p>
+
+      <h2 id="inputs" data-i18n="s7.h">7. Measuring the two inputs honestly</h2>
+      <h3 data-i18n="s7.h1">Available production time</h3>
+      <p data-i18n="s7.p1">Write down the shift length, then subtract everything that is not production: breaks, the start-up meeting, planned maintenance, cleaning, and any planned changeover time inside the shift. Use measured values, not the nominal shift pattern. If the line habitually starts eight minutes late, that belongs in the figure or in a separate loss — not in the assumption that it does not happen.</p>
+      <h3 data-i18n="s7.h2">Work content</h3>
+      <p data-i18n="s7.p2">Work content is the total touch work in one unit, summed across all stations — not the longest station, and not the average station times the count. It is measured with a stopwatch over several cycles, with a performance rating, and it should reflect the way the work is actually done now, including the walking that belongs to the job.</p>
+      <div class="callout warn">
+        <p class="ch" data-i18n="s7.ch">Demand means good units</p>
+        <p data-i18n="s7.p3">If 3% of units are scrapped, 400 good units need about 413 units started. Either feed the demand as good units and accept the loss, or convert it: demand ÷ yield. Mixing the two — using good-unit demand with start-unit time — makes the line look more capable than it is.</p>
+      </div>
+
+      <h2 id="mistakes" data-i18n="s8.h">8. Seven common mistakes</h2>
+      <ol>
+        <li data-i18n="s8.li1"><b>Using paid time as available time.</b> Breaks and meetings are not production; including them stretches the takt and under-crews the line.</li>
+        <li data-i18n="s8.li2"><b>Mixing periods.</b> Seconds per unit against units per day is the classic error. Convert one side before dividing.</li>
+        <li data-i18n="s8.li3"><b>Calling the bottleneck's cycle time “takt”.</b> The bottleneck is what the line achieves; takt is what the customer asks for. They are different numbers and comparing them is the whole point.</li>
+        <li data-i18n="s8.li4"><b>Rounding the crew down.</b> 2.22 operators becomes 2, the line then runs at 80 seconds against a 72-second beat, and the shortfall is blamed on effort.</li>
+        <li data-i18n="s8.li5"><b>Forgetting yield.</b> Demand is in good units. Scrap and rework mean more units must start.</li>
+        <li data-i18n="s8.li6"><b>Treating takt as a guarantee.</b> It assumes no unplanned stops and no pace loss. Real output needs an efficiency or OEE figure applied on top — see the OEE guide.</li>
+        <li data-i18n="s8.li7"><b>Recomputing takt but not rebalancing.</b> A new takt with an unchanged station split moves the problem around the line instead of solving it.</li>
+      </ol>
+
+      <h2 id="limits" data-i18n="s9.h">9. Where takt stops being useful</h2>
+      <p data-i18n="s9.p1">Takt fits repetitive, paced assembly best. It fits poorly in three situations, and knowing them prevents a lot of bad plans:</p>
+      <ul>
+        <li data-i18n="s9.li8"><b>High-mix, low-volume work.</b> When every unit is different, a single takt describes nothing; use takt per product family, or plan by capacity and due date instead.</li>
+        <li data-i18n="s9.li9"><b>Machine-paced processes.</b> If the equipment sets the cycle, the useful comparison is machine cycle against demand, and the constraint is capital rather than labour.</li>
+        <li data-i18n="s9.li10"><b>Demand far below capacity.</b> Takt becomes very long, utilisation collapses, and building to stock or running shorter shifts is the better decision. A low utilisation figure is then a commercial fact, not a shop-floor problem.</li>
+      </ul>
+      <p data-i18n="s9.p2">Used inside those limits, takt time is the cheapest alignment tool in manufacturing: one division tells a line, a planner and a supervisor the same thing about what “on time” means today.</p>
+
+      <div class="cta">
+        <div>
+          <p class="ct" data-i18n="cta.t">Run these numbers in the calculator</p>
+          <p class="cs" data-i18n="cta.s">Enter the shift, the demand and the work content; the takt, the required crew, capacity and utilisation update as you type.</p>
+        </div>
+        <a href="/#takt" data-i18n="cta.a">Open the Takt &amp; Crew calculator →</a>
+      </div>
+
+      <h2 id="related" data-i18n="rel.h">Related guides</h2>
+      <ul class="rel">
+        <li><a href="/guides/line-balancing.html" data-i18n="rel.1">Line balancing: what to do when the bottleneck is slower than takt</a></li>
+        <li><a href="/guides/uph.html" data-i18n="rel.2">UPH and output planning: turning a cycle time into a shift plan</a></li>
+        <li><a href="/guides/oee.html" data-i18n="rel.3">OEE: why a line that meets takt on paper still misses it in practice</a></li>
+      </ul>
+
+      <nav class="pager" aria-label="Guides">
+        <a href="/guides/"><span class="pl" data-i18n="pager.all">All guides</span><span class="pt" data-i18n="pager.all.t">Four method guides for shop-floor numbers</span></a>
+        <a href="/guides/oee.html"><span class="pl" data-i18n="pager.next">Next</span><span class="pt" data-i18n="pager.next.t">OEE: availability × performance × quality</span></a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <div class="bname">IE Field Kit</div>
+      <p data-i18n="foot.note">No account, no tracking. Every calculation runs in your browser and saved results stay on your device.</p>
+    </div>
+    <nav class="foot-links" aria-label="Site information">
+      <a href="/" data-i18n="nav.calc">Calculators</a>
+      <a href="/guides/" data-i18n="foot.guides">Guides</a>
+      <a href="/about.html" data-i18n="foot.about">About</a>
+      <a href="/privacy.html" data-i18n="foot.privacy">Privacy Policy</a>
+      <a href="/contact.html" data-i18n="foot.contact">Contact</a>
+      <a href="/games/" data-i18n="foot.games">Games</a>
+      <a href="/chajazak/" data-i18n="foot.chajazak">Chajazak app</a>
+      <a href="https://www.youtube.com/@Marin78826" target="_blank" rel="noopener">YouTube · @Marin78826</a>
+    </nav>
+    <p class="copy" data-i18n="foot.rights">© 2026 IE Field Kit · Built by an industrial engineer · Content and videos © @Marin78826</p>
+  </div>
+</footer>
+
+<script type="application/json" id="i18n-kr">
+{
+  "crumb.guides": "가이드",
+  "crumb.here": "탁트타임",
+  "kicker": "방법론 가이드 01 · 라인 페이싱",
+  "h1": "탁트타임: 라인이 지켜야 하는 속도",
+  "lede": "탁트타임은 고객이 주문한 것과 제품 하나가 라인에서 나가야 하는 속도를 이어 주는 단 하나의 숫자입니다. 이 값이 틀리면 현장의 다른 모든 계획이 모래 위에 세워집니다. 인원은 잘못된 속도에 맞춰지고, 라인은 놀거나 출하를 놓칩니다.",
+  "meta.time": "읽는 데 약 9분",
+  "meta.level": "수준: 계산기와 함께 쓰는 단계",
+  "meta.updated": "2026년 12월 2일 갱신",
+
+  "toc.t": "이 페이지의 목차",
+  "toc1": "탁트타임이 말하는 것",
+  "toc2": "실제로 쓸 수 있는 단위의 공식",
+  "toc3": "계산 예시",
+  "toc4": "탁트에서 인원으로",
+  "toc5": "현장에서 결과 읽기",
+  "toc6": "수요가 바뀔 때",
+  "toc7": "두 입력값을 정직하게 재기",
+  "toc8": "흔한 실수 일곱 가지",
+  "toc9": "탁트가 쓸모없어지는 지점",
+
+  "s1.h": "1. 탁트타임이 말하는 것과 말하지 않는 것",
+  "s1.p1": "탁트타임은 가용 생산시간을 그 시간 동안 고객이 필요로 하는 수량으로 나눈 값입니다. <b>속도</b>입니다. 몇 초마다 완제품 하나가 나가야 하는지. 특정 공정의 사이클타임도 아니고, 생산 부서가 스스로 정하는 목표도 아닙니다. 바깥에서, 수요에서 옵니다.",
+  "s1.p2": "이 말은 독일어 <i>Takt</i>, 음악의 박자에서 왔습니다. 그림이 정확합니다. 라인은 메트로놈이고, 그 위의 모든 공정은 한 박자 안에 자기 몫의 작업을 끝내야 합니다. 박자보다 빠른 공정은 재고를 쌓고, 박자보다 느린 공정은 모두의 속도를 정하면서 박자를 깨뜨립니다.",
+  "s1.p3": "여기서 두 가지가 따라오고, 탁트를 둘러싼 혼란의 대부분이 이 두 가지로 설명됩니다.",
+  "s1.li1": "모든 공정의 사이클타임은 탁트타임 <b>이하</b>여야 합니다. 아주 많이 아래인 것은 미덕이 아니라 누군가 비용을 내고 있는 유휴 능력입니다.",
+  "s1.li2": "라인의 실제 생산량은 평균이 아니라 <b>병목</b>이 결정합니다. 40초 공정 넷과 75초 공정 하나로 된 라인은 제품 하나에 47초가 아니라 75초로 만듭니다.",
+
+  "s2.h": "2. 실제로 쓸 수 있는 단위의 공식",
+  "t.input": "입력",
+  "t.value": "값",
+  "t.note": "비고",
+  "s2.p1": "거의 모든 오답을 만드는 환산이 두 가지 있습니다. 첫째는 시간입니다. 교대조는 분이나 시간으로 주어지는데 사이클타임은 초로 재므로, 나누기 전에 곱해야 합니다. 둘째는 기간입니다. 시간이 교대조 기준이면 수요도 교대조 기준이어야 합니다. 하루나 한 달 기준이면 안 됩니다.",
+  "s2.p2": "“가용”이라는 말이 이 공식에서 실제로 일을 합니다. 휴식, 조회, 계획 정비, 교대조 끝 정리 시간을 뺀 뒤 라인이 진짜로 돌 수 있는 시간을 뜻합니다. 출근 시각부터 퇴근 시각까지의 시간이 아닙니다. 480분 교대조에서 10분 휴식 두 번, 10분 조회, 15분 계획 정리를 빼면 가용시간은 480분이 아니라 435분입니다. 9% 차이가 그대로 탁트타임과 인원에 얹힙니다.",
+
+  "s3.h": "3. 계산 예시",
+  "s3.p1": "아래 숫자는 가상의 둥근 값이고, 계산기에 기본으로 들어 있는 값과 같습니다. 모든 수치를 손으로 검산할 수 있습니다.",
+  "t.i1": "가용 생산시간",
+  "t.i1n": "휴식·조회·계획 정지를 이미 뺀 값",
+  "t.i2": "고객 수요",
+  "t.i2n": "착수 수량이 아니라 필요한 양품 수량",
+  "t.i3": "제품 하나의 작업량",
+  "t.i3n": "시간연구로 측정한 총 작업시간, 전 공정 합계",
+  "t.i4": "현재 라인 인원",
+  "t.i4n": "오늘 실제 인원",
+  "s3.h1": "1단계 — 가용시간을 초로",
+  "s3.h2": "2단계 — 탁트타임",
+  "s3.p2": "즉 이 라인은 교대조 내내 평균 72초마다 제품 하나를 완성해야 합니다. 이것이 박자입니다.",
+  "s3.h3": "3단계 — 작업에 필요한 인원",
+  "s3.sub1": "사람은 정수로 셉니다. 0.22명은 사람이 아니므로 필요 인원은 올림합니다.",
+  "s3.h4": "4단계 — 그 인원이 실제로 내는 것",
+  "s3.p3": "이 라인은 수요 400개에 대해 540개를 만들 수 있으니 수요 충족률은 135%입니다. 두 명으로는 박자를 지킬 수 없어(2×72=144초 능력 대 작업량 160초) 세 명이 필요하지만, 세 명은 가동률 약 74%로 돕니다. 72초 박자 안에 약 19초의 여유가 있는 셈입니다.",
+  "s3.ch": "그 인원이 실제로 뜻하는 것",
+  "s3.p4": "가동률 74%는 실패가 아닙니다. 사람을 정수로 세는 산수의 결과입니다. 일에는 2.22명분의 시간이 필요하고 그 위의 가장 가까운 정수가 3입니다. 흥미로운 질문은 100%에 어떻게 가느냐가 아니라, 그 26%의 여유에 쓸모 있는 일 — 검사, 자재 운반, 체인지오버 준비, 병목에서 떼어낸 공정 — 을 실을 수 있느냐입니다.",
+
+  "s4.h": "4. 탁트에서 인원으로, 다시 인원에서 탁트로",
+  "s4.p1": "인원 산정 공식은 대부분이 건너뛰는 부분이고, 탁트가 그냥 숫자가 아니라 판단의 도구가 되는 지점입니다. 작업량을 탁트로 나누면 필요한 속도에 맞는 인원이 나오고, 그 값의 올림이 인원입니다. 같은 관계를 거꾸로 돌리면 회의에서 실제로 나오는 질문에 답이 됩니다.",
+  "s4.li1": "<b>“한 명 뺄 수 있나?”</b> 남은 인원의 사이클(작업량÷인원)이 탁트 이하로 유지될 때만 가능합니다. 예시에서 두 명이면 80초로 72초 박자를 넘습니다. 안 됩니다.",
+  "s4.li2": "<b>“한 명 더 넣으면 얼마나 나오나?”</b> 탁트가 정하는 능력 아래에서는 수요를 채울 때까지 인원이 능력을 올립니다. 그 위에서는 라인 구조를 바꾸지 않는 한 유휴시간만 늘어납니다.",
+  "s4.li3": "<b>“작업량을 20초 줄이면?”</b> 140÷72=1.94이므로 2명입니다. 12.5%의 작업 감소가 사람 한 명을 없앨 수 있습니다. 작은 요소를 조금씩 깎기보다 가장 큰 작업 요소를 개선하는 편이 나은 이유입니다.",
+  "s4.p2": "탁트타임이 보고용 숫자가 아니라 설계 도구인 이유이기도 합니다. 한 사람이 다음 사람이 필요해지기 전까지 얼마만큼의 작업을 질 수 있는지 알려 주고, 그것이 배치와 공정 분할, 자재 공급 방식을 정합니다.",
+
+  "s5.h": "5. 현장에서 결과 읽기",
+  "t.sit": "보이는 것",
+  "t.mean": "뜻",
+  "t.step": "보통의 다음 단계",
+  "t.r1a": "충족률 100% 초과, 가동률 80% 미만",
+  "t.r1b": "이 수요에서는 일에 비해 인원이 많습니다.",
+  "t.r1c": "작업을 합치거나, 인원을 옮기거나, 교대조를 줄이거나, 체인지오버·검사에 여유를 씁니다.",
+  "t.r2a": "충족률 100% 미만",
+  "t.r2b": "가용시간 안에 수요를 만들 수 없습니다.",
+  "t.r2c": "인원 추가, 가용시간 연장, 작업량 감소 — 대부분의 라인에서 비용이 싼 순서입니다.",
+  "t.r3a": "가동률 95% 초과",
+  "t.r3b": "여유가 없습니다. 작은 정지 한 번에 교대조 생산량이 모자랍니다.",
+  "t.r3c": "계획에 여유를 두거나, 이론 속도를 갉아먹는 로스를 먼저 공략합니다.",
+  "t.r4a": "탁트가 병목 사이클보다 짧음",
+  "t.r4b": "인원을 어떻게 해도 구조적으로 수요를 맞출 수 없습니다.",
+  "t.r4c": "사람을 논하기 전에 병목을 분할하거나 재배치해야 합니다.",
+  "s5.p1": "첫 줄에 주의할 점이 있습니다. 여기서 말하는 가동률은 박자에 대한 작업시간의 비율일 뿐입니다. 보행, 자재 대기, 설비 감시는 이 숫자에 보이지 않는 실제 작업입니다. 계산상 74%인 인원이 하루 종일 꽉 차 있을 수 있습니다.",
+
+  "s6.h": "6. 수요가 바뀔 때",
+  "t.dem": "수요(개/교대조)",
+  "t.takt": "탁트(초)",
+  "t.work": "작업량÷탁트",
+  "t.crew": "인원",
+  "t.cap": "능력",
+  "t.util": "가동률",
+  "s6.p1": "탁트는 계산의 근거가 된 수요에서만 유효합니다. 계획이 바뀌면 다시 계산해야 하고, 답은 매끄럽게 움직이지 않습니다. 같은 라인, 같은 160초 작업, 같은 480분입니다.",
+  "s6.p2": "400개에서 500개 사이에서는 인원이 바뀌지 않습니다. 같은 세 명이 이미 갖고 있던 여유로 늘어난 수요를 흡수합니다. 700개에서 네 번째 사람이 생기고, 생산량 40% 증가에 인건비는 33% 늘어납니다. 이런 계단을 넘는 수요 변화가 바로 인원을 늘리는 대신 라인을 재배치해야 하는 순간입니다.",
+
+  "s7.h": "7. 두 입력값을 정직하게 재기",
+  "s7.h1": "가용 생산시간",
+  "s7.p1": "교대조 길이를 적고, 생산이 아닌 것을 모두 뺍니다. 휴식, 조회, 계획 정비, 정리, 교대조 안의 계획된 체인지오버까지. 명목 교대 패턴이 아니라 측정값을 씁니다. 라인이 습관적으로 8분 늦게 시작한다면 그 8분도 이 숫자에 넣거나 별도 로스로 잡아야 합니다. 없다고 가정해서는 안 됩니다.",
+  "s7.h2": "작업량",
+  "s7.p2": "작업량은 전 공정을 합한 제품 하나의 총 작업시간입니다. 가장 긴 공정도 아니고, 평균 공정×개수도 아닙니다. 여러 사이클을 스톱워치로 재고 레이팅을 적용해 구하며, 그 일에 포함되는 보행을 포함해 지금 실제로 하는 방식대로 측정해야 합니다.",
+  "s7.ch": "수요는 양품 기준입니다",
+  "s7.p3": "3%가 폐기된다면 양품 400개에는 약 413개의 착수가 필요합니다. 수요를 양품으로 넣고 로스를 감수하거나, 수요÷수율로 환산해야 합니다. 양품 수요에 착수 기준 시간을 섞으면 라인이 실제보다 유능해 보입니다.",
+
+  "s8.h": "8. 흔한 실수 일곱 가지",
+  "s8.li1": "<b>유급시간을 가용시간으로 쓰기.</b> 휴식과 조회는 생산이 아닙니다. 넣으면 탁트가 늘어나 인원이 부족해집니다.",
+  "s8.li2": "<b>기간 섞기.</b> 초/개와 개/일을 같이 쓰는 전형적인 오류입니다. 나누기 전에 한쪽을 맞추세요.",
+  "s8.li3": "<b>병목 사이클을 “탁트”라고 부르기.</b> 병목은 라인이 내는 것이고 탁트는 고객이 요구하는 것입니다. 둘을 비교하는 것이 요점입니다.",
+  "s8.li4": "<b>인원을 내림하기.</b> 2.22명을 2명으로 만들면 라인은 72초 박자에 80초로 돌고, 부족분은 노력 탓이 됩니다.",
+  "s8.li5": "<b>수율 잊기.</b> 수요는 양품 기준입니다. 폐기와 재작업은 더 많이 착수해야 한다는 뜻입니다.",
+  "s8.li6": "<b>탁트를 보증으로 여기기.</b> 비계획 정지와 속도 손실이 없다고 가정합니다. 실제 생산량에는 효율이나 OEE를 얹어야 합니다. OEE 가이드를 보세요.",
+  "s8.li7": "<b>탁트만 다시 계산하고 재배치는 안 하기.</b> 공정 분할을 그대로 둔 새 탁트는 문제를 해결하지 않고 라인 안에서 옮길 뿐입니다.",
+
+  "s9.h": "9. 탁트가 쓸모없어지는 지점",
+  "s9.p1": "탁트는 반복적이고 박자가 있는 조립에 가장 잘 맞습니다. 세 가지 상황에서는 잘 맞지 않고, 이를 알면 나쁜 계획을 많이 피할 수 있습니다.",
+  "s9.li8": "<b>다품종 소량.</b> 모든 제품이 다르면 하나의 탁트는 아무것도 설명하지 못합니다. 제품군별 탁트를 쓰거나, 능력과 납기 기준으로 계획하세요.",
+  "s9.li9": "<b>설비가 속도를 정하는 공정.</b> 장비가 사이클을 정한다면 유용한 비교는 설비 사이클 대 수요이고, 제약은 인력이 아니라 설비 투자입니다.",
+  "s9.li10": "<b>수요가 능력보다 훨씬 낮을 때.</b> 탁트가 아주 길어지고 가동률이 무너집니다. 재고 생산이나 교대조 단축이 더 나은 결정입니다. 낮은 가동률은 그때 현장 문제가 아니라 사업의 사실입니다.",
+  "s9.p2": "이 한계 안에서 쓰면 탁트타임은 제조에서 가장 싼 정렬 도구입니다. 나눗셈 한 번으로 라인, 계획, 관리자가 오늘 “정시”가 무엇인지 같은 말로 알게 됩니다.",
+
+  "cta.t": "이 숫자를 계산기에서 돌려 보세요",
+  "cta.s": "교대조, 수요, 작업량을 넣으면 탁트·필요 인원·능력·가동률이 입력하는 대로 바뀝니다.",
+  "cta.a": "탁트·인원 계산기 열기 →",
+
+  "rel.h": "관련 가이드",
+  "rel.1": "라인 밸런싱: 병목이 탁트보다 느릴 때 할 일",
+  "rel.2": "UPH와 생산량 계획: 사이클타임을 교대조 계획으로 바꾸기",
+  "rel.3": "OEE: 서류상 탁트를 맞추는 라인이 실제로는 왜 놓치는가",
+
+  "pager.all": "가이드 전체",
+  "pager.all.t": "현장 숫자를 위한 방법론 가이드 네 편",
+  "pager.next": "다음",
+  "pager.next.t": "OEE: 가동률×성능×품질",
+
+  "foot.note": "회원가입도 추적도 없습니다. 계산은 브라우저 안에서만 이루어지고 저장한 결과는 이 기기에 남습니다.",
+  "foot.guides": "가이드",
+  "foot.about": "소개",
+  "foot.privacy": "개인정보 처리방침",
+  "foot.contact": "문의",
+  "foot.games": "게임",
+  "foot.chajazak": "차자작 앱",
+  "foot.rights": "© 2026 IE Field Kit · 현장에서 쓴 도구 · 콘텐츠 © @Marin78826",
+  "brand.tag": "산업공학 엔지니어를 위한 현장 계산기",
+  "nav.calc": "계산기",
+  "nav.guides": "가이드",
+  "nav.games": "게임",
+  "lang.label": "언어"
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="light"
+      data-title-en="Method Guides — Takt Time, OEE, Line Balancing, UPH | IE Field Kit"
+      data-title-kr="방법론 가이드 — 탁트타임, OEE, 라인 밸런싱, UPH | IE Field Kit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Method Guides — Takt Time, OEE, Line Balancing, UPH | IE Field Kit</title>
+<meta name="description" content="Four working guides to the numbers on a production line: takt time, OEE, line balancing and UPH. Formula derivation, worked examples, how to read the result and common mistakes." data-desc-kr="생산 라인의 네 가지 숫자 — 탁트타임, OEE, 라인 밸런싱, UPH — 를 다루는 실무 가이드 네 편. 공식 유도, 계산 예시, 결과 읽는 법, 흔한 실수.">
+<meta name="theme-color" content="#0b1626">
+<meta name="google-adsense-account" content="ca-pub-4320194362581074">
+<link rel="canonical" href="https://juyongpark0330.github.io/guides/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M9 23V9h3v14H9zm6 0V9h3l5 8V9h3v14h-3l-5-8v8h-3z' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IE Field Kit">
+<meta property="og:title" content="Method Guides — Takt Time, OEE, Line Balancing, UPH">
+<meta property="og:description" content="Formula, worked example, floor interpretation and common mistakes for the four numbers that decide a line.">
+<meta property="og:url" content="https://juyongpark0330.github.io/guides/">
+<meta name="twitter:card" content="summary">
+<script>
+try{
+  var st=localStorage.getItem('iekit.theme.v1');
+  if(st==='dark'||(!st&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){
+    document.documentElement.dataset.theme='dark';
+  }
+}catch(e){}
+</script>
+<link rel="stylesheet" href="/assets/doc.css">
+<script src="/assets/doc.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4320194362581074" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CollectionPage","name":"Method Guides — IE Field Kit","url":"https://juyongpark0330.github.io/guides/","inLanguage":["en","ko"],"dateModified":"2026-12-02","isPartOf":{"@type":"WebSite","name":"IE Field Kit","url":"https://juyongpark0330.github.io/"},"hasPart":[
+{"@type":"TechArticle","headline":"Takt time: the pace a line has to keep","url":"https://juyongpark0330.github.io/guides/takt-time.html"},
+{"@type":"TechArticle","headline":"OEE: what the number is made of","url":"https://juyongpark0330.github.io/guides/oee.html"},
+{"@type":"TechArticle","headline":"Line balancing: finding the station that sets the pace","url":"https://juyongpark0330.github.io/guides/line-balancing.html"},
+{"@type":"TechArticle","headline":"UPH: turning a cycle time into an hour of output","url":"https://juyongpark0330.github.io/guides/uph.html"}]}
+</script>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true">IE</span>
+      <span>
+        <span class="bname">IE Field Kit</span>
+        <span class="btag" data-i18n="brand.tag">Shop-floor calculators for industrial engineers</span>
+      </span>
+    </a>
+    <div class="tools">
+      <a class="ghost" href="/" data-i18n="nav.calc">Calculators</a>
+      <a class="ghost" href="/guides/" data-i18n="nav.guides" aria-current="page">Guides</a>
+      <a class="ghost" href="/games/" data-i18n="nav.games">Games</a>
+      <div class="seg" role="group" aria-label="Language" data-i18n-aria="lang.label">
+        <button class="langbtn on" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="langbtn" type="button" data-lang="kr" aria-pressed="false">한국어</button>
+      </div>
+      <button class="iconbtn" type="button" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article class="doc doc-wide">
+      <p class="crumb"><a href="/" data-i18n="nav.calc">Calculators</a><span aria-hidden="true">/</span><span data-i18n="crumb.here">Guides</span></p>
+      <span class="kicker" data-i18n="kicker">Method guides</span>
+      <h1 data-i18n="h1">Four numbers, explained properly</h1>
+      <p class="lede" data-i18n="lede">Takt time, OEE, line balance and UPH decide most of what happens on a production line, and each is a division that takes ten seconds to learn and years to use well. These guides are the long version of the calculators: where each formula comes from, a worked example with every step, how to read the answer on the floor, and the mistakes that quietly turn a good number into a wrong decision.</p>
+      <p class="meta-line">
+        <span data-i18n="meta.count">4 guides</span>
+        <span data-i18n="meta.len">9–10 minutes each</span>
+        <span data-i18n="meta.updated">Updated 2 December 2026</span>
+      </p>
+
+      <div class="cards">
+        <a class="gcard" href="/guides/takt-time.html">
+          <span class="gn" data-i18n="g1.n">01 · LINE PACING</span>
+          <h3 data-i18n="g1.h">Takt time and crewing</h3>
+          <p data-i18n="g1.p">Available time ÷ demand, in units that work; why the crew rounds up from 2.22; what a 74% utilisation figure is really telling you; and how a demand change moves the crew in steps.</p>
+          <span class="more" data-i18n="g1.m">Read the guide →</span>
+        </a>
+        <a class="gcard" href="/guides/oee.html">
+          <span class="gn" data-i18n="g2.n">02 · EQUIPMENT</span>
+          <h3 data-i18n="g2.h">OEE and the six big losses</h3>
+          <p data-i18n="g2.p">Availability, performance and quality with their exact boundaries; a worked example that accounts for all 372 lost units; and why the biggest loss is often not downtime.</p>
+          <span class="more" data-i18n="g2.m">Read the guide →</span>
+        </a>
+        <a class="gcard" href="/guides/line-balancing.html">
+          <span class="gn" data-i18n="g3.n">03 · LINE DESIGN</span>
+          <h3 data-i18n="g3.h">Line balancing and bottlenecks</h3>
+          <p data-i18n="g3.p">Bottleneck, balance efficiency and idle time on a five-station chart; one 8-second move that raised output 12.7%; and the moves that actually rebalance a line.</p>
+          <span class="more" data-i18n="g3.m">Read the guide →</span>
+        </a>
+        <a class="gcard" href="/guides/uph.html">
+          <span class="gn" data-i18n="g4.n">04 · OUTPUT</span>
+          <h3 data-i18n="g4.h">UPH and shift planning</h3>
+          <p data-i18n="g4.p">The effective cycle, both routes to it, and what a plan built on the rated cycle costs each shift. Includes units per labour hour and how to turn UPH into shifts for an order.</p>
+          <span class="more" data-i18n="g4.m">Read the guide →</span>
+        </a>
+      </div>
+
+      <h2 id="fit" data-i18n="s1.h">Which number answers which question</h2>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th data-i18n="t.q">The question on the floor</th><th data-i18n="t.a">The number that answers it</th><th data-i18n="t.g">Guide</th></tr></thead>
+          <tbody>
+            <tr><td data-i18n="t.q1">“How fast does the line have to run?”</td><td data-i18n="t.a1">Takt time</td><td><a href="/guides/takt-time.html">01</a></td></tr>
+            <tr><td data-i18n="t.q2">“How many people does this demand need?”</td><td data-i18n="t.a2">Work content ÷ takt, rounded up</td><td><a href="/guides/takt-time.html">01</a></td></tr>
+            <tr><td data-i18n="t.q3">“Why did we lose a third of the planned output?”</td><td data-i18n="t.a3">OEE and its loss tree</td><td><a href="/guides/oee.html">02</a></td></tr>
+            <tr><td data-i18n="t.q4">“Which station is holding the line back?”</td><td data-i18n="t.a4">Bottleneck cycle time</td><td><a href="/guides/line-balancing.html">03</a></td></tr>
+            <tr><td data-i18n="t.q5">“Is the line well balanced?”</td><td data-i18n="t.a5">Line balance efficiency and idle time</td><td><a href="/guides/line-balancing.html">03</a></td></tr>
+            <tr><td data-i18n="t.q6">“How many shifts will this order take?”</td><td data-i18n="t.a6">UPH × production hours</td><td><a href="/guides/uph.html">04</a></td></tr>
+            <tr><td data-i18n="t.q7">“Is our output good for the crew we have?”</td><td data-i18n="t.a7">Units per labour hour</td><td><a href="/guides/uph.html">04</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="how" data-i18n="s2.h">How to read a guide</h2>
+      <p data-i18n="s2.p1">Every guide follows the same order, so you can jump to the part you need:</p>
+      <ol>
+        <li data-i18n="s2.li1"><b>Definition</b> — what the number is a ratio of, and what it deliberately leaves out.</li>
+        <li data-i18n="s2.li2"><b>Formula</b> — the derivation, the unit conversions, and the form that survives contact with real shift data.</li>
+        <li data-i18n="s2.li3"><b>Worked example</b> — invented but consistent numbers, every step shown, so the result can be checked by hand against the calculator.</li>
+        <li data-i18n="s2.li4"><b>Reading it on the floor</b> — what the figure means for a crew, a plan or an investment, and what it does not mean.</li>
+        <li data-i18n="s2.li5"><b>Common mistakes</b> — the specific errors that make a correct formula give a wrong answer.</li>
+        <li data-i18n="s2.li6"><b>Where it stops working</b> — the situations in which the method is the wrong tool, stated plainly.</li>
+      </ol>
+
+      <div class="callout">
+        <p class="ch" data-i18n="s2.ch">On the numbers used here</p>
+        <p data-i18n="s2.p2">All examples are fictional and rounded, chosen so the arithmetic is visible. No employer, customer, supplier or real production line is described, and no confidential process data appears on this site. The definitions follow standard industrial-engineering practice; where practice genuinely varies — setup inside availability, rework counted as good output, parallel stations — the guide says which convention the calculator uses.</p>
+      </div>
+
+      <h2 id="order" data-i18n="s3.h">Where to start</h2>
+      <p data-i18n="s3.p1">If you are new to the numbers, read them in the order they appear: takt time sets the pace, line balancing distributes the work to meet it, UPH turns the resulting cycle into output, and OEE explains why the output falls short of the plan. If you already have a specific problem, the table above is the shorter route.</p>
+      <p data-i18n="s3.p2">Each guide ends with the matching calculator preloaded with its example, so the same numbers can be pushed through the tool and recomputed by hand.</p>
+
+      <div class="cta">
+        <div>
+          <p class="ct" data-i18n="cta.t">Prefer the calculators?</p>
+          <p class="cs" data-i18n="cta.s">All four are on one page: takt and crew, OEE, line balancing, UPH — plus saved results and CSV export.</p>
+        </div>
+        <a href="/" data-i18n="cta.a">Open IE Field Kit →</a>
+      </div>
+
+      <nav class="pager" aria-label="Site">
+        <a href="/about.html"><span class="pl" data-i18n="pager.about">About</span><span class="pt" data-i18n="pager.about.t">What this site is and who writes it</span></a>
+        <a href="/contact.html"><span class="pl" data-i18n="pager.contact">Contact</span><span class="pt" data-i18n="pager.contact.t">Request a method or report an error</span></a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <div class="bname">IE Field Kit</div>
+      <p data-i18n="foot.note">No account, no tracking. Every calculation runs in your browser and saved results stay on your device.</p>
+    </div>
+    <nav class="foot-links" aria-label="Site information">
+      <a href="/" data-i18n="nav.calc">Calculators</a>
+      <a href="/guides/" data-i18n="foot.guides">Guides</a>
+      <a href="/about.html" data-i18n="foot.about">About</a>
+      <a href="/privacy.html" data-i18n="foot.privacy">Privacy Policy</a>
+      <a href="/contact.html" data-i18n="foot.contact">Contact</a>
+      <a href="/games/" data-i18n="foot.games">Games</a>
+      <a href="/chajazak/" data-i18n="foot.chajazak">Chajazak app</a>
+      <a href="https://www.youtube.com/@Marin78826" target="_blank" rel="noopener">YouTube · @Marin78826</a>
+    </nav>
+    <p class="copy" data-i18n="foot.rights">© 2026 IE Field Kit · Built by an industrial engineer · Content and videos © @Marin78826</p>
+  </div>
+</footer>
+
+<script type="application/json" id="i18n-kr">
+{
+  "crumb.here": "가이드",
+  "kicker": "방법론 가이드",
+  "h1": "네 가지 숫자, 제대로 설명하기",
+  "lede": "탁트타임, OEE, 라인 밸런스, UPH는 생산 라인에서 일어나는 일의 대부분을 정합니다. 하나같이 배우는 데 10초, 잘 쓰는 데 몇 년이 걸리는 나눗셈입니다. 이 가이드들은 계산기의 긴 버전입니다. 각 공식이 어디서 오는지, 모든 단계를 보여 주는 계산 예시, 현장에서 답을 읽는 법, 그리고 좋은 숫자를 조용히 틀린 결정으로 바꾸는 실수들.",
+  "meta.count": "가이드 4편",
+  "meta.len": "각 9~10분",
+  "meta.updated": "2026년 12월 2일 갱신",
+
+  "g1.n": "01 · 라인 페이싱",
+  "g1.h": "탁트타임과 인원 산정",
+  "g1.p": "가용시간÷수요를 쓸 수 있는 단위로. 인원이 왜 2.22에서 올림되는지, 가동률 74%가 실제로 무엇을 말하는지, 수요 변화가 인원을 어떻게 계단으로 움직이는지.",
+  "g1.m": "가이드 읽기 →",
+  "g2.n": "02 · 설비",
+  "g2.h": "OEE와 6대 로스",
+  "g2.p": "가동률·성능·품질의 정확한 경계, 잃은 372개를 하나까지 맞춰 보는 계산 예시, 그리고 가장 큰 로스가 왜 대개 비가동이 아닌지.",
+  "g2.m": "가이드 읽기 →",
+  "g3.n": "03 · 라인 설계",
+  "g3.h": "라인 밸런싱과 병목",
+  "g3.p": "공정 다섯 개 차트에서 병목·밸런스 효율·유휴시간, 생산량을 12.7% 올린 8초의 이동, 그리고 실제로 라인을 다시 맞추는 방법들.",
+  "g3.m": "가이드 읽기 →",
+  "g4.n": "04 · 생산량",
+  "g4.h": "UPH와 교대조 계획",
+  "g4.p": "유효 사이클, 그것에 이르는 두 경로, 정격 사이클로 세운 계획이 교대조마다 치르는 비용. 노동시간당 생산량과 주문에 필요한 교대조 계산까지.",
+  "g4.m": "가이드 읽기 →",
+
+  "s1.h": "어떤 숫자가 어떤 질문에 답하는가",
+  "t.q": "현장의 질문",
+  "t.a": "답하는 숫자",
+  "t.g": "가이드",
+  "t.q1": "“라인이 얼마나 빨리 돌아야 하나?”",
+  "t.a1": "탁트타임",
+  "t.q2": "“이 수요에 사람이 몇 명 필요한가?”",
+  "t.a2": "작업량÷탁트, 올림",
+  "t.q3": "“계획한 생산량의 3분의 1은 왜 사라졌나?”",
+  "t.a3": "OEE와 로스 트리",
+  "t.q4": "“어느 공정이 라인을 붙잡고 있나?”",
+  "t.a4": "병목 사이클타임",
+  "t.q5": "“라인 밸런스는 잘 맞나?”",
+  "t.a5": "라인 밸런스 효율과 유휴시간",
+  "t.q6": "“이 주문에 교대조가 몇 개 필요한가?”",
+  "t.a6": "UPH×생산시간",
+  "t.q7": "“우리 인원 대비 생산량은 괜찮은가?”",
+  "t.a7": "노동시간당 생산량",
+
+  "s2.h": "가이드를 읽는 방법",
+  "s2.p1": "모든 가이드가 같은 순서라 필요한 부분으로 바로 갈 수 있습니다.",
+  "s2.li1": "<b>정의</b> — 이 숫자가 무엇에 대한 비율인지, 그리고 무엇을 일부러 빼는지.",
+  "s2.li2": "<b>공식</b> — 유도, 단위 환산, 그리고 실제 교대조 데이터에서 살아남는 형태.",
+  "s2.li3": "<b>계산 예시</b> — 가상이지만 앞뒤가 맞는 숫자, 모든 단계를 보여 주어 계산기와 손으로 검산할 수 있습니다.",
+  "s2.li4": "<b>현장에서 읽기</b> — 그 값이 인원·계획·투자에 무엇을 뜻하는지, 그리고 뜻하지 않는 것.",
+  "s2.li5": "<b>흔한 실수</b> — 맞는 공식이 틀린 답을 내게 만드는 구체적 오류.",
+  "s2.li6": "<b>쓸모가 끝나는 지점</b> — 그 방법이 잘못된 도구인 상황을 분명히 적었습니다.",
+  "s2.ch": "여기 쓰인 숫자에 대하여",
+  "s2.p2": "모든 예시는 산수가 눈에 보이도록 고른 가상의 둥근 값입니다. 특정 회사, 고객사, 협력사, 실제 생산 라인을 묘사하지 않고 기밀 공정 데이터도 싣지 않습니다. 정의는 산업공학의 표준 관행을 따르며, 관행이 실제로 갈리는 지점 — 가용시간 안의 셋업, 양품으로 세는 재작업, 병렬 공정 — 은 계산기가 어느 관례를 쓰는지 밝힙니다.",
+
+  "s3.h": "어디서 시작할까",
+  "s3.p1": "숫자가 처음이라면 나온 순서대로 읽으세요. 탁트타임이 속도를 정하고, 라인 밸런싱이 그 속도에 맞게 작업을 나누고, UPH가 그 사이클을 생산량으로 바꾸고, OEE가 계획에 못 미치는 이유를 설명합니다. 이미 구체적인 문제가 있다면 위의 표가 더 짧은 길입니다.",
+  "s3.p2": "각 가이드는 끝에서 해당 계산기를 예시 값과 함께 열 수 있게 연결해 두었습니다. 같은 숫자를 도구에 넣고 손으로 다시 계산해 볼 수 있습니다.",
+
+  "cta.t": "계산기가 더 편한가요?",
+  "cta.s": "네 가지가 한 페이지에 있습니다. 탁트·인원, OEE, 라인 밸런싱, UPH — 결과 저장과 CSV 내보내기도.",
+  "cta.a": "IE Field Kit 열기 →",
+
+  "pager.about": "소개",
+  "pager.about.t": "이 사이트가 무엇이고 누가 쓰는지",
+  "pager.contact": "문의",
+  "pager.contact.t": "방법 요청이나 오류 신고",
+
+  "foot.note": "회원가입도 추적도 없습니다. 계산은 브라우저 안에서만 이루어지고 저장한 결과는 이 기기에 남습니다.",
+  "foot.guides": "가이드",
+  "foot.about": "소개",
+  "foot.privacy": "개인정보 처리방침",
+  "foot.contact": "문의",
+  "foot.games": "게임",
+  "foot.chajazak": "차자작 앱",
+  "foot.rights": "© 2026 IE Field Kit · 현장에서 쓴 도구 · 콘텐츠 © @Marin78826",
+  "brand.tag": "산업공학 엔지니어를 위한 현장 계산기",
+  "nav.calc": "계산기",
+  "nav.guides": "가이드",
+  "nav.games": "게임",
+  "lang.label": "언어"
+}
+</script>
+</body>
+</html>

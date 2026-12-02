@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="light"
+      data-title-en="OEE: Formula, Worked Example and the Six Big Losses — IE Field Kit"
+      data-title-kr="OEE: 공식, 계산 예시, 6대 로스 — IE Field Kit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OEE: Formula, Worked Example and the Six Big Losses — IE Field Kit</title>
+<meta name="description" content="OEE from first principles: availability, performance and quality with their exact boundaries, a worked example that accounts for every lost unit, the six big losses, and how to read 61% on the floor." data-desc-kr="OEE를 처음부터: 가동률·성능·품질의 정확한 경계, 잃어버린 수량을 하나까지 맞춰 보는 계산 예시, 6대 로스, 그리고 61%를 현장에서 읽는 법.">
+<meta name="theme-color" content="#0b1626">
+<meta name="google-adsense-account" content="ca-pub-4320194362581074">
+<link rel="canonical" href="https://juyongpark0330.github.io/guides/oee.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M9 23V9h3v14H9zm6 0V9h3l5 8V9h3v14h-3l-5-8v8h-3z' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IE Field Kit">
+<meta property="og:title" content="OEE: Formula, Worked Example and the Six Big Losses">
+<meta property="og:description" content="Availability × performance × quality, with the boundaries of each factor, a worked example and the six big losses.">
+<meta property="og:url" content="https://juyongpark0330.github.io/guides/oee.html">
+<meta name="twitter:card" content="summary">
+<script>
+try{
+  var st=localStorage.getItem('iekit.theme.v1');
+  if(st==='dark'||(!st&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){
+    document.documentElement.dataset.theme='dark';
+  }
+}catch(e){}
+</script>
+<link rel="stylesheet" href="/assets/doc.css">
+<script src="/assets/doc.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4320194362581074" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"OEE: Formula, Worked Example and the Six Big Losses","description":"Availability, performance and quality with their exact boundaries, a worked example that accounts for every lost unit, and the six big losses.","url":"https://juyongpark0330.github.io/guides/oee.html","inLanguage":["en","ko"],"datePublished":"2026-12-02","dateModified":"2026-12-02","author":{"@type":"Person","name":"@Marin78826","url":"https://www.youtube.com/@Marin78826"},"publisher":{"@type":"Organization","name":"IE Field Kit","url":"https://juyongpark0330.github.io/"},"isPartOf":{"@type":"WebSite","name":"IE Field Kit","url":"https://juyongpark0330.github.io/"}}
+</script>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true">IE</span>
+      <span>
+        <span class="bname">IE Field Kit</span>
+        <span class="btag" data-i18n="brand.tag">Shop-floor calculators for industrial engineers</span>
+      </span>
+    </a>
+    <div class="tools">
+      <a class="ghost" href="/" data-i18n="nav.calc">Calculators</a>
+      <a class="ghost" href="/guides/" data-i18n="nav.guides" aria-current="page">Guides</a>
+      <a class="ghost" href="/games/" data-i18n="nav.games">Games</a>
+      <div class="seg" role="group" aria-label="Language" data-i18n-aria="lang.label">
+        <button class="langbtn on" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="langbtn" type="button" data-lang="kr" aria-pressed="false">한국어</button>
+      </div>
+      <button class="iconbtn" type="button" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article class="doc">
+      <p class="crumb"><a href="/guides/" data-i18n="crumb.guides">Guides</a><span aria-hidden="true">/</span><span data-i18n="crumb.here">OEE</span></p>
+      <span class="kicker" data-i18n="kicker">Method guide 02 · Equipment effectiveness</span>
+      <h1 data-i18n="h1">OEE: what the number is made of</h1>
+      <p class="lede" data-i18n="lede">OEE answers one question: of all the time we planned to run, how much became good product at the speed the equipment was designed for? Its arithmetic is simple. What goes inside each of the three factors is where most OEE figures are quietly wrong.</p>
+      <p class="meta-line">
+        <span data-i18n="meta.time">About 10 minutes to read</span>
+        <span data-i18n="meta.level">Level: works with a calculator</span>
+        <span data-i18n="meta.updated">Updated 2 December 2026</span>
+      </p>
+
+      <div class="toc">
+        <p class="tt" data-i18n="toc.t">On this page</p>
+        <ol>
+          <li><a href="#what" data-i18n="toc1">What OEE is a ratio of</a></li>
+          <li><a href="#factors" data-i18n="toc2">The three factors and their edges</a></li>
+          <li><a href="#example" data-i18n="toc3">A worked example</a></li>
+          <li><a href="#losses" data-i18n="toc4">The six big losses</a></li>
+          <li><a href="#read" data-i18n="toc5">Reading an OEE number</a></li>
+          <li><a href="#line" data-i18n="toc6">A line, not a machine</a></li>
+          <li><a href="#mistakes" data-i18n="toc7">Seven common mistakes</a></li>
+          <li><a href="#action" data-i18n="toc8">From number to action</a></li>
+        </ol>
+      </div>
+
+      <h2 id="what" data-i18n="s1.h">1. What OEE is a ratio of</h2>
+      <p data-i18n="s1.p1">Overall Equipment Effectiveness compares the good product a resource actually made with the good product it could have made if it had run for the entire planned time, at its ideal speed, without producing a single defect. Both sides of that ratio are in units, which is why OEE is a percentage with a physical meaning: 61% means that 39 of every 100 units the plan assumed were never made or were thrown away.</p>
+      <div class="formula">
+        <p>OEE = availability × performance × quality
+= (good units × ideal cycle time) ÷ planned production time</p>
+        <span class="sub" data-i18n="s1.fsub">The second line is the same measure written as a single ratio, and it is a good check: both routes must give the same answer.</span>
+      </div>
+      <p data-i18n="s1.p2">Because it is a product, OEE is unforgiving. Three factors at 90% give 73%, not 90%. That is intentional: a machine that stops rarely but runs slowly, and a machine that runs fast but scraps a tenth of its output, are both losing the same kind of value, and the multiplication refuses to let one hide the other.</p>
+
+      <h2 id="factors" data-i18n="s2.h">2. The three factors and their edges</h2>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th data-i18n="t.f">Factor</th><th data-i18n="t.form">Formula</th><th data-i18n="t.in">What belongs in it</th><th data-i18n="t.out">What does not</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b data-i18n="t.a">Availability</b></td>
+              <td class="num">run time ÷ planned time</td>
+              <td data-i18n="t.a.in">Breakdowns, setup and adjustment, tool changes, waiting for material or operator, any recorded stop</td>
+              <td data-i18n="t.a.out">Breaks, meetings, planned maintenance and no-demand time — those are removed from planned time first</td>
+            </tr>
+            <tr>
+              <td><b data-i18n="t.p">Performance</b></td>
+              <td class="num">(total count × ideal cycle) ÷ run time</td>
+              <td data-i18n="t.p.in">Minor stops and idling, reduced speed, operator pace, small jams cleared by hand</td>
+              <td data-i18n="t.p.out">Time already counted as a stop; defects, which belong to quality</td>
+            </tr>
+            <tr>
+              <td><b data-i18n="t.q">Quality</b></td>
+              <td class="num">good units ÷ total units</td>
+              <td data-i18n="t.q.in">Scrap, rework, start-up rejects, product lost to process instability</td>
+              <td data-i18n="t.q.out">Units not yet inspected if the line's convention counts them as good — decide once and keep it</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p data-i18n="s2.p1">The edges matter more than the formulas. Two sites can both report “OEE 72%” and mean different things if one counts a 20-minute changeover as downtime and the other books it outside planned time, or if one measures ideal cycle from a nameplate and the other from the best cycle ever demonstrated. Before comparing anything, write the conventions down.</p>
+      <div class="callout">
+        <p class="ch" data-i18n="s2.ch">A practical convention</p>
+        <p data-i18n="s2.p2">Planned production time = shift length − breaks − meetings − planned maintenance. Everything that stops the equipment inside that window is a loss and stays in the calculation. Anything the company deliberately did not schedule is outside the window and is handled by TEEP instead.</p>
+      </div>
+
+      <h2 id="example" data-i18n="s3.h">3. A worked example</h2>
+      <p data-i18n="s3.p1">Invented but internally consistent numbers, the same as the calculator's defaults. One machine, one shift, one product.</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th data-i18n="t.input">Input</th><th data-i18n="t.value">Value</th></tr></thead>
+          <tbody>
+            <tr><td data-i18n="t.i1">Planned production time</td><td class="num">480 min</td></tr>
+            <tr><td data-i18n="t.i2">Downtime (breakdown, setup, material wait)</td><td class="num">48 min</td></tr>
+            <tr><td data-i18n="t.i3">Ideal cycle time</td><td class="num">30 s per unit</td></tr>
+            <tr><td data-i18n="t.i4">Total count produced</td><td class="num">600 units</td></tr>
+            <tr><td data-i18n="t.i5">Rejects</td><td class="num">12 units</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 data-i18n="s3.h1">Availability</h3>
+      <div class="formula"><p>Run time = 480 − 48 = 432 min
+Availability = 432 ÷ 480 = 90.0 %</p></div>
+      <h3 data-i18n="s3.h2">Performance</h3>
+      <div class="formula">
+        <p>Run time in seconds = 432 × 60 = 25,920 s
+Units possible at ideal speed = 25,920 ÷ 30 = 864
+Performance = 600 ÷ 864 = 69.4 %</p>
+        <span class="sub" data-i18n="s3.sub1">Equivalently: the average actual cycle was 43.2 s against an ideal of 30 s.</span>
+      </div>
+      <h3 data-i18n="s3.h3">Quality</h3>
+      <div class="formula"><p>Quality = (600 − 12) ÷ 600 = 98.0 %</p></div>
+      <h3 data-i18n="s3.h4">OEE</h3>
+      <div class="formula">
+        <p>OEE = 0.90 × 0.694 × 0.98 = 61.3 %
+Check: 588 good units × 30 s = 17,640 s of ideal work
+17,640 ÷ 28,800 s planned = 61.3 %  ✓</p>
+      </div>
+      <p data-i18n="s3.p2">The check line is worth doing every time. If the two routes disagree, an input is inconsistent — usually a count that does not belong to the run time entered.</p>
+      <h3 data-i18n="s3.h5">Where the units went</h3>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th data-i18n="t.loss">Loss</th><th data-i18n="t.calc">Calculation</th><th data-i18n="t.units">Units lost</th></tr></thead>
+          <tbody>
+            <tr><td data-i18n="t.l1">Availability</td><td class="num">48 min × 2 units/min</td><td class="num">96</td></tr>
+            <tr><td data-i18n="t.l2">Performance</td><td class="num">864 − 600</td><td class="num">264</td></tr>
+            <tr><td data-i18n="t.l3">Quality</td><td class="num">12</td><td class="num">12</td></tr>
+            <tr><td><b data-i18n="t.l4">Total lost</b></td><td class="num">960 − 588</td><td class="num"><b>372</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p data-i18n="s3.p3">This table is the most useful output of an OEE calculation, more useful than the percentage. Here the biggest loss is not downtime at all: it is the 264 units lost to speed and minor stops, four times the loss from the 48 minutes of recorded stops.</p>
+
+      <h2 id="losses" data-i18n="s4.h">4. The six big losses</h2>
+      <p data-i18n="s4.p1">OEE's three factors map onto the six losses that traditional total productive maintenance (TPM) uses. Knowing the mapping tells you which factor a given problem will move.</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th data-i18n="t.fac">Factor</th><th data-i18n="t.big">Big loss</th><th data-i18n="t.ex">Typical example</th></tr></thead>
+          <tbody>
+            <tr><td rowspan="2"><b data-i18n="t.a2">Availability</b></td><td data-i18n="t.b1">Breakdowns</td><td data-i18n="t.e1">Bearing failure, sensor fault, unplanned tool breakage</td></tr>
+            <tr><td data-i18n="t.b2">Setup and adjustment</td><td data-i18n="t.e2">Model changeover, die change, first-piece adjustment</td></tr>
+            <tr><td rowspan="2"><b data-i18n="t.p2">Performance</b></td><td data-i18n="t.b3">Minor stops and idling</td><td data-i18n="t.e3">Part jammed in a chute, sensor blocked, work waiting at the station</td></tr>
+            <tr><td data-i18n="t.b4">Reduced speed</td><td data-i18n="t.e4">Running at 70% of rated speed to avoid a defect, worn drive, unstable feed</td></tr>
+            <tr><td rowspan="2"><b data-i18n="t.q2">Quality</b></td><td data-i18n="t.b5">Defects in process</td><td data-i18n="t.e5">Scrap and rework during steady production</td></tr>
+            <tr><td data-i18n="t.b6">Start-up and yield loss</td><td data-i18n="t.e6">Rejects in the first minutes after start-up or changeover</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p data-i18n="s4.p2">The four losses on the performance and quality side are the ones that go unrecorded, because nobody writes down “the line ran a bit slow for two hours”. If an OEE figure is computed from an Andon log alone, it will usually overstate performance, sometimes by tens of percent.</p>
+
+      <h2 id="read" data-i18n="s5.h">5. Reading an OEE number</h2>
+      <p data-i18n="s5.p1">The often-quoted 85% “world class” benchmark comes from discrete manufacturing with mature TPM practice. It is a reference point, not a universal target: process industries such as bottling or paper commonly run above it, while manual assembly with frequent model changes often sits far below and is still competitive.</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th data-i18n="t.band">OEE</th><th data-i18n="t.typ">Usually indicates</th></tr></thead>
+          <tbody>
+            <tr><td class="num">Below 40%</td><td data-i18n="t.bd1">Data problems, a line in ramp-up, or a resource with a structural constraint. Check the measurement before the equipment.</td></tr>
+            <tr><td class="num">40–60%</td><td data-i18n="t.bd2">Large, addressable losses. Usually the fastest payback on the loss tree.</td></tr>
+            <tr><td class="num">60–75%</td><td data-i18n="t.bd3">Sound operation with visible losses. Typical of decent lines that have not run a focused improvement.</td></tr>
+            <tr><td class="num">75–85%</td><td data-i18n="t.bd4">Good. Improvements now need specific engineering, not general effort.</td></tr>
+            <tr><td class="num">Above 85%</td><td data-i18n="t.bd5">Excellent — or the ideal cycle time is being set from the actual best cycle, which flatters the ratio. Verify the definition.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p data-i18n="s5.p2">Two cautions on benchmarks. First, OEE is a ratio of what the equipment did to what it could have done at ideal speed, so a plant that sets a slow ideal cycle looks better than a plant that sets an honest one. Second, OEE says nothing about whether the output was needed: a machine at 95% OEE building stock nobody ordered is not effective at all.</p>
+
+      <h2 id="line" data-i18n="s6.h">6. A line, not a machine</h2>
+      <p data-i18n="s6.p1">OEE was designed for one machine or one cell. Applied to a line of several stations it needs care, and two shortcuts are common and both wrong:</p>
+      <ul>
+        <li data-i18n="s6.li1"><b>Averaging the stations.</b> A line cannot be faster than its constraint, so an average hides the station that decides output.</li>
+        <li data-i18n="s6.li2"><b>Multiplying every station's OEE.</b> That is only right for a fully coupled transfer line with no buffers, where any stop halts everything. With buffers between stations the product understates the line badly.</li>
+      </ul>
+      <p data-i18n="s6.p2">The defensible approach for a buffered line is to calculate OEE at the constraint — the station or machine that limits output — and treat the rest of the line as its supply and support. If you need one number for the whole line, define it as good line output divided by the theoretical output at line takt over the planned time, and say so in the definition.</p>
+      <div class="callout">
+        <p class="ch" data-i18n="s6.ch">OEE versus TEEP</p>
+        <p data-i18n="s6.p2b">TEEP (total effective equipment performance) divides by calendar time instead of planned time, so it also shows whether the asset is loaded enough. A machine near 90% OEE but 40% TEEP is excellent and half-used; the commercial question is whether more demand exists, not whether the machine can improve.</p>
+      </div>
+
+      <h2 id="mistakes" data-i18n="s7.h">7. Seven common mistakes</h2>
+      <ol>
+        <li data-i18n="s7.li1"><b>Padding planned time.</b> Counting breaks and meetings as downtime inflates the denominator and the availability figure with it.</li>
+        <li data-i18n="s7.li2"><b>Taking ideal cycle from the spec sheet.</b> Nameplate speed is often unattainable in this plant with this material. Use the best stable cycle actually demonstrated, and record the basis.</li>
+        <li data-i18n="s7.li3"><b>Counting rework as good product.</b> A unit that needs rework was not made right the first time; count it against quality and let the second pass show up in performance.</li>
+        <li data-i18n="s7.li4"><b>Using OEE to judge operators.</b> Availability and speed are mostly set by the process, the maintenance regime and the material; using the number as a personal score produces data that is entered to look good.</li>
+        <li data-i18n="s7.li5"><b>Comparing machines with different product mixes.</b> Harder products lower performance legitimately. Compare like with like, or normalise by product.</li>
+        <li data-i18n="s7.li6"><b>Reporting one number with no loss tree.</b> OEE without the split into availability, performance and quality cannot tell anyone what to do next.</li>
+        <li data-i18n="s7.li7"><b>Chasing the percentage.</b> The objective is more good units at lower cost, not a higher ratio. Closing a line for lack of demand improves OEE not at all and the business not at all.</li>
+      </ol>
+
+      <h2 id="action" data-i18n="s8.h">8. From number to action</h2>
+      <p data-i18n="s8.p1">Work down the loss table in units, not in percent. In the example, the performance loss is four times the availability loss, so the first question is not “how do we cut breakdowns” but “why is the machine averaging 43 seconds when the ideal is 30”. That question usually has three or four concrete answers: minor stops nobody records, a feed that hesitates, an operator waiting on material, or a deliberately reduced speed to protect quality.</p>
+      <ul>
+        <li data-i18n="s8.li1"><b>Availability actions:</b> preventive maintenance on the failure modes that actually occur, setup reduction, spare-parts policy, line-stop recording that people trust.</li>
+        <li data-i18n="s8.li2"><b>Performance actions:</b> count and classify minor stops for a week (a tally sheet beats an opinion), remove the cause of the most frequent one, stabilise feed and material presentation.</li>
+        <li data-i18n="s8.li3"><b>Quality actions:</b> first-piece and start-up checks, process capability on the critical dimension, rework loop separated from the main flow so it does not distort the count.</li>
+      </ul>
+      <p data-i18n="s8.p2">Then re-measure with the same definitions. An OEE programme that changes its definitions between months is not measuring improvement, it is measuring the definitions.</p>
+
+      <div class="cta">
+        <div>
+          <p class="ct" data-i18n="cta.t">Calculate your own OEE</p>
+          <p class="cs" data-i18n="cta.s">Enter planned time, downtime, ideal cycle, total count and rejects — the three factors, the OEE and the loss split appear as you type.</p>
+        </div>
+        <a href="/#oee" data-i18n="cta.a">Open the OEE calculator →</a>
+      </div>
+
+      <h2 id="related" data-i18n="rel.h">Related guides</h2>
+      <ul class="rel">
+        <li><a href="/guides/takt-time.html" data-i18n="rel.1">Takt time: the demand pace OEE has to deliver against</a></li>
+        <li><a href="/guides/uph.html" data-i18n="rel.2">UPH: converting an effective cycle into a shift plan</a></li>
+        <li><a href="/guides/line-balancing.html" data-i18n="rel.3">Line balancing: finding the constraint that caps a line's OEE</a></li>
+      </ul>
+
+      <nav class="pager" aria-label="Guides">
+        <a href="/guides/takt-time.html"><span class="pl" data-i18n="pager.prev">Previous</span><span class="pt" data-i18n="pager.prev.t">Takt time and crewing</span></a>
+        <a href="/guides/line-balancing.html"><span class="pl" data-i18n="pager.next">Next</span><span class="pt" data-i18n="pager.next.t">Line balancing and bottleneck finding</span></a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <div class="bname">IE Field Kit</div>
+      <p data-i18n="foot.note">No account, no tracking. Every calculation runs in your browser and saved results stay on your device.</p>
+    </div>
+    <nav class="foot-links" aria-label="Site information">
+      <a href="/" data-i18n="nav.calc">Calculators</a>
+      <a href="/guides/" data-i18n="foot.guides">Guides</a>
+      <a href="/about.html" data-i18n="foot.about">About</a>
+      <a href="/privacy.html" data-i18n="foot.privacy">Privacy Policy</a>
+      <a href="/contact.html" data-i18n="foot.contact">Contact</a>
+      <a href="/games/" data-i18n="foot.games">Games</a>
+      <a href="/chajazak/" data-i18n="foot.chajazak">Chajazak app</a>
+      <a href="https://www.youtube.com/@Marin78826" target="_blank" rel="noopener">YouTube · @Marin78826</a>
+    </nav>
+    <p class="copy" data-i18n="foot.rights">© 2026 IE Field Kit · Built by an industrial engineer · Content and videos © @Marin78826</p>
+  </div>
+</footer>
+
+<script type="application/json" id="i18n-kr">
+{
+  "crumb.guides": "가이드",
+  "crumb.here": "OEE",
+  "kicker": "방법론 가이드 02 · 설비 효율",
+  "h1": "OEE: 이 숫자가 무엇으로 이루어져 있는가",
+  "lede": "OEE는 한 가지 질문에 답합니다. 우리가 돌리기로 계획한 시간 중 얼마가 설비가 설계된 속도로 만든 양품이 되었는가. 산수는 간단합니다. 세 요인 안에 무엇을 넣느냐에서 대부분의 OEE 수치가 조용히 틀어집니다.",
+  "meta.time": "읽는 데 약 10분",
+  "meta.level": "수준: 계산기와 함께 쓰는 단계",
+  "meta.updated": "2026년 12월 2일 갱신",
+
+  "toc.t": "이 페이지의 목차",
+  "toc1": "OEE는 무엇에 대한 비율인가",
+  "toc2": "세 요인과 그 경계",
+  "toc3": "계산 예시",
+  "toc4": "6대 로스",
+  "toc5": "OEE 수치 읽기",
+  "toc6": "설비 하나가 아니라 라인",
+  "toc7": "흔한 실수 일곱 가지",
+  "toc8": "숫자에서 행동으로",
+
+  "s1.h": "1. OEE는 무엇에 대한 비율인가",
+  "s1.p1": "OEE(종합설비효율)는 자원이 실제로 만든 양품을, 계획된 시간 내내 이상 속도로 불량 없이 돌았다면 만들 수 있었던 양품과 비교합니다. 비율의 양쪽이 모두 수량이라, OEE는 물리적 의미를 가진 백분율입니다. 61%라면 계획이 가정한 100개 중 39개는 만들어지지 않았거나 버려졌다는 뜻입니다.",
+  "s1.fsub": "둘째 줄은 같은 값을 하나의 비율로 쓴 것이고, 좋은 검산이 됩니다. 두 경로의 답이 같아야 합니다.",
+  "s1.p2": "곱셈이라 OEE는 가혹합니다. 세 요인이 각각 90%면 90%가 아니라 73%입니다. 의도된 성질입니다. 거의 멈추지 않지만 느리게 도는 설비와, 빠르게 돌지만 열에 하나를 버리는 설비는 같은 종류의 가치를 잃고 있고, 곱셈은 한쪽이 다른 쪽을 가리지 못하게 합니다.",
+
+  "s2.h": "2. 세 요인과 그 경계",
+  "t.f": "요인",
+  "t.form": "공식",
+  "t.in": "여기에 들어가는 것",
+  "t.out": "들어가지 않는 것",
+  "t.a": "가동률",
+  "t.a.in": "고장, 셋업과 조정, 공구 교체, 자재·작업자 대기, 기록된 모든 정지",
+  "t.a.out": "휴식, 조회, 계획 정비, 수요 없는 시간 — 계획시간에서 먼저 빠집니다",
+  "t.p": "성능",
+  "t.p.in": "순간 정지와 공회전, 속도 저하, 작업자 페이스, 손으로 치우는 작은 걸림",
+  "t.p.out": "이미 정지로 센 시간, 품질에 속하는 불량",
+  "t.q": "품질",
+  "t.q.in": "폐기, 재작업, 초기 불량, 공정 불안정으로 잃은 제품",
+  "t.q.out": "라인 관례상 양품으로 세는 미검사품 — 한 번 정하고 계속 지키세요",
+  "s2.p1": "공식보다 경계가 중요합니다. 한쪽은 20분 체인지오버를 비가동으로 세고 다른 쪽은 계획시간 밖으로 빼며, 한쪽은 명판에서 이상 사이클을 잡고 다른 쪽은 실제로 달성한 최고 사이클을 쓰면, 두 현장이 똑같이 “OEE 72%”라고 말해도 뜻이 다릅니다. 무엇이든 비교하기 전에 관례를 적어 두세요.",
+  "s2.ch": "실무 관례 하나",
+  "s2.p2": "계획 생산시간 = 교대조 길이 − 휴식 − 조회 − 계획 정비. 그 창 안에서 설비를 멈춘 것은 모두 로스이고 계산에 남습니다. 회사가 일부러 계획하지 않은 시간은 창 밖이고 TEEP로 다룹니다.",
+
+  "s3.h": "3. 계산 예시",
+  "s3.p1": "가상이지만 앞뒤가 맞는 숫자이고, 계산기의 기본값과 같습니다. 설비 하나, 교대조 하나, 제품 하나입니다.",
+  "t.input": "입력",
+  "t.value": "값",
+  "t.i1": "계획 생산시간",
+  "t.i2": "비가동(고장, 셋업, 자재 대기)",
+  "t.i3": "이상 사이클타임",
+  "t.i4": "총 생산수량",
+  "t.i5": "불량",
+  "s3.h1": "가동률",
+  "s3.h2": "성능",
+  "s3.sub1": "같은 말로, 실제 평균 사이클은 43.2초로 이상값 30초보다 길었습니다.",
+  "s3.h3": "품질",
+  "s3.h4": "OEE",
+  "s3.p2": "이 검산 줄은 매번 해 볼 가치가 있습니다. 두 경로가 어긋나면 입력이 모순입니다. 대개 런타임과 맞지 않는 생산수량이 원인입니다.",
+  "s3.h5": "수량은 어디로 갔나",
+  "t.loss": "로스",
+  "t.calc": "계산",
+  "t.units": "잃은 수량",
+  "t.l1": "가동",
+  "t.l2": "성능",
+  "t.l3": "품질",
+  "t.l4": "총 로스",
+  "s3.p3": "이 표가 OEE 계산에서 가장 쓸모 있는 결과이고, 백분율보다 유용합니다. 여기서 가장 큰 로스는 비가동이 아닙니다. 속도와 순간 정지로 잃은 264개이며, 기록된 48분 정지로 잃은 것의 네 배입니다.",
+
+  "s4.h": "4. 6대 로스",
+  "s4.p1": "OEE의 세 요인은 전통적인 TPM(전사적 생산보전)의 6대 로스에 대응합니다. 대응을 알면 어떤 문제가 어느 요인을 움직이는지 보입니다.",
+  "t.fac": "요인",
+  "t.big": "대표 로스",
+  "t.ex": "전형적인 예",
+  "t.a2": "가동률",
+  "t.b1": "고장 정지",
+  "t.e1": "베어링 파손, 센서 고장, 예기치 않은 공구 파손",
+  "t.b2": "셋업·조정",
+  "t.e2": "모델 교체, 금형 교체, 초물 조정",
+  "t.p2": "성능",
+  "t.b3": "순간 정지·공회전",
+  "t.e3": "슈트에 낀 부품, 막힌 센서, 공정 앞 대기",
+  "t.b4": "속도 저하",
+  "t.e4": "불량 회피를 위해 정격의 70%로 운전, 마모된 구동부, 불안정한 공급",
+  "t.q2": "품질",
+  "t.b5": "공정 불량",
+  "t.e5": "정상 생산 중의 폐기와 재작업",
+  "t.b6": "초기·수율 로스",
+  "t.e6": "시동이나 체인지오버 직후 몇 분의 불량",
+  "s4.p2": "성능과 품질 쪽 네 가지 로스가 기록되지 않는 로스입니다. “두 시간 동안 라인이 조금 느렸다”고 적는 사람은 없기 때문입니다. 안돈 로그만으로 OEE를 계산하면 대개 성능이 과대평가되고, 때로는 수십 퍼센트까지 벌어집니다.",
+
+  "s5.h": "5. OEE 수치 읽기",
+  "s5.p1": "흔히 인용되는 85% “세계 수준” 기준은 TPM이 성숙한 이산 제조업에서 나온 값입니다. 보편적 목표가 아니라 참조점입니다. 병입이나 제지 같은 공정 산업은 이보다 높은 경우가 많고, 모델 교체가 잦은 수작업 조립은 훨씬 낮아도 충분히 경쟁력이 있습니다.",
+  "t.band": "OEE",
+  "t.typ": "보통 뜻하는 것",
+  "t.bd1": "데이터 문제, 램프업 중인 라인, 또는 구조적 제약이 있는 자원. 설비보다 측정을 먼저 확인하세요.",
+  "t.bd2": "크고 개선 가능한 로스. 로스 트리에서 보통 회수가 가장 빠릅니다.",
+  "t.bd3": "로스가 눈에 보이는 무난한 운영. 집중 개선을 하지 않은 괜찮은 라인의 전형입니다.",
+  "t.bd4": "양호. 이제는 일반적 노력이 아니라 구체적인 엔지니어링이 필요합니다.",
+  "t.bd5": "훌륭함 — 또는 이상 사이클을 실제 최고 사이클로 잡아 비율을 좋게 만든 경우. 정의를 확인하세요.",
+  "s5.p2": "기준에 두 가지 주의가 있습니다. 첫째, OEE는 설비가 한 일을 이상 속도로 할 수 있었던 일과 비교하는 비율이라, 이상 사이클을 느슨하게 잡은 공장이 정직하게 잡은 공장보다 좋아 보입니다. 둘째, OEE는 그 생산량이 필요했는지 말해 주지 않습니다. 아무도 주문하지 않은 재고를 쌓는 95% OEE 설비는 효율적이지 않습니다.",
+
+  "s6.h": "6. 설비 하나가 아니라 라인",
+  "s6.p1": "OEE는 설비 하나나 셀 하나를 위해 만들어졌습니다. 여러 공정이 이어진 라인에 적용하려면 주의가 필요하고, 흔한 두 지름길은 모두 틀렸습니다.",
+  "s6.li1": "<b>공정별 OEE를 평균 내기.</b> 라인은 제약 공정보다 빠를 수 없으므로 평균은 생산량을 정하는 공정을 가립니다.",
+  "s6.li2": "<b>모든 공정 OEE를 곱하기.</b> 버퍼가 전혀 없는 직결 이송 라인에서만 맞습니다. 공정 사이에 버퍼가 있으면 곱한 값은 라인을 크게 과소평가합니다.",
+  "s6.p2": "버퍼가 있는 라인에서 방어 가능한 방법은 제약 공정 — 생산량을 제한하는 공정이나 설비 — 에서 OEE를 계산하고 나머지를 그 공정의 공급·지원으로 보는 것입니다. 라인 전체의 숫자 하나가 필요하면, 계획시간 동안 라인 탁트로 가능한 이론 생산량으로 양품 라인 생산량을 나눈 값으로 정의하고 그 정의를 함께 적으세요.",
+  "s6.ch": "OEE와 TEEP",
+  "s6.p2b": "TEEP(총설비효율)는 계획시간 대신 달력시간으로 나누므로 자산이 충분히 가동되고 있는지도 보여 줍니다. OEE 90%에 TEEP 40%인 설비는 훌륭하면서 절반만 쓰이고 있습니다. 상업적 질문은 설비를 개선할 수 있느냐가 아니라 수요가 더 있느냐입니다.",
+
+  "s7.h": "7. 흔한 실수 일곱 가지",
+  "s7.li1": "<b>계획시간을 부풀리기.</b> 휴식과 조회를 비가동으로 세면 분모가 커지고 가동률도 같이 좋아 보입니다.",
+  "s7.li2": "<b>명판에서 이상 사이클을 가져오기.</b> 명판 속도는 이 공장, 이 자재로는 달성 불가능한 경우가 많습니다. 실제로 달성한 최고의 안정 사이클을 쓰고 그 근거를 기록하세요.",
+  "s7.li3": "<b>재작업품을 양품으로 세기.</b> 재작업이 필요한 제품은 처음부터 제대로 만들어진 것이 아닙니다. 품질에서 세고, 두 번째 통과는 성능 쪽에 나타나게 하세요.",
+  "s7.li4": "<b>OEE로 작업자를 평가하기.</b> 가동률과 속도는 대부분 공정, 보전 체계, 자재가 정합니다. 개인 점수로 쓰면 좋아 보이게 입력된 데이터가 나옵니다.",
+  "s7.li5": "<b>제품 구성이 다른 설비 비교.</b> 어려운 제품은 성능이 정당하게 낮아집니다. 같은 것끼리 비교하거나 제품별로 정규화하세요.",
+  "s7.li6": "<b>로스 분해 없이 숫자 하나만 보고하기.</b> 가동·성능·품질로 나뉘지 않은 OEE는 다음에 무엇을 할지 알려 주지 못합니다.",
+  "s7.li7": "<b>백분율만 쫓기.</b> 목표는 더 낮은 원가로 더 많은 양품이지 더 높은 비율이 아닙니다. 수요가 없어 라인을 세우면 OEE도, 사업도 나아지지 않습니다.",
+
+  "s8.h": "8. 숫자에서 행동으로",
+  "s8.p1": "로스 표를 백분율이 아니라 수량 순서로 내려가세요. 예시에서 성능 로스는 가동 로스의 네 배이므로, 첫 질문은 “고장을 어떻게 줄이나”가 아니라 “이상이 30초인데 왜 평균 43초로 도는가”입니다. 답은 보통 서너 가지로 구체적입니다. 아무도 기록하지 않는 순간 정지, 망설이는 공급, 자재를 기다리는 작업자, 품질을 지키려 일부러 낮춘 속도.",
+  "s8.li1": "<b>가동 개선:</b> 실제로 일어난 고장 모드에 대한 예방 보전, 셋업 단축, 예비품 정책, 사람이 믿는 라인 정지 기록.",
+  "s8.li2": "<b>성능 개선:</b> 일주일간 순간 정지를 세고 분류하기(의견보다 탤리 시트가 낫습니다), 가장 잦은 원인 제거, 공급과 자재 제시 안정화.",
+  "s8.li3": "<b>품질 개선:</b> 초물·시동 검사, 핵심 치수의 공정능력, 재작업 흐름을 본선과 분리해 수량을 왜곡하지 않게 하기.",
+  "s8.p2": "그다음 같은 정의로 다시 측정하세요. 달마다 정의가 바뀌는 OEE 프로그램은 개선을 재는 것이 아니라 정의를 재고 있습니다.",
+
+  "cta.t": "내 OEE를 계산해 보세요",
+  "cta.s": "계획시간, 비가동, 이상 사이클, 총수량, 불량을 넣으면 세 요인과 OEE, 로스 분해가 입력하는 대로 나타납니다.",
+  "cta.a": "OEE 계산기 열기 →",
+
+  "rel.h": "관련 가이드",
+  "rel.1": "탁트타임: OEE가 맞춰야 하는 수요의 속도",
+  "rel.2": "UPH: 유효 사이클을 교대조 계획으로 바꾸기",
+  "rel.3": "라인 밸런싱: 라인 OEE의 상한을 정하는 제약 찾기",
+
+  "pager.prev": "이전",
+  "pager.prev.t": "탁트타임과 인원 산정",
+  "pager.next": "다음",
+  "pager.next.t": "라인 밸런싱과 병목 찾기",
+
+  "foot.note": "회원가입도 추적도 없습니다. 계산은 브라우저 안에서만 이루어지고 저장한 결과는 이 기기에 남습니다.",
+  "foot.guides": "가이드",
+  "foot.about": "소개",
+  "foot.privacy": "개인정보 처리방침",
+  "foot.contact": "문의",
+  "foot.games": "게임",
+  "foot.chajazak": "차자작 앱",
+  "foot.rights": "© 2026 IE Field Kit · 현장에서 쓴 도구 · 콘텐츠 © @Marin78826",
+  "brand.tag": "산업공학 엔지니어를 위한 현장 계산기",
+  "nav.calc": "계산기",
+  "nav.guides": "가이드",
+  "nav.games": "게임",
+  "lang.label": "언어"
+}
+</script>
+</body>
+</html>
