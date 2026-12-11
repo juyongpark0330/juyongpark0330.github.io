@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="light"
+      data-title-en="Jidoka and andon: stopping at the first defect — IE Field Kit"
+      data-title-kr="자주화와 안돈: 첫 불량에서 멈추기 — IE Field Kit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jidoka and andon: stopping at the first defect — IE Field Kit</title>
+<meta name="description" content="Autonomation and the andon cord in practice: detect, stop, fix the cause; the escalation clock; what a line stop costs; and the response discipline that decides whether people pull the cord." data-desc-kr="실무 자주화와 안돈: 검출·정지·원인 해결, 에스컬레이션 시계, 라인 정지의 비용, 사람들이 줄을 당기는지를 결정하는 대응 규율.">
+<meta name="theme-color" content="#0b1626">
+<meta name="google-adsense-account" content="ca-pub-4320194362581074">
+<link rel="canonical" href="https://juyongpark0330.github.io/guides/jidoka-andon.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M9 23V9h3v14H9zm6 0V9h3l5 8V9h3v14h-3l-5-8v8h-3z' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IE Field Kit">
+<meta property="og:title" content="Jidoka and andon: stopping at the first defect">
+<meta property="og:description" content="Autonomation and the andon cord in practice: detect, stop, fix the cause; the escalation clock; what a line stop costs; and the response discipline that decides whether people pull the cord.">
+<meta property="og:url" content="https://juyongpark0330.github.io/guides/jidoka-andon.html">
+<meta name="twitter:card" content="summary">
+<script>
+try{
+  var st=localStorage.getItem('iekit.theme.v1');
+  if(st==='dark'||(!st&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){
+    document.documentElement.dataset.theme='dark';
+  }
+}catch(e){}
+</script>
+<link rel="stylesheet" href="/assets/doc.css">
+<script src="/assets/doc.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4320194362581074" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Jidoka and andon: stopping at the first defect",
+ "description": "Autonomation and the andon cord in practice: detect, stop, fix the cause; the escalation clock; what a line stop costs; and the response discipline that decides whether people pull the cord.",
+ "url": "https://juyongpark0330.github.io/guides/jidoka-andon.html",
+ "inLanguage": [
+  "en",
+  "ko"
+ ],
+ "datePublished": "2026-12-11",
+ "dateModified": "2026-12-11",
+ "author": {
+  "@type": "Person",
+  "name": "@Marin78826",
+  "url": "https://www.youtube.com/@Marin78826"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "IE Field Kit",
+  "url": "https://juyongpark0330.github.io/"
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "IE Field Kit",
+  "url": "https://juyongpark0330.github.io/"
+ },
+ "about": [
+  "Jidoka",
+  "Andon",
+  "Autonomation"
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Do we need physical andon cords?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. A button, a tablet entry or a light can carry the same three pieces of information. The cord is memorable because it is physical; what matters is that the call is instant, visible and timed."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many stops are too many?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "There is no universal number; compare stops per thousand units over time and by cause. If stops are rising while escapes fall, the system is learning. If both fall, people may have stopped calling."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What if maintenance does not come?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "That is the real constraint, and it is a management problem, not an operator problem. Publish response times by shift and take them to the daily meeting until the pattern is fixed."
+   }
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "IE Field Kit",
+   "item": "https://juyongpark0330.github.io/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Guides",
+   "item": "https://juyongpark0330.github.io/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Jidoka and andon: stopping at the first defect",
+   "item": "https://juyongpark0330.github.io/guides/jidoka-andon.html"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true">IE</span>
+      <span>
+        <span class="bname">IE Field Kit</span>
+        <span class="btag" data-i18n="brand.tag">Shop-floor calculators for industrial engineers</span>
+      </span>
+    </a>
+    <div class="tools">
+      <a class="ghost" href="/" data-i18n="nav.calc">Calculators</a>
+      <a class="ghost" href="/guides/" data-i18n="nav.guides" aria-current="page">Guides</a>
+      <a class="ghost" href="/games/" data-i18n="nav.games">Games</a>
+      <div class="seg" role="group" aria-label="Language" data-i18n-aria="lang.label">
+        <button class="langbtn on" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="langbtn" type="button" data-lang="kr" aria-pressed="false">한국어</button>
+      </div>
+      <button class="iconbtn" type="button" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article class="doc">
+<p class="crumb"><a href="/guides/" data-i18n="crumb.guides">Guides</a><span aria-hidden="true">/</span><span data-i18n="crumb.here">Jidoka and andon</span></p>
+<span class="kicker" data-i18n="kicker">Method guide 10 · Built-in quality</span>
+<h1 data-i18n="h1">Jidoka and andon: stopping at the first defect</h1>
+<p class="lede" data-i18n="lede">A line that cannot stop will ship defects. Jidoka gives the equipment and the operator the right to stop; andon is how that right is called and answered. Neither works without a response that arrives fast enough to matter.</p>
+<p class="meta-line">
+  <span data-i18n="meta.time">About 10 minutes to read</span>
+  <span data-i18n="meta.level">Level: line team and maintenance</span>
+  <span data-i18n="meta.updated">Updated 11 December 2026</span>
+</p>
+<div class="toc"><p class="tt" data-i18n="toc.t">On this page</p><ol>
+<li><a href="#jidoka" data-i18n="toc.1">Autonomation, not automation</a></li><li><a href="#andon" data-i18n="toc.2">The andon call and its clock</a></li><li><a href="#example" data-i18n="toc.3">What a stop costs, and what it saves</a></li><li><a href="#culture" data-i18n="toc.4">Making the cord safe to pull</a></li></ol></div>
+<h2 id="jidoka" data-i18n="s1.h">1. Autonomation, not automation</h2>
+<p data-i18n="s1.p1">Jidoka is often translated as automation with a human touch. The practical definition is three capabilities: the process <b>detects</b> an abnormal condition, <b>stops</b> itself, and the stop triggers a <b>fix of the cause</b> rather than a reset. A machine that detects and stops but is reset by the same operator who then walks away has detection without jidoka.</p>
+<p data-i18n="s1.p2">The economic logic is counterintuitive: stopping looks expensive, and it is cheaper than the alternative. A defect that travels three more stations collects three more stations' worth of labour before it is found, and if it escapes, it collects a customer.</p>
+<div class="formula"><p data-i18n="s1.f1">Cost of a defect found here ≈ repair cost
+Cost found 3 stations later ≈ 3 × station cost + repair
+Cost found by the customer ≈ recall, claim, and trust</p><span class="sub" data-i18n="s1.f2">The multiplier is the argument for stopping early, and it is usually larger than the line-stop cost.</span></div>
+<h2 id="andon" data-i18n="s2.h">2. The andon call and its clock</h2>
+<p data-i18n="s2.p1">An andon is a signal with three pieces of information: which station, what kind of problem, and how long it has been waiting. Without the third, the signal is a complaint. The clock is what turns a call into a commitment.</p>
+<div class="tablewrap"><table><thead><tr><th data-i18n="s2.t1.h0">Time since call</th><th data-i18n="s2.t1.h1">Expected response</th><th data-i18n="s2.t1.h2">Escalation</th></tr></thead><tbody><tr><td class="num" data-i18n="s2.t1.r0.c0">0–1 min</td><td class="num" data-i18n="s2.t1.r0.c1">Team leader at the station, acknowledge</td><td data-i18n="s2.t1.r0.c2">None</td></tr><tr><td class="num" data-i18n="s2.t1.r1.c0">1–3 min</td><td class="num" data-i18n="s2.t1.r1.c1">Contain or fix; if not, decide to stop</td><td data-i18n="s2.t1.r1.c2">Line leader informed</td></tr><tr><td class="num" data-i18n="s2.t1.r2.c0">3–10 min</td><td class="num" data-i18n="s2.t1.r2.c1">Maintenance or engineering on site</td><td data-i18n="s2.t1.r2.c2">Production manager</td></tr><tr><td class="num" data-i18n="s2.t1.r3.c0">Over 10 min</td><td class="num" data-i18n="s2.t1.r3.c1">Formal stop with a restart plan</td><td data-i18n="s2.t1.r3.c2">Daily review, cause analysis</td></tr></tbody></table></div>
+<p data-i18n="s2.p2">The escalation table is written before the shift, agreed with maintenance and production, and posted at the station. An andon without an escalation rule is a light that everyone has learned to ignore.</p>
+<h2 id="example" data-i18n="s3.h">3. What a stop costs, and what it saves</h2>
+<p data-i18n="s3.p1">A line with a 60-second takt has 480 minutes a shift. Teams call andon about 12 times a shift. Before the programme, the average wait for help was 2.5 minutes and the average fix 3.5 minutes.</p>
+<div class="formula"><p data-i18n="s3.f1">Before: 12 × (2.5 + 3.5) = 72 min stopped = 72 units at 1 unit/min
+= 15% of the shift
+After: 12 × (1.0 + 2.0) = 36 min = 36 units = 7.5%
+Recovered: 36 min, 36 units per shift</p></div>
+<p data-i18n="s3.p2">The programme did not reduce the number of calls; it reduced the time to respond and the time to fix, and it made the calls honest. Defects escaping to final test fell by 40% in the same period, because problems that used to be walked past were now called.</p>
+<div class="callout"><p class="ch" data-i18n="s3.ch1">The number that matters</p><p data-i18n="s3.cp1">Track response time and repeat calls, not the number of calls. A rising call count with falling repeat calls is success; a falling call count usually means people have stopped calling.</p></div>
+<h2 id="culture" data-i18n="s4.h">4. Making the cord safe to pull</h2>
+<ul><li data-i18n="s4.l1.i1">Say it explicitly: no one is penalised for a stop made in good faith. Then prove it once, publicly, when someone does.</li><li data-i18n="s4.l1.i2">Respond to the first call as if it were the tenth. The first experience decides whether the second call happens.</li><li data-i18n="s4.l1.i3">Separate the stop from the blame. The stop review asks what the process allowed, not who did it.</li><li data-i18n="s4.l1.i4">Publish stop data by cause. Stops by cause show where the process is weak; stops by person show only who is honest.</li></ul>
+<p data-i18n="s4.p1">The hardest case is the stop that turns out to be unnecessary. Treat it as information about the detection device, not as evidence that the operator overreacted. A team that is scolded for one unnecessary stop will make ten unreported ones.</p>
+<h2 id="faq" data-i18n="faq.h">Questions that come up on the floor</h2>
+<h3 data-i18n="faq.q1">Do we need physical andon cords?</h3>
+<p data-i18n="faq.a1">No. A button, a tablet entry or a light can carry the same three pieces of information. The cord is memorable because it is physical; what matters is that the call is instant, visible and timed.</p>
+<h3 data-i18n="faq.q2">How many stops are too many?</h3>
+<p data-i18n="faq.a2">There is no universal number; compare stops per thousand units over time and by cause. If stops are rising while escapes fall, the system is learning. If both fall, people may have stopped calling.</p>
+<h3 data-i18n="faq.q3">What if maintenance does not come?</h3>
+<p data-i18n="faq.a3">That is the real constraint, and it is a management problem, not an operator problem. Publish response times by shift and take them to the daily meeting until the pattern is fixed.</p>
+<h2 id="related" data-i18n="rel.h">Related guides</h2>
+<ul class="rel"><li data-i18n="rel.1"><a href="/guides/poka-yoke.html">Poka-yoke</a> — make the defect impossible, not unlikely</li><li data-i18n="rel.2"><a href="/guides/tpm.html">TPM and autonomous maintenance</a> — keeping the equipment able to run</li><li data-i18n="rel.3"><a href="/guides/standard-work.html">Standard work</a> — the baseline any improvement is measured against</li></ul>
+<div class="cta"><div><p class="ct" data-i18n="cta.t">See what the stops take from the plan</p><p class="cs" data-i18n="cta.s">Every stop is availability loss in OEE. Put the minutes in and see the units they cost.</p></div><a href="/#oee" data-i18n="cta.a">Open the OEE calculator →</a></div>
+<nav class="pager" aria-label="Guides">
+<a href="/guides/heijunka.html"><span class="pl" data-i18n="pager.prev">Previous</span><span class="pt" data-i18n="pager.prev.t">Heijunka and levelling</span></a>
+<a href="/guides/standard-work.html"><span class="pl" data-i18n="pager.next">Next</span><span class="pt" data-i18n="pager.next.t">Standard work</span></a>
+</nav>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <div class="bname">IE Field Kit</div>
+      <p data-i18n="foot.note">No account, no tracking. Every calculation runs in your browser and saved results stay on your device.</p>
+    </div>
+    <nav class="foot-links" aria-label="Site information">
+      <a href="/" data-i18n="nav.calc">Calculators</a>
+      <a href="/guides/" data-i18n="foot.guides">Guides</a>
+      <a href="/about.html" data-i18n="foot.about">About</a>
+      <a href="/privacy.html" data-i18n="foot.privacy">Privacy Policy</a>
+      <a href="/contact.html" data-i18n="foot.contact">Contact</a>
+      <a href="/games/" data-i18n="foot.games">Games</a>
+      <a href="/chajazak/" data-i18n="foot.chajazak">Chajazak app</a>
+      <a href="https://www.youtube.com/@Marin78826" target="_blank" rel="noopener">YouTube · @Marin78826</a>
+    </nav>
+    <p class="copy" data-i18n="foot.rights">© 2026 IE Field Kit · Built by an industrial engineer · Content and videos © @Marin78826</p>
+  </div>
+</footer>
+
+<script type="application/json" id="i18n-kr">
+{
+  "brand.tag": "산업공학 엔지니어를 위한 현장 계산기",
+  "nav.calc": "계산기",
+  "nav.guides": "가이드",
+  "nav.games": "게임",
+  "lang.label": "언어",
+  "foot.note": "회원가입도 추적도 없습니다. 계산은 브라우저 안에서만 이루어지고 저장한 결과는 이 기기에 남습니다.",
+  "foot.guides": "가이드",
+  "foot.about": "소개",
+  "foot.privacy": "개인정보 처리방침",
+  "foot.contact": "문의",
+  "foot.games": "게임",
+  "foot.chajazak": "차자작 앱",
+  "foot.rights": "© 2026 IE Field Kit · 현장에서 쓴 도구 · 콘텐츠 © @Marin78826",
+  "crumb.guides": "가이드",
+  "crumb.here": "자주화와 안돈",
+  "kicker": "방법론 가이드 10 · 내재 품질",
+  "h1": "자주화와 안돈: 첫 불량에서 멈추기",
+  "lede": "멈출 수 없는 라인은 불량을 출하합니다. 자주화는 설비와 작업자에게 멈출 권리를 주고, 안돈은 그 권리를 부르고 응답하는 방식입니다. 의미 있을 만큼 빠른 대응이 없으면 둘 다 작동하지 않습니다.",
+  "meta.time": "약 10분",
+  "meta.level": "수준: 라인 팀과 보전",
+  "meta.updated": "2026년 12월 11일 갱신",
+  "toc.t": "이 페이지에서",
+  "rel.h": "관련 가이드",
+  "pager.prev": "이전 가이드",
+  "pager.next": "다음 가이드",
+  "cta.t": "정지가 계획에서 가져가는 것을 보세요",
+  "cta.s": "모든 정지는 OEE의 가동 로스입니다. 분을 넣으면 잃는 개수가 나옵니다.",
+  "cta.a": "OEE 계산기 열기 →",
+  "s1.h": "1. 자동화가 아니라 자율화",
+  "s1.p1": "자주화는 흔히 사람의 손이 닿는 자동화로 번역됩니다. 실무적 정의는 세 가지 능력입니다. 공정이 이상 상태를 <b>검출</b>하고, 스스로 <b>정지</b>하며, 그 정지가 리셋이 아니라 <b>원인 해결</b>을 부릅니다. 검출하고 멈추지만 같은 작업자가 리셋하고 자리를 떠나는 설비는 자주화 없는 검출입니다.",
+  "s1.p2": "경제 논리는 직관과 반대입니다. 멈추는 것이 비싸 보이지만 대안보다 쌉니다. 불량이 세 공정을 더 지나면 세 공정의 노동이 더 붙고, 유출되면 고객이 붙습니다.",
+  "s1.f1": "이 공정에서 발견한 불량 비용 ≈ 수리 비용\n3공정 뒤 발견 ≈ 공정 3개 비용 + 수리\n고객이 발견 ≈ 리콜, 클레임, 신뢰",
+  "s1.f2": "The multiplier is the argument for stopping early, and it is usually larger than the line-stop cost.",
+  "s2.h": "2. 안돈 호출과 시계",
+  "s2.p1": "안돈은 세 가지 정보가 있는 신호입니다. 어느 공정인지, 어떤 종류의 문제인지, 얼마나 기다렸는지. 세 번째가 없으면 신호는 불평입니다. 시계가 호출을 약속으로 바꿉니다.",
+  "s2.t1.h0": "호출 후 시간",
+  "s2.t1.h1": "기대 대응",
+  "s2.t1.h2": "에스컬레이션",
+  "s2.t1.r0.c0": "0~1분",
+  "s2.t1.r0.c1": "팀 리더가 공정에 도착, 확인",
+  "s2.t1.r0.c2": "없음",
+  "s2.t1.r1.c0": "1~3분",
+  "s2.t1.r1.c1": "봉쇄 또는 수리, 아니면 정지 결정",
+  "s2.t1.r1.c2": "라인 리더 통보",
+  "s2.t1.r2.c0": "3~10분",
+  "s2.t1.r2.c1": "보전·엔지니어링 현장 도착",
+  "s2.t1.r2.c2": "생산 관리자",
+  "s2.t1.r3.c0": "10분 초과",
+  "s2.t1.r3.c1": "재시작 계획이 있는 공식 정지",
+  "s2.t1.r3.c2": "일일 검토, 원인 분석",
+  "s2.p2": "에스컬레이션 표는 교대조 전에 쓰고 보전·생산과 합의해 공정에 붙입니다. 에스컬레이션 규칙이 없는 안돈은 모두가 무시하기로 배운 등입니다.",
+  "s3.h": "3. 정지의 비용과 절약",
+  "s3.p1": "탁트 60초인 라인의 교대조는 480분입니다. 팀은 교대조당 약 12번 안돈을 부릅니다. 프로그램 전에는 도움 대기가 평균 2.5분, 수리가 3.5분이었습니다.",
+  "s3.f1": "전: 12 × (2.5+3.5) = 72분 정지 = 분당 1개 기준 72개\n= 교대조의 15%\n후: 12 × (1.0+2.0) = 36분 = 36개 = 7.5%\n회수: 교대조당 36분, 36개",
+  "s3.p2": "프로그램은 호출 횟수를 줄이지 않았습니다. 대응 시간과 수리 시간을 줄였고, 호출을 정직하게 만들었습니다. 같은 기간 최종 검사로 유출되는 불량이 40% 줄었습니다. 지나치던 문제를 이제 부르기 때문입니다.",
+  "s3.ch1": "중요한 숫자",
+  "s3.cp1": "호출 횟수가 아니라 대응 시간과 반복 호출을 추적하세요. 호출은 늘고 반복 호출은 줄면 성공이고, 호출이 줄면 대개 사람들이 부르기를 멈춘 것입니다.",
+  "s4.h": "4. 줄을 당겨도 안전하게 만들기",
+  "s4.l1.i1": "명시적으로 말합니다. 선의의 정지로 불이익을 받는 사람은 없습니다. 그리고 실제로 그런 일이 생겼을 때 모두 보는 앞에서 한 번 증명하세요.",
+  "s4.l1.i2": "첫 호출에 열 번째처럼 대응하세요. 첫 경험이 두 번째 호출을 결정합니다.",
+  "s4.l1.i3": "정지와 책임을 분리하세요. 정지 검토는 누가 했는지가 아니라 공정이 무엇을 허용했는지 묻습니다.",
+  "s4.l1.i4": "정지 데이터를 원인별로 공개하세요. 원인별 정지는 공정이 약한 곳을 보여 주고, 사람별 정지는 누가 정직한지만 보여 줍니다.",
+  "s4.p1": "가장 어려운 경우는 불필요했던 정지입니다. 그것을 작업자의 과잉 반응의 증거가 아니라 검출 장치에 대한 정보로 다루세요. 불필요한 정지 하나로 꾸중을 들은 팀은 보고되지 않는 정지 열 개를 만듭니다.",
+  "toc.1": "자동화가 아니라 자율화",
+  "toc.2": "안돈 호출과 시계",
+  "toc.3": "정지의 비용과 절약",
+  "toc.4": "줄을 당겨도 안전하게 만들기",
+  "faq.h": "현장에서 자주 나오는 질문",
+  "faq.q1": "물리적인 안돈 줄이 필요한가요?",
+  "faq.a1": "아니요. 버튼, 태블릿 입력, 표시등도 같은 세 정보를 담을 수 있습니다. 줄이 기억에 남는 이유는 물리적이기 때문이고, 중요한 것은 호출이 즉시·가시적·시간 기록된다는 점입니다.",
+  "faq.q2": "정지가 몇 번이면 너무 많은가요?",
+  "faq.a2": "보편적인 숫자는 없습니다. 천 개당 정지 수를 시간과 원인별로 비교하세요. 정지는 늘고 유출은 줄면 시스템이 배우는 중입니다. 둘 다 줄면 사람들이 부르기를 멈췄을 수 있습니다.",
+  "faq.q3": "보전이 오지 않으면?",
+  "faq.a3": "그것이 진짜 제약이고 작업자 문제가 아니라 관리 문제입니다. 교대조별 대응 시간을 공개하고 패턴이 고쳐질 때까지 일일 회의에 올리세요.",
+  "rel.1": "<a href=\"/guides/poka-yoke.html\">포카요케(실수방지)</a> — 불량을 드물게가 아니라 불가능하게",
+  "rel.2": "<a href=\"/guides/tpm.html\">TPM과 자주보전</a> — 설비가 돌 수 있는 상태를 유지하기",
+  "rel.3": "<a href=\"/guides/standard-work.html\">표준작업</a> — 모든 개선의 기준선",
+  "pager.prev.t": "헤이준카와 평준화",
+  "pager.next.t": "표준작업"
+}
+</script>
+</body>
+</html>

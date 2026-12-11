@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="light"
+      data-title-en="Standard work: takt, sequence and standard in-process stock — IE Field Kit"
+      data-title-kr="표준작업: 탁트, 작업순서, 표준재공 — IE Field Kit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Standard work: takt, sequence and standard in-process stock — IE Field Kit</title>
+<meta name="description" content="The three elements that make a standard, a work combination table built from one cycle, how to write and revise a standard so people follow it, and why an unrevised standard is worse than none." data-desc-kr="표준을 만드는 세 요소, 한 사이클로 만드는 작업조합표, 사람들이 따르는 표준을 쓰고 개정하는 법, 개정되지 않는 표준이 없는 것보다 나쁜 이유.">
+<meta name="theme-color" content="#0b1626">
+<meta name="google-adsense-account" content="ca-pub-4320194362581074">
+<link rel="canonical" href="https://juyongpark0330.github.io/guides/standard-work.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M9 23V9h3v14H9zm6 0V9h3l5 8V9h3v14h-3l-5-8v8h-3z' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IE Field Kit">
+<meta property="og:title" content="Standard work: takt, sequence and standard in-process stock">
+<meta property="og:description" content="The three elements that make a standard, a work combination table built from one cycle, how to write and revise a standard so people follow it, and why an unrevised standard is worse than none.">
+<meta property="og:url" content="https://juyongpark0330.github.io/guides/standard-work.html">
+<meta name="twitter:card" content="summary">
+<script>
+try{
+  var st=localStorage.getItem('iekit.theme.v1');
+  if(st==='dark'||(!st&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){
+    document.documentElement.dataset.theme='dark';
+  }
+}catch(e){}
+</script>
+<link rel="stylesheet" href="/assets/doc.css">
+<script src="/assets/doc.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4320194362581074" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Standard work: takt, sequence and standard in-process stock",
+ "description": "The three elements that make a standard, a work combination table built from one cycle, how to write and revise a standard so people follow it, and why an unrevised standard is worse than none.",
+ "url": "https://juyongpark0330.github.io/guides/standard-work.html",
+ "inLanguage": [
+  "en",
+  "ko"
+ ],
+ "datePublished": "2026-12-11",
+ "dateModified": "2026-12-11",
+ "author": {
+  "@type": "Person",
+  "name": "@Marin78826",
+  "url": "https://www.youtube.com/@Marin78826"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "IE Field Kit",
+  "url": "https://juyongpark0330.github.io/"
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "IE Field Kit",
+  "url": "https://juyongpark0330.github.io/"
+ },
+ "about": [
+  "Standard work",
+  "Standardized work",
+  "Toyota Production System"
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How is standard work different from a work instruction?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A work instruction says what to do. Standard work adds the takt it must fit, the WIP that makes it possible, and the assumption that it will be revised by measurement. Without those, it is a procedure."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Who writes the standard?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The line leader or engineer drafts it with the operator who does the work, and the operator is named as a co-owner. Standards written without the operator are followed until the writer leaves the room."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How often should it be revised?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Whenever a change is proved by measurement, and at least at every kaizen and every layout or tooling change. A yearly review that finds nothing is a sign nobody is looking."
+   }
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "IE Field Kit",
+   "item": "https://juyongpark0330.github.io/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Guides",
+   "item": "https://juyongpark0330.github.io/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Standard work: takt, sequence and standard in-process stock",
+   "item": "https://juyongpark0330.github.io/guides/standard-work.html"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true">IE</span>
+      <span>
+        <span class="bname">IE Field Kit</span>
+        <span class="btag" data-i18n="brand.tag">Shop-floor calculators for industrial engineers</span>
+      </span>
+    </a>
+    <div class="tools">
+      <a class="ghost" href="/" data-i18n="nav.calc">Calculators</a>
+      <a class="ghost" href="/guides/" data-i18n="nav.guides" aria-current="page">Guides</a>
+      <a class="ghost" href="/games/" data-i18n="nav.games">Games</a>
+      <div class="seg" role="group" aria-label="Language" data-i18n-aria="lang.label">
+        <button class="langbtn on" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="langbtn" type="button" data-lang="kr" aria-pressed="false">한국어</button>
+      </div>
+      <button class="iconbtn" type="button" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article class="doc">
+<p class="crumb"><a href="/guides/" data-i18n="crumb.guides">Guides</a><span aria-hidden="true">/</span><span data-i18n="crumb.here">Standard work</span></p>
+<span class="kicker" data-i18n="kicker">Method guide 11 · Shop-floor foundation</span>
+<h1 data-i18n="h1">Standard work: takt, sequence and standard in-process stock</h1>
+<p class="lede" data-i18n="lede">A standard is the current best way to do the work, written so that someone else can repeat it and improve it. It is a baseline, not a ceiling — and without one, improvement has nothing to measure against.</p>
+<p class="meta-line">
+  <span data-i18n="meta.time">About 10 minutes to read</span>
+  <span data-i18n="meta.level">Level: line leader and engineer</span>
+  <span data-i18n="meta.updated">Updated 11 December 2026</span>
+</p>
+<div class="toc"><p class="tt" data-i18n="toc.t">On this page</p><ol>
+<li><a href="#three" data-i18n="toc.1">The three elements</a></li><li><a href="#example" data-i18n="toc.2">A combination table for one station</a></li><li><a href="#write" data-i18n="toc.3">Writing one people will follow</a></li><li><a href="#mistakes" data-i18n="toc.4">Common mistakes</a></li><li><a href="#limits" data-i18n="toc.5">Where it stops working</a></li></ol></div>
+<h2 id="three" data-i18n="s1.h">1. The three elements</h2>
+<p data-i18n="s1.p1">Standard work has exactly three elements, and a document missing any of them is a work instruction, not a standard. The <b>takt time</b> says how often a unit must come out. The <b>work sequence</b> says the order in which a person does the elements within that time. The <b>standard in-process stock</b> says how many units must be between operations for the sequence to be possible without waiting or piling up.</p>
+<p data-i18n="s1.p2">The third element is the one that gets left out, and it is the one that makes the other two stable. If the standard assumes one unit in the machine and one in the operator's hand, then two units is the standard, and a third unit on the floor is a deviation worth investigating — not a buffer to be grateful for.</p>
+<div class="formula"><p data-i18n="s1.f1">Takt time = available time ÷ customer demand
+Operator balance = manual work content ÷ takt
+Standard WIP = units needed for the sequence to run without waiting</p></div>
+<h2 id="example" data-i18n="s2.h">2. A combination table for one station</h2>
+<p data-i18n="s2.p1">Takt is 60 seconds. The station has six elements; one of them is an automatic machine cycle the operator does not attend.</p>
+<div class="tablewrap"><table><thead><tr><th data-i18n="s2.t1.h0">Element</th><th data-i18n="s2.t1.h1">Manual (s)</th><th data-i18n="s2.t1.h2">Machine (s)</th><th data-i18n="s2.t1.h3">Cumulative (s)</th></tr></thead><tbody><tr><td data-i18n="s2.t1.r0.c0">Take part from chute</td><td class="num" data-i18n="s2.t1.r0.c1">6</td><td class="num" data-i18n="s2.t1.r0.c2">—</td><td class="num" data-i18n="s2.t1.r0.c3">6</td></tr><tr><td data-i18n="s2.t1.r1.c0">Load and clamp</td><td class="num" data-i18n="s2.t1.r1.c1">9</td><td class="num" data-i18n="s2.t1.r1.c2">—</td><td class="num" data-i18n="s2.t1.r1.c3">15</td></tr><tr><td data-i18n="s2.t1.r2.c0">Automatic cycle</td><td class="num" data-i18n="s2.t1.r2.c1">—</td><td class="num" data-i18n="s2.t1.r2.c2">22</td><td class="num" data-i18n="s2.t1.r2.c3">37</td></tr><tr><td data-i18n="s2.t1.r3.c0">Unload</td><td class="num" data-i18n="s2.t1.r3.c1">7</td><td class="num" data-i18n="s2.t1.r3.c2">—</td><td class="num" data-i18n="s2.t1.r3.c3">44</td></tr><tr><td data-i18n="s2.t1.r4.c0">Visual check</td><td class="num" data-i18n="s2.t1.r4.c1">5</td><td class="num" data-i18n="s2.t1.r4.c2">—</td><td class="num" data-i18n="s2.t1.r4.c3">49</td></tr><tr><td data-i18n="s2.t1.r5.c0">Pack and place</td><td class="num" data-i18n="s2.t1.r5.c1">6</td><td class="num" data-i18n="s2.t1.r5.c2">—</td><td class="num" data-i18n="s2.t1.r5.c3">55</td></tr></tbody></table></div>
+<div class="formula"><p data-i18n="s2.f1">Manual content = 6 + 9 + 7 + 5 + 6 = 33 s
+Cycle = 55 s against takt 60 s → 5 s of margin
+Operator balance = 33 ÷ 60 = 55%
+Machine time = 22 s → the operator waits 22 s inside the cycle</p></div>
+<p data-i18n="s2.p2">The waiting is not a defect in the standard; it is information. Fifty-five percent balance at one station means the operator could tend a second machine, or take on another manual element, or the line needs fewer people. What the standard prevents is guessing which of those is true.</p>
+<h2 id="write" data-i18n="s3.h">3. Writing one people will follow</h2>
+<ol><li data-i18n="s3.l1.i1">Stand at the station and time each element, several cycles, with the operator doing the work as usual.</li><li data-i18n="s3.l1.i2">Separate manual from machine time and mark the waiting. Most of what looks like a slow operator is a machine or supply delay.</li><li data-i18n="s3.l1.i3">Ask the operator which element is hardest and why. The person doing the work usually knows the fix and has never been asked in writing.</li><li data-i18n="s3.l1.i4">Write the sequence with a photo or a simple diagram per element, the takt, and the standard WIP. Keep it to one page.</li><li data-i18n="s3.l1.i5">Train by doing, then observe. A standard that has never been observed being followed is a draft.</li></ol>
+<div class="callout"><p class="ch" data-i18n="s3.ch1">The revision rule</p><p data-i18n="s3.cp1">Anyone can propose a change to the standard, with a measurement. The standard is revised when the measurement supports it, and the person who proposed it signs the change. That single rule turns a document into a system.</p></div>
+<h2 id="mistakes" data-i18n="s4.h">4. Common mistakes</h2>
+<ul><li data-i18n="s4.l1.i1">Writing a standard from the engineer's desk. It will describe a process that does not exist.</li><li data-i18n="s4.l1.i2">Making it too detailed. A 40-step instruction for a 55-second cycle is not read; a one-page sequence with photos is.</li><li data-i18n="s4.l1.i3">Leaving out standard WIP. Then the sequence works only on a good day, and everyone quietly builds a buffer.</li><li data-i18n="s4.l1.i4">Never revising it. A standard that has not changed in two years is either perfect or ignored, and it is rarely perfect.</li><li data-i18n="s4.l1.i5">Using the standard as a disciplinary tool. Then people hide deviations instead of reporting them, and the standard loses its information value.</li></ul>
+<h2 id="limits" data-i18n="s5.h">5. Where it stops working</h2>
+<p data-i18n="s5.p1">Standard work assumes repeatable work. For high-variety, low-volume work, a fixed sequence for one product is a document that expires; what can be standardised is the method — how to set up, how to verify the first piece, how to hand over. The other limit is authority: a standard that the people doing the work cannot change will be followed literally until it fails, and then abandoned.</p>
+<h2 id="faq" data-i18n="faq.h">Questions that come up on the floor</h2>
+<h3 data-i18n="faq.q1">How is standard work different from a work instruction?</h3>
+<p data-i18n="faq.a1">A work instruction says what to do. Standard work adds the takt it must fit, the WIP that makes it possible, and the assumption that it will be revised by measurement. Without those, it is a procedure.</p>
+<h3 data-i18n="faq.q2">Who writes the standard?</h3>
+<p data-i18n="faq.a2">The line leader or engineer drafts it with the operator who does the work, and the operator is named as a co-owner. Standards written without the operator are followed until the writer leaves the room.</p>
+<h3 data-i18n="faq.q3">How often should it be revised?</h3>
+<p data-i18n="faq.a3">Whenever a change is proved by measurement, and at least at every kaizen and every layout or tooling change. A yearly review that finds nothing is a sign nobody is looking.</p>
+<h2 id="related" data-i18n="rel.h">Related guides</h2>
+<ul class="rel"><li data-i18n="rel.1"><a href="/guides/kaizen.html">Kaizen</a> — small changes, kept in the standard</li><li data-i18n="rel.2"><a href="/guides/line-balancing.html">Line balancing and bottlenecks</a> — how the work is shared out between stations</li><li data-i18n="rel.3"><a href="/guides/poka-yoke.html">Poka-yoke</a> — make the defect impossible, not unlikely</li></ul>
+<div class="cta"><div><p class="ct" data-i18n="cta.t">Get the takt the standard must fit</p><p class="cs" data-i18n="cta.s">Standard work starts from takt and available time. Put your demand in and see the pace.</p></div><a href="/#takt" data-i18n="cta.a">Open the takt calculator →</a></div>
+<nav class="pager" aria-label="Guides">
+<a href="/guides/jidoka-andon.html"><span class="pl" data-i18n="pager.prev">Previous</span><span class="pt" data-i18n="pager.prev.t">Jidoka and andon</span></a>
+<a href="/guides/five-s.html"><span class="pl" data-i18n="pager.next">Next</span><span class="pt" data-i18n="pager.next.t">5S</span></a>
+</nav>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <div class="bname">IE Field Kit</div>
+      <p data-i18n="foot.note">No account, no tracking. Every calculation runs in your browser and saved results stay on your device.</p>
+    </div>
+    <nav class="foot-links" aria-label="Site information">
+      <a href="/" data-i18n="nav.calc">Calculators</a>
+      <a href="/guides/" data-i18n="foot.guides">Guides</a>
+      <a href="/about.html" data-i18n="foot.about">About</a>
+      <a href="/privacy.html" data-i18n="foot.privacy">Privacy Policy</a>
+      <a href="/contact.html" data-i18n="foot.contact">Contact</a>
+      <a href="/games/" data-i18n="foot.games">Games</a>
+      <a href="/chajazak/" data-i18n="foot.chajazak">Chajazak app</a>
+      <a href="https://www.youtube.com/@Marin78826" target="_blank" rel="noopener">YouTube · @Marin78826</a>
+    </nav>
+    <p class="copy" data-i18n="foot.rights">© 2026 IE Field Kit · Built by an industrial engineer · Content and videos © @Marin78826</p>
+  </div>
+</footer>
+
+<script type="application/json" id="i18n-kr">
+{
+  "brand.tag": "산업공학 엔지니어를 위한 현장 계산기",
+  "nav.calc": "계산기",
+  "nav.guides": "가이드",
+  "nav.games": "게임",
+  "lang.label": "언어",
+  "foot.note": "회원가입도 추적도 없습니다. 계산은 브라우저 안에서만 이루어지고 저장한 결과는 이 기기에 남습니다.",
+  "foot.guides": "가이드",
+  "foot.about": "소개",
+  "foot.privacy": "개인정보 처리방침",
+  "foot.contact": "문의",
+  "foot.games": "게임",
+  "foot.chajazak": "차자작 앱",
+  "foot.rights": "© 2026 IE Field Kit · 현장에서 쓴 도구 · 콘텐츠 © @Marin78826",
+  "crumb.guides": "가이드",
+  "crumb.here": "표준작업",
+  "kicker": "방법론 가이드 11 · 현장 기초",
+  "h1": "표준작업: 탁트, 작업순서, 표준재공",
+  "lede": "표준은 지금까지 알려진 최선의 작업 방법을 다른 사람이 반복하고 개선할 수 있게 적은 것입니다. 천장이 아니라 기준선이며, 없으면 개선이 비교할 대상이 없습니다.",
+  "meta.time": "약 10분",
+  "meta.level": "수준: 라인 리더와 엔지니어",
+  "meta.updated": "2026년 12월 11일 갱신",
+  "toc.t": "이 페이지에서",
+  "rel.h": "관련 가이드",
+  "pager.prev": "이전 가이드",
+  "pager.next": "다음 가이드",
+  "cta.t": "표준이 맞춰야 할 탁트를 구하세요",
+  "cta.s": "표준작업은 탁트와 가용시간에서 시작합니다. 수요를 넣어 속도를 보세요.",
+  "cta.a": "탁트 계산기 열기 →",
+  "s1.h": "1. 세 요소",
+  "s1.p1": "표준작업에는 정확히 세 요소가 있고, 하나라도 빠진 문서는 표준이 아니라 작업 지시서입니다. <b>탁트타임</b>은 제품이 얼마마다 나와야 하는지를, <b>작업순서</b>는 그 시간 안에 사람이 요소를 어떤 순서로 하는지를, <b>표준재공</b>은 기다림이나 쌓임 없이 그 순서가 가능하도록 공정 사이에 몇 개가 있어야 하는지를 말합니다.",
+  "s1.p2": "가장 자주 빠지는 것이 세 번째 요소이고, 나머지 둘을 안정시키는 것도 세 번째입니다. 표준이 설비 안에 하나, 작업자 손에 하나를 가정한다면 둘이 표준이고, 바닥에 있는 세 번째는 고마운 버퍼가 아니라 조사할 이탈입니다.",
+  "s1.f1": "탁트타임 = 가용시간 ÷ 고객 수요\n작업자 부하 = 수작업량 ÷ 탁트\n표준재공 = 대기 없이 순서가 돌아가는 데 필요한 수량",
+  "s2.h": "2. 한 공정의 작업조합표",
+  "s2.p1": "탁트는 60초입니다. 공정에는 요소가 여섯 개 있고, 그중 하나는 작업자가 붙지 않는 자동 설비 사이클입니다.",
+  "s2.t1.h0": "요소",
+  "s2.t1.h1": "수작업(초)",
+  "s2.t1.h2": "설비(초)",
+  "s2.t1.h3": "누적(초)",
+  "s2.t1.r0.c0": "슈트에서 부품 집기",
+  "s2.t1.r0.c1": "6",
+  "s2.t1.r0.c2": "—",
+  "s2.t1.r0.c3": "6",
+  "s2.t1.r1.c0": "장착·클램프",
+  "s2.t1.r1.c1": "9",
+  "s2.t1.r1.c2": "—",
+  "s2.t1.r1.c3": "15",
+  "s2.t1.r2.c0": "자동 사이클",
+  "s2.t1.r2.c1": "—",
+  "s2.t1.r2.c2": "22",
+  "s2.t1.r2.c3": "37",
+  "s2.t1.r3.c0": "탈착",
+  "s2.t1.r3.c1": "7",
+  "s2.t1.r3.c2": "—",
+  "s2.t1.r3.c3": "44",
+  "s2.t1.r4.c0": "육안 검사",
+  "s2.t1.r4.c1": "5",
+  "s2.t1.r4.c2": "—",
+  "s2.t1.r4.c3": "49",
+  "s2.t1.r5.c0": "포장·놓기",
+  "s2.t1.r5.c1": "6",
+  "s2.t1.r5.c2": "—",
+  "s2.t1.r5.c3": "55",
+  "s2.f1": "수작업량 = 6+9+7+5+6 = 33초\n사이클 = 탁트 60초에 대해 55초 → 여유 5초\n작업자 부하 = 33 ÷ 60 = 55%\n설비 시간 = 22초 → 작업자는 사이클 안에서 22초 기다림",
+  "s2.p2": "대기는 표준의 결함이 아니라 정보입니다. 한 공정의 55% 부하는 작업자가 설비를 하나 더 맡거나, 수작업 요소를 더 가져오거나, 라인 인원을 줄일 수 있다는 뜻입니다. 표준이 막는 것은 그중 무엇이 맞는지 추측하는 일입니다.",
+  "s3.h": "3. 사람들이 따르는 표준 쓰기",
+  "s3.l1.i1": "공정에 서서 여러 사이클의 각 요소를 잰습니다. 작업자는 평소대로 합니다.",
+  "s3.l1.i2": "수작업과 설비 시간을 나누고 대기를 표시합니다. 느린 작업자로 보이는 것의 대부분은 설비나 공급 지연입니다.",
+  "s3.l1.i3": "작업자에게 어느 요소가 가장 어렵고 왜인지 묻습니다. 일하는 사람은 대개 해결책을 알고 있고, 문서로 물어본 적이 없습니다.",
+  "s3.l1.i4": "요소별 사진이나 간단한 그림, 탁트, 표준재공과 함께 순서를 씁니다. 한 장으로 유지하세요.",
+  "s3.l1.i5": "하면서 교육하고 관찰합니다. 지켜지는 것을 관찰한 적 없는 표준은 초안입니다.",
+  "s3.ch1": "개정 규칙",
+  "s3.cp1": "누구나 측정과 함께 표준 변경을 제안할 수 있습니다. 측정이 뒷받침할 때 표준이 개정되고, 제안한 사람이 변경에 서명합니다. 이 규칙 하나가 문서를 시스템으로 바꿉니다.",
+  "s4.h": "4. 흔한 실수",
+  "s4.l1.i1": "엔지니어 책상에서 표준을 쓰기. 존재하지 않는 공정을 서술하게 됩니다.",
+  "s4.l1.i2": "너무 자세하게 만들기. 55초 사이클에 40단계 지시서는 읽히지 않고, 사진이 있는 한 장 순서는 읽힙니다.",
+  "s4.l1.i3": "표준재공을 빼기. 그러면 좋은 날에만 순서가 돌아가고, 모두가 조용히 버퍼를 쌓습니다.",
+  "s4.l1.i4": "개정하지 않기. 2년간 바뀌지 않은 표준은 완벽하거나 무시되거나 둘 중 하나이고, 완벽한 경우는 드뭅니다.",
+  "s4.l1.i5": "표준을 징계 도구로 쓰기. 그러면 사람들이 이탈을 보고하지 않고 숨기고, 표준은 정보 가치를 잃습니다.",
+  "s5.h": "5. 쓸모가 끝나는 지점",
+  "s5.p1": "표준작업은 반복 가능한 작업을 전제합니다. 다품종 소량 작업에서 한 제품의 고정 순서는 유통기한이 있는 문서입니다. 표준화할 수 있는 것은 방법입니다. 어떻게 준비하고, 초물을 어떻게 검증하고, 어떻게 인계하는가. 다른 한계는 권한입니다. 일하는 사람이 바꿀 수 없는 표준은 실패할 때까지 문자 그대로 지켜지고, 그다음 버려집니다.",
+  "toc.1": "세 요소",
+  "toc.2": "한 공정의 작업조합표",
+  "toc.3": "사람들이 따르는 표준 쓰기",
+  "toc.4": "흔한 실수",
+  "toc.5": "쓸모가 끝나는 지점",
+  "faq.h": "현장에서 자주 나오는 질문",
+  "faq.q1": "표준작업과 작업 지시서의 차이는?",
+  "faq.a1": "작업 지시서는 무엇을 할지 말합니다. 표준작업은 맞춰야 할 탁트, 그것을 가능하게 하는 재공, 측정으로 개정된다는 전제를 더합니다. 그것이 없으면 절차서입니다.",
+  "faq.q2": "표준은 누가 쓰나요?",
+  "faq.a2": "라인 리더나 엔지니어가 그 일을 하는 작업자와 함께 초안을 쓰고, 작업자를 공동 소유자로 명시합니다. 작업자 없이 쓴 표준은 쓴 사람이 방을 나갈 때까지 지켜집니다.",
+  "faq.q3": "얼마나 자주 개정하나요?",
+  "faq.a3": "측정으로 변화가 입증될 때마다, 그리고 적어도 카이젠·배치·공구 변경 때마다입니다. 아무것도 찾지 못하는 연례 검토는 아무도 보고 있지 않다는 신호입니다.",
+  "rel.1": "<a href=\"/guides/kaizen.html\">카이젠</a> — 작은 변화를 표준에 남기기",
+  "rel.2": "<a href=\"/guides/line-balancing.html\">라인 밸런싱과 병목</a> — 작업이 공정 사이에 어떻게 나뉘는지",
+  "rel.3": "<a href=\"/guides/poka-yoke.html\">포카요케(실수방지)</a> — 불량을 드물게가 아니라 불가능하게",
+  "pager.prev.t": "자주화와 안돈",
+  "pager.next.t": "5S"
+}
+</script>
+</body>
+</html>

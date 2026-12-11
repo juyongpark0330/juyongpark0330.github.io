@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="light"
+      data-title-en="Kanban: pulling work instead of pushing it — IE Field Kit"
+      data-title-kr="칸반: 밀어내지 않고 당기기 — IE Field Kit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanban: pulling work instead of pushing it — IE Field Kit</title>
+<meta name="description" content="How pull works, sizing a kanban loop from demand and replenishment lead time, two-bin systems, and what a full board is supposed to tell you." data-desc-kr="풀 시스템의 원리, 수요와 보충 리드타임으로 칸반 루프 크기 정하기, 두 통 방식, 칸반이 가득 찼을 때의 의미.">
+<meta name="theme-color" content="#0b1626">
+<meta name="google-adsense-account" content="ca-pub-4320194362581074">
+<link rel="canonical" href="https://juyongpark0330.github.io/guides/kanban-pull.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M9 23V9h3v14H9zm6 0V9h3l5 8V9h3v14h-3l-5-8v8h-3z' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IE Field Kit">
+<meta property="og:title" content="Kanban: pulling work instead of pushing it">
+<meta property="og:description" content="How pull works, sizing a kanban loop from demand and replenishment lead time, two-bin systems, and what a full board is supposed to tell you.">
+<meta property="og:url" content="https://juyongpark0330.github.io/guides/kanban-pull.html">
+<meta name="twitter:card" content="summary">
+<script>
+try{
+  var st=localStorage.getItem('iekit.theme.v1');
+  if(st==='dark'||(!st&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){
+    document.documentElement.dataset.theme='dark';
+  }
+}catch(e){}
+</script>
+<link rel="stylesheet" href="/assets/doc.css">
+<script src="/assets/doc.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4320194362581074" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Kanban: pulling work instead of pushing it",
+ "description": "How pull works, sizing a kanban loop from demand and replenishment lead time, two-bin systems, and what a full board is supposed to tell you.",
+ "url": "https://juyongpark0330.github.io/guides/kanban-pull.html",
+ "inLanguage": [
+  "en",
+  "ko"
+ ],
+ "datePublished": "2026-12-11",
+ "dateModified": "2026-12-11",
+ "author": {
+  "@type": "Person",
+  "name": "@Marin78826",
+  "url": "https://www.youtube.com/@Marin78826"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "IE Field Kit",
+  "url": "https://juyongpark0330.github.io/"
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "IE Field Kit",
+  "url": "https://juyongpark0330.github.io/"
+ },
+ "about": [
+  "Kanban",
+  "Pull production",
+  "Just-in-time"
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is kanban only for manufacturing?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The same rule caps work in progress in software teams, in a service queue and in an office process: a limited number of items in each stage, and the next item enters only when one leaves."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I know the number of cards is right?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A correct loop delivers without starving in a normal week and shows a visible queue in a bad one. If it never starves, you may have too many cards; if it starves weekly, too few or the lead time has grown."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between kanban and a supermarket?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A supermarket is a controlled stock point that a downstream process withdraws from; kanban is the signal that replenishes it. Most pull systems use both: a supermarket with kanban cards or bins."
+   }
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "IE Field Kit",
+   "item": "https://juyongpark0330.github.io/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Guides",
+   "item": "https://juyongpark0330.github.io/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Kanban: pulling work instead of pushing it",
+   "item": "https://juyongpark0330.github.io/guides/kanban-pull.html"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true">IE</span>
+      <span>
+        <span class="bname">IE Field Kit</span>
+        <span class="btag" data-i18n="brand.tag">Shop-floor calculators for industrial engineers</span>
+      </span>
+    </a>
+    <div class="tools">
+      <a class="ghost" href="/" data-i18n="nav.calc">Calculators</a>
+      <a class="ghost" href="/guides/" data-i18n="nav.guides" aria-current="page">Guides</a>
+      <a class="ghost" href="/games/" data-i18n="nav.games">Games</a>
+      <div class="seg" role="group" aria-label="Language" data-i18n-aria="lang.label">
+        <button class="langbtn on" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="langbtn" type="button" data-lang="kr" aria-pressed="false">한국어</button>
+      </div>
+      <button class="iconbtn" type="button" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article class="doc">
+<p class="crumb"><a href="/guides/" data-i18n="crumb.guides">Guides</a><span aria-hidden="true">/</span><span data-i18n="crumb.here">Kanban</span></p>
+<span class="kicker" data-i18n="kicker">Method guide 08 · Flow</span>
+<h1 data-i18n="h1">Kanban: pulling work instead of pushing it</h1>
+<p class="lede" data-i18n="lede">A kanban is not a card. It is an authorisation to produce one container, issued by consumption. The card is only the visible part of a rule that caps work in process.</p>
+<p class="meta-line">
+  <span data-i18n="meta.time">About 10 minutes to read</span>
+  <span data-i18n="meta.level">Level: line leader and planner</span>
+  <span data-i18n="meta.updated">Updated 11 December 2026</span>
+</p>
+<div class="toc"><p class="tt" data-i18n="toc.t">On this page</p><ol>
+<li><a href="#what" data-i18n="toc.1">Push, pull and the cap</a></li><li><a href="#example" data-i18n="toc.2">Sizing a loop</a></li><li><a href="#signals" data-i18n="toc.3">Cards, bins and signals</a></li><li><a href="#mistakes" data-i18n="toc.4">Common mistakes</a></li><li><a href="#limits" data-i18n="toc.5">Where it stops working</a></li></ol></div>
+<h2 id="what" data-i18n="s1.h">1. Push, pull and the cap</h2>
+<p data-i18n="s1.p1">In a push system, a schedule tells every process what to make and when. Each process optimises its own output, and the difference between them accumulates as inventory. In a pull system, a downstream process consumes a container and that consumption authorises the upstream process to make one more. Nothing is made without an authorisation, so work in process has a ceiling.</p>
+<p data-i18n="s1.p2">The ceiling is the point. A full kanban board is not a failure of the team; it is the system saying that upstream is producing faster than downstream can absorb. The correct response is to stop and fix the constraint, not to print more cards.</p>
+<div class="formula"><p data-i18n="s1.f1">Number of kanban = (demand per period × replenishment lead time + safety) ÷ container quantity
+
+WIP = throughput × flow time   (Little's law: the cap sets the flow time)</p></div>
+<h2 id="example" data-i18n="s2.h">2. Sizing a loop</h2>
+<p data-i18n="s2.p1">A downstream cell uses 450 parts a day. The upstream cell replenishes in half a day, and the container holds 25 parts. Management wants a 20% safety margin for variation in demand and replenishment.</p>
+<div class="formula"><p data-i18n="s2.f1">Demand in lead time = 450 × 0.5 = 225 parts
+With safety = 225 × 1.20 = 270 parts
+Kanban = 270 ÷ 25 = 10.8 → 11 cards</p></div>
+<p data-i18n="s2.p2">Eleven cards cap the loop at 275 parts, which is 0.61 days of demand. That number is the flow time the loop is allowed to take: if the parts move slower than that, the line will starve even with every card in circulation, and the fix is in the loop, not in more cards.</p>
+<div class="tablewrap"><table><thead><tr><th data-i18n="s2.t1.h0">Change</th><th data-i18n="s2.t1.h1">Effect on cards</th><th data-i18n="s2.t1.h2">What it means</th></tr></thead><tbody><tr><td data-i18n="s2.t1.r0.c0">Lead time halved to 0.25 day</td><td class="num" data-i18n="s2.t1.r0.c1">6 cards</td><td data-i18n="s2.t1.r0.c2">Less WIP, faster response — the real gain of SMED and layout</td></tr><tr><td data-i18n="s2.t1.r1.c0">Safety margin removed</td><td class="num" data-i18n="s2.t1.r1.c1">9 cards</td><td data-i18n="s2.t1.r1.c2">Less buffer, more starvation risk on a bad day</td></tr><tr><td data-i18n="s2.t1.r2.c0">Container 50 instead of 25</td><td class="num" data-i18n="s2.t1.r2.c1">6 cards</td><td data-i18n="s2.t1.r2.c2">Same parts, coarser control: 50-part jumps</td></tr><tr><td data-i18n="s2.t1.r3.c0">Demand up 20%</td><td class="num" data-i18n="s2.t1.r3.c1">13 cards</td><td data-i18n="s2.t1.r3.c2">The loop must grow, or the line starves</td></tr></tbody></table></div>
+<h2 id="signals" data-i18n="s3.h">3. Cards, bins and signals</h2>
+<p data-i18n="s3.p1">A kanban does not have to be a card. A two-bin system is a kanban: when the first bin empties, the empty bin itself is the authorisation to refill. A marked floor square is a kanban for a container. An electronic message is a kanban if it carries the same rule — one authorisation, one container, issued by consumption.</p>
+<ul><li data-i18n="s3.l1.i1">Every container carries one card and no card travels without a container. Loose cards become wish lists.</li><li data-i18n="s3.l1.i2">The card shows part number, quantity, source, destination and the container size. Nothing else is needed.</li><li data-i18n="s3.l1.i3">Cards are collected at the point of consumption, not at the point of production. This is the rule people break first.</li><li data-i18n="s3.l1.i4">A card that has been in circulation too long is a signal. Put a date on it and investigate the loop.</li></ul>
+<h2 id="mistakes" data-i18n="s4.h">4. Common mistakes</h2>
+<ul><li data-i18n="s4.l1.i1">Calling a card system kanban while the schedule still pushes. If both exist, the schedule wins and the cards become decoration.</li><li data-i18n="s4.l1.i2">Adding cards when the line starves. That hides the loop problem and raises WIP permanently.</li><li data-i18n="s4.l1.i3">Sizing the loop once. Demand, lead time and container size all change, and the loop has to follow.</li><li data-i18n="s4.l1.i4">No rule for defective parts. A container of scrap in the loop is worse than an empty one; define the red-card or scrap path.</li><li data-i18n="s4.l1.i5">Introducing kanban where lead time is wildly variable. Pull works on a repeatable loop; fix the variability first or the cap will be set by the worst day.</li></ul>
+<h2 id="limits" data-i18n="s5.h">5. Where it stops working</h2>
+<p data-i18n="s5.p1">Pull stops working when lead time is unpredictable. A kanban loop assumes replenishment takes roughly as long each time; if it ranges from half a day to three days, the card count must cover the worst case and the loop becomes a warehouse with extra steps. Fix the variability, or use a different control — a CONWIP limit or a scheduled replenishment — until you can.</p>
+<h2 id="faq" data-i18n="faq.h">Questions that come up on the floor</h2>
+<h3 data-i18n="faq.q1">Is kanban only for manufacturing?</h3>
+<p data-i18n="faq.a1">No. The same rule caps work in progress in software teams, in a service queue and in an office process: a limited number of items in each stage, and the next item enters only when one leaves.</p>
+<h3 data-i18n="faq.q2">How do I know the number of cards is right?</h3>
+<p data-i18n="faq.a2">A correct loop delivers without starving in a normal week and shows a visible queue in a bad one. If it never starves, you may have too many cards; if it starves weekly, too few or the lead time has grown.</p>
+<h3 data-i18n="faq.q3">What is the difference between kanban and a supermarket?</h3>
+<p data-i18n="faq.a3">A supermarket is a controlled stock point that a downstream process withdraws from; kanban is the signal that replenishes it. Most pull systems use both: a supermarket with kanban cards or bins.</p>
+<h2 id="related" data-i18n="rel.h">Related guides</h2>
+<ul class="rel"><li data-i18n="rel.1"><a href="/guides/heijunka.html">Heijunka and levelling</a> — smoothing the mix, not just the volume</li><li data-i18n="rel.2"><a href="/guides/vsm.html">Value stream mapping</a> — lead time, not just cycle time</li><li data-i18n="rel.3"><a href="/guides/smed.html">SMED and changeover</a> — setup time is a decision, not a fact</li></ul>
+<div class="cta"><div><p class="ct" data-i18n="cta.t">Check the throughput the loop must feed</p><p class="cs" data-i18n="cta.s">Kanban sizing starts from demand per period. Turn your cycle time into the throughput the loop has to supply.</p></div><a href="/#uph" data-i18n="cta.a">Open the UPH calculator →</a></div>
+<nav class="pager" aria-label="Guides">
+<a href="/guides/smed.html"><span class="pl" data-i18n="pager.prev">Previous</span><span class="pt" data-i18n="pager.prev.t">SMED and changeover</span></a>
+<a href="/guides/heijunka.html"><span class="pl" data-i18n="pager.next">Next</span><span class="pt" data-i18n="pager.next.t">Heijunka and levelling</span></a>
+</nav>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <div class="bname">IE Field Kit</div>
+      <p data-i18n="foot.note">No account, no tracking. Every calculation runs in your browser and saved results stay on your device.</p>
+    </div>
+    <nav class="foot-links" aria-label="Site information">
+      <a href="/" data-i18n="nav.calc">Calculators</a>
+      <a href="/guides/" data-i18n="foot.guides">Guides</a>
+      <a href="/about.html" data-i18n="foot.about">About</a>
+      <a href="/privacy.html" data-i18n="foot.privacy">Privacy Policy</a>
+      <a href="/contact.html" data-i18n="foot.contact">Contact</a>
+      <a href="/games/" data-i18n="foot.games">Games</a>
+      <a href="/chajazak/" data-i18n="foot.chajazak">Chajazak app</a>
+      <a href="https://www.youtube.com/@Marin78826" target="_blank" rel="noopener">YouTube · @Marin78826</a>
+    </nav>
+    <p class="copy" data-i18n="foot.rights">© 2026 IE Field Kit · Built by an industrial engineer · Content and videos © @Marin78826</p>
+  </div>
+</footer>
+
+<script type="application/json" id="i18n-kr">
+{
+  "brand.tag": "산업공학 엔지니어를 위한 현장 계산기",
+  "nav.calc": "계산기",
+  "nav.guides": "가이드",
+  "nav.games": "게임",
+  "lang.label": "언어",
+  "foot.note": "회원가입도 추적도 없습니다. 계산은 브라우저 안에서만 이루어지고 저장한 결과는 이 기기에 남습니다.",
+  "foot.guides": "가이드",
+  "foot.about": "소개",
+  "foot.privacy": "개인정보 처리방침",
+  "foot.contact": "문의",
+  "foot.games": "게임",
+  "foot.chajazak": "차자작 앱",
+  "foot.rights": "© 2026 IE Field Kit · 현장에서 쓴 도구 · 콘텐츠 © @Marin78826",
+  "crumb.guides": "가이드",
+  "crumb.here": "칸반",
+  "kicker": "방법론 가이드 08 · 흐름",
+  "h1": "칸반: 밀어내지 않고 당기기",
+  "lede": "칸반은 카드가 아닙니다. 소비가 발행하는, 한 통을 만들라는 권한입니다. 카드는 재공품에 상한을 두는 규칙의 눈에 보이는 부분일 뿐입니다.",
+  "meta.time": "약 10분",
+  "meta.level": "수준: 라인 리더와 계획 담당",
+  "meta.updated": "2026년 12월 11일 갱신",
+  "toc.t": "이 페이지에서",
+  "rel.h": "관련 가이드",
+  "pager.prev": "이전 가이드",
+  "pager.next": "다음 가이드",
+  "cta.t": "루프가 먹여야 할 처리율을 확인하세요",
+  "cta.s": "칸반 크기는 기간 수요에서 시작합니다. 사이클타임을 루프가 공급해야 할 처리율로 바꿔 보세요.",
+  "cta.a": "UPH 계산기 열기 →",
+  "s1.h": "1. 밀기, 당기기, 상한",
+  "s1.p1": "밀기 시스템에서는 일정이 모든 공정에 무엇을 언제 만들지 알려 줍니다. 각 공정은 자기 생산량을 최적화하고, 공정 간 차이는 재고로 쌓입니다. 당기기 시스템에서는 후속 공정이 한 통을 소비하면 그 소비가 앞 공정에 하나 더 만들 권한을 줍니다. 권한 없이는 아무것도 만들지 않으므로 재공품에 천장이 생깁니다.",
+  "s1.p2": "천장이 핵심입니다. 칸반판이 가득 찬 것은 팀의 실패가 아니라, 앞 공정이 뒤 공정이 소화할 수 있는 것보다 빨리 만들고 있다는 시스템의 말입니다. 올바른 대응은 멈추고 제약을 고치는 것이지 카드를 더 찍는 것이 아닙니다.",
+  "s1.f1": "칸반 수 = (기간 수요 × 보충 리드타임 + 안전분) ÷ 용기 수량\n\n재공 = 처리율 × 흐름시간   (리틀의 법칙: 상한이 흐름시간을 정함)",
+  "s2.h": "2. 루프 크기 정하기",
+  "s2.p1": "후속 셀이 하루 450개를 씁니다. 앞 셀은 반나절에 보충하고 용기에는 25개가 들어갑니다. 경영진은 수요와 보충의 변동을 위해 20% 안전 여유를 원합니다.",
+  "s2.f1": "리드타임 내 수요 = 450 × 0.5 = 225개\n안전 포함 = 225 × 1.20 = 270개\n칸반 = 270 ÷ 25 = 10.8 → 11장",
+  "s2.p2": "11장은 루프를 275개로 제한하고, 이는 0.61일분 수요입니다. 이 숫자가 루프에 허용된 흐름시간입니다. 부품이 그보다 느리게 움직이면 카드가 모두 돌아도 라인이 굶고, 해결책은 카드를 늘리는 것이 아니라 루프 안에 있습니다.",
+  "s2.t1.h0": "변화",
+  "s2.t1.h1": "카드에 미치는 영향",
+  "s2.t1.h2": "의미",
+  "s2.t1.r0.c0": "리드타임 0.25일로 절반",
+  "s2.t1.r0.c1": "6장",
+  "s2.t1.r0.c2": "재공 감소, 빠른 대응 — SMED와 배치의 진짜 성과",
+  "s2.t1.r1.c0": "안전 여유 제거",
+  "s2.t1.r1.c1": "9장",
+  "s2.t1.r1.c2": "버퍼 감소, 나쁜 날 굶을 위험 증가",
+  "s2.t1.r2.c0": "용기 25 대신 50",
+  "s2.t1.r2.c1": "6장",
+  "s2.t1.r2.c2": "같은 수량, 거친 관리: 50개 단위로 움직임",
+  "s2.t1.r3.c0": "수요 20% 증가",
+  "s2.t1.r3.c1": "13장",
+  "s2.t1.r3.c2": "루프가 커져야 하며 아니면 라인이 굶음",
+  "s3.h": "3. 카드, 통, 신호",
+  "s3.p1": "칸반이 꼭 카드일 필요는 없습니다. 두 통 방식도 칸반입니다. 첫 통이 비면 빈 통 자체가 보충 권한입니다. 바닥에 표시한 사각형은 용기의 칸반입니다. 전자 메시지도 같은 규칙을 담으면 칸반입니다. 하나의 권한, 하나의 용기, 소비가 발행.",
+  "s3.l1.i1": "모든 용기에 카드 하나, 용기 없는 카드는 다니지 않습니다. 떠도는 카드는 소망 목록이 됩니다.",
+  "s3.l1.i2": "카드에는 품번, 수량, 공급처, 목적지, 용기 크기가 있습니다. 그 이상은 필요 없습니다.",
+  "s3.l1.i3": "카드는 생산 지점이 아니라 소비 지점에서 회수합니다. 사람들이 가장 먼저 깨는 규칙입니다.",
+  "s3.l1.i4": "너무 오래 떠도는 카드는 신호입니다. 날짜를 적고 루프를 조사하세요.",
+  "s4.h": "4. 흔한 실수",
+  "s4.l1.i1": "일정이 여전히 밀어내는데 카드 시스템을 칸반이라 부르기. 둘 다 있으면 일정이 이기고 카드는 장식이 됩니다.",
+  "s4.l1.i2": "라인이 굶을 때 카드를 더하기. 루프 문제를 숨기고 재공을 영구히 올립니다.",
+  "s4.l1.i3": "루프를 한 번만 정하기. 수요, 리드타임, 용기 크기가 모두 변하고 루프도 따라가야 합니다.",
+  "s4.l1.i4": "불량 부품 규칙이 없음. 루프 안의 불량 통은 빈 통보다 나쁩니다. 적색 카드나 폐기 경로를 정하세요.",
+  "s4.l1.i5": "리드타임 변동이 심한 곳에 칸반 도입하기. 풀은 반복 가능한 루프에서 작동합니다. 변동을 먼저 고치지 않으면 상한이 최악의 날에 맞춰집니다.",
+  "s5.h": "5. 쓸모가 끝나는 지점",
+  "s5.p1": "풀은 보충 리드타임이 예측 불가능할 때 쓸모가 끝납니다. 칸반 루프는 보충이 매번 대략 비슷한 시간이 걸린다고 가정합니다. 반나절에서 사흘까지 오가면 카드 수가 최악의 경우를 덮어야 하고 루프는 단계가 늘어난 창고가 됩니다. 변동을 고치거나, 그때까지는 CONWIP 상한이나 정기 보충 같은 다른 통제를 쓰세요.",
+  "toc.1": "밀기, 당기기, 상한",
+  "toc.2": "루프 크기 정하기",
+  "toc.3": "카드, 통, 신호",
+  "toc.4": "흔한 실수",
+  "toc.5": "쓸모가 끝나는 지점",
+  "faq.h": "현장에서 자주 나오는 질문",
+  "faq.q1": "칸반은 제조에만 쓰나요?",
+  "faq.a1": "아니요. 같은 규칙이 소프트웨어 팀, 서비스 대기열, 사무 공정의 재공에도 상한을 둡니다. 단계마다 항목 수를 제한하고 하나가 나가야 다음이 들어옵니다.",
+  "faq.q2": "카드 수가 맞는지 어떻게 아나요?",
+  "faq.a2": "맞는 루프는 평범한 주에 굶지 않고 배달하며, 나쁜 주에는 대기가 눈에 보입니다. 전혀 굶지 않으면 카드가 너무 많을 수 있고, 매주 굶으면 너무 적거나 리드타임이 늘어난 것입니다.",
+  "faq.q3": "칸반과 슈퍼마켓의 차이는?",
+  "faq.a3": "슈퍼마켓은 후속 공정이 꺼내 가는 통제된 재고 지점이고, 칸반은 그것을 보충하는 신호입니다. 대부분의 풀 시스템은 둘을 함께 씁니다. 칸반 카드나 통이 있는 슈퍼마켓입니다.",
+  "rel.1": "<a href=\"/guides/heijunka.html\">헤이준카와 평준화</a> — 물량이 아니라 조합을 고르게",
+  "rel.2": "<a href=\"/guides/vsm.html\">가치흐름지도</a> — 사이클타임이 아니라 리드타임",
+  "rel.3": "<a href=\"/guides/smed.html\">SMED와 단도구교체</a> — 셋업 시간은 사실이 아니라 결정",
+  "pager.prev.t": "SMED와 단도구교체",
+  "pager.next.t": "헤이준카와 평준화"
+}
+</script>
+</body>
+</html>

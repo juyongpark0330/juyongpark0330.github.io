@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="light"
+      data-title-en="DMAIC: the five gates and what must be true at each — IE Field Kit"
+      data-title-kr="DMAIC: 다섯 관문과 각 관문의 통과 조건 — IE Field Kit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DMAIC: the five gates and what must be true at each — IE Field Kit</title>
+<meta name="description" content="Define, Measure, Analyse, Improve, Control with the evidence each gate requires: a defect baseline, sigma level arithmetic, the tools that fit each phase, and the control plan that holds the gain." data-desc-kr="정의·측정·분석·개선·관리의 각 관문에 필요한 증거: 불량 기준선, 시그마 수준 계산, 단계별 도구, 성과를 지키는 관리계획.">
+<meta name="theme-color" content="#0b1626">
+<meta name="google-adsense-account" content="ca-pub-4320194362581074">
+<link rel="canonical" href="https://juyongpark0330.github.io/guides/dmaic.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M9 23V9h3v14H9zm6 0V9h3l5 8V9h3v14h-3l-5-8v8h-3z' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IE Field Kit">
+<meta property="og:title" content="DMAIC: the five gates and what must be true at each">
+<meta property="og:description" content="Define, Measure, Analyse, Improve, Control with the evidence each gate requires: a defect baseline, sigma level arithmetic, the tools that fit each phase, and the control plan that holds the gain.">
+<meta property="og:url" content="https://juyongpark0330.github.io/guides/dmaic.html">
+<meta name="twitter:card" content="summary">
+<script>
+try{
+  var st=localStorage.getItem('iekit.theme.v1');
+  if(st==='dark'||(!st&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){
+    document.documentElement.dataset.theme='dark';
+  }
+}catch(e){}
+</script>
+<link rel="stylesheet" href="/assets/doc.css">
+<script src="/assets/doc.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4320194362581074" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "DMAIC: the five gates and what must be true at each",
+ "description": "Define, Measure, Analyse, Improve, Control with the evidence each gate requires: a defect baseline, sigma level arithmetic, the tools that fit each phase, and the control plan that holds the gain.",
+ "url": "https://juyongpark0330.github.io/guides/dmaic.html",
+ "inLanguage": [
+  "en",
+  "ko"
+ ],
+ "datePublished": "2026-12-11",
+ "dateModified": "2026-12-11",
+ "author": {
+  "@type": "Person",
+  "name": "@Marin78826",
+  "url": "https://www.youtube.com/@Marin78826"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "IE Field Kit",
+  "url": "https://juyongpark0330.github.io/"
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "IE Field Kit",
+  "url": "https://juyongpark0330.github.io/"
+ },
+ "about": [
+  "DMAIC",
+  "Six Sigma"
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How long should a DMAIC project take?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Three to six months is typical for a first project; focused problems can close in six weeks. If it runs past two quarters without a verified cause, the scope is usually too wide — split it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I need a Black Belt?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "You need someone who can run the statistics and someone with authority to change the process — often two people. The belt is a training label; the project needs a sponsor and a data owner more than a title."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What if the control phase shows the gain slipping?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Treat it as a new problem with the same discipline: check whether the standard is followed, whether the measurement changed, and whether an unaddressed cause remains. Do not restart with a new initiative before checking those three."
+   }
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "IE Field Kit",
+   "item": "https://juyongpark0330.github.io/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Guides",
+   "item": "https://juyongpark0330.github.io/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "DMAIC: the five gates and what must be true at each",
+   "item": "https://juyongpark0330.github.io/guides/dmaic.html"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true">IE</span>
+      <span>
+        <span class="bname">IE Field Kit</span>
+        <span class="btag" data-i18n="brand.tag">Shop-floor calculators for industrial engineers</span>
+      </span>
+    </a>
+    <div class="tools">
+      <a class="ghost" href="/" data-i18n="nav.calc">Calculators</a>
+      <a class="ghost" href="/guides/" data-i18n="nav.guides" aria-current="page">Guides</a>
+      <a class="ghost" href="/games/" data-i18n="nav.games">Games</a>
+      <div class="seg" role="group" aria-label="Language" data-i18n-aria="lang.label">
+        <button class="langbtn on" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="langbtn" type="button" data-lang="kr" aria-pressed="false">한국어</button>
+      </div>
+      <button class="iconbtn" type="button" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article class="doc">
+<p class="crumb"><a href="/guides/" data-i18n="crumb.guides">Guides</a><span aria-hidden="true">/</span><span data-i18n="crumb.here">DMAIC</span></p>
+<span class="kicker" data-i18n="kicker">Method guide 21 · Problem solving</span>
+<h1 data-i18n="h1">DMAIC: the five gates and what must be true at each</h1>
+<p class="lede" data-i18n="lede">DMAIC is a project structure, not a statistical technique. Its value is that each gate refuses to open without evidence, which is exactly what keeps an improvement project from becoming a sequence of opinions.</p>
+<p class="meta-line">
+  <span data-i18n="meta.time">About 12 minutes to read</span>
+  <span data-i18n="meta.level">Level: project team</span>
+  <span data-i18n="meta.updated">Updated 11 December 2026</span>
+</p>
+<div class="toc"><p class="tt" data-i18n="toc.t">On this page</p><ol>
+<li><a href="#gates" data-i18n="toc.1">The five gates</a></li><li><a href="#example" data-i18n="toc.2">A worked example</a></li><li><a href="#tools" data-i18n="toc.3">Which tool belongs to which phase</a></li><li><a href="#mistakes" data-i18n="toc.4">Common mistakes</a></li></ol></div>
+<h2 id="gates" data-i18n="s1.h">1. The five gates</h2>
+<div class="tablewrap"><table><thead><tr><th data-i18n="s1.t1.h0">Phase</th><th data-i18n="s1.t1.h1">Question it must answer</th><th data-i18n="s1.t1.h2">Evidence that opens the gate</th></tr></thead><tbody><tr><td class="num" data-i18n="s1.t1.r0.c0">Define</td><td class="num" data-i18n="s1.t1.r0.c1">What exactly is wrong, for whom, and what would good look like?</td><td data-i18n="s1.t1.r0.c2">Problem statement with time, place, size; a measurable goal; a sponsor</td></tr><tr><td class="num" data-i18n="s1.t1.r1.c0">Measure</td><td class="num" data-i18n="s1.t1.r1.c1">How big is it now, and can we measure it reliably?</td><td data-i18n="s1.t1.r1.c2">Validated measurement system, baseline defect rate, data collection plan</td></tr><tr><td class="num" data-i18n="s1.t1.r2.c0">Analyse</td><td class="num" data-i18n="s1.t1.r2.c1">What causes explain the variation we measured?</td><td data-i18n="s1.t1.r2.c2">Cause verified with data, not correlation alone; a quantified contribution</td></tr><tr><td class="num" data-i18n="s1.t1.r3.c0">Improve</td><td class="num" data-i18n="s1.t1.r3.c1">Which changes move the metric, and by how much?</td><td data-i18n="s1.t1.r3.c2">Pilot result against the baseline, with the change documented</td></tr><tr><td class="num" data-i18n="s1.t1.r4.c0">Control</td><td class="num" data-i18n="s1.t1.r4.c1">How do we keep it, and who notices when it slips?</td><td data-i18n="s1.t1.r4.c2">Control plan, owner, reaction rule, handover</td></tr></tbody></table></div>
+<p data-i18n="s1.p1">The commonest failure is a project that starts in Analyse. Someone already knows the cause, the team skips Define and Measure, and three months later the improvement cannot be proved because there was never a baseline. The gates are not bureaucracy; they are the record that makes the gain defensible.</p>
+<h2 id="example" data-i18n="s2.h">2. A worked example</h2>
+<p data-i18n="s2.p1">A final assembly line ships 20,000 units a month with 1,600 defects found at final test — an 8% defect rate. The project goal is 2% within one quarter without added inspection.</p>
+<div class="formula"><p data-i18n="s2.f1">Baseline DPMO = 1,600 ÷ 20,000 × 1,000,000 = 80,000 → about 2.9σ
+Target DPMO  = 400 ÷ 20,000 × 1,000,000 = 20,000 → about 3.5σ
+Gap ≈ 0.6σ, or a 75% reduction in defects</p></div>
+<p data-i18n="s2.p2">Measure phase: the defect codes are inconsistent across shifts, so the first job is a common code list and a gauge study on the two critical dimensions. Both move the baseline slightly — the true baseline turns out to be 7.4%, because 120 of the recorded defects were measurement noise.</p>
+<p data-i18n="s2.p3">Analyse phase: a Pareto of the corrected data shows three codes covering 71% of defects, and a comparison across stations shows one station accounts for 46% while producing 20% of the volume. A cause-and-effect diagram proposes eleven causes; only two survive a data check — a fixture locating error and a torque setting that drifts after 400 cycles.</p>
+<p data-i18n="s2.p4">Improve phase: a fixture modification and a torque verification every 300 cycles are piloted on one shift for three weeks. Defects fall to 1.4% on the pilot line. Control phase: the torque check enters the shift checklist with a reaction rule — stop and recalibrate if two consecutive readings are outside ±3% — and a weekly chart is owned by the line leader.</p>
+<div class="tablewrap"><table><thead><tr><th data-i18n="s2.t1.h0">Phase</th><th data-i18n="s2.t1.h1">Number</th><th data-i18n="s2.t1.h2">What it proved</th></tr></thead><tbody><tr><td data-i18n="s2.t1.r0.c0">Define</td><td class="num" data-i18n="s2.t1.r0.c1">8.0% → target 2.0%</td><td data-i18n="s2.t1.r0.c2">A size and a date</td></tr><tr><td data-i18n="s2.t1.r1.c0">Measure</td><td class="num" data-i18n="s2.t1.r1.c1">7.4% baseline, σ 0.21 mm</td><td data-i18n="s2.t1.r1.c2">The baseline was wrong by 0.6 points</td></tr><tr><td data-i18n="s2.t1.r2.c0">Analyse</td><td class="num" data-i18n="s2.t1.r2.c1">3 codes = 71%, 1 station = 46%</td><td data-i18n="s2.t1.r2.c2">Where the defects are made</td></tr><tr><td data-i18n="s2.t1.r3.c0">Improve</td><td class="num" data-i18n="s2.t1.r3.c1">1.4% on pilot</td><td data-i18n="s2.t1.r3.c2">The two causes were the real ones</td></tr><tr><td data-i18n="s2.t1.r4.c0">Control</td><td class="num" data-i18n="s2.t1.r4.c1">Weekly chart, reaction rule</td><td data-i18n="s2.t1.r4.c2">The gain has an owner</td></tr></tbody></table></div>
+<h2 id="tools" data-i18n="s3.h">3. Which tool belongs to which phase</h2>
+<div class="tablewrap"><table><thead><tr><th data-i18n="s3.t1.h0">Phase</th><th data-i18n="s3.t1.h1">Usual tools</th><th data-i18n="s3.t1.h2">Trap</th></tr></thead><tbody><tr><td class="num" data-i18n="s3.t1.r0.c0">Define</td><td class="num" data-i18n="s3.t1.r0.c1">SIPOC, project charter, VOC</td><td data-i18n="s3.t1.r0.c2">A goal with no baseline</td></tr><tr><td class="num" data-i18n="s3.t1.r1.c0">Measure</td><td class="num" data-i18n="s3.t1.r1.c1">MSA, data collection plan, baseline capability</td><td data-i18n="s3.t1.r1.c2">Measuring what is easy, not what matters</td></tr><tr><td class="num" data-i18n="s3.t1.r2.c0">Analyse</td><td class="num" data-i18n="s3.t1.r2.c1">Pareto, stratification, hypothesis tests, regression</td><td data-i18n="s3.t1.r2.c2">Correlation presented as cause</td></tr><tr><td class="num" data-i18n="s3.t1.r3.c0">Improve</td><td class="num" data-i18n="s3.t1.r3.c1">DOE, pilot, FMEA update</td><td data-i18n="s3.t1.r3.c2">A pilot that never reaches production</td></tr><tr><td class="num" data-i18n="s3.t1.r4.c0">Control</td><td class="num" data-i18n="s3.t1.r4.c1">Control plan, SPC, standard work, audit</td><td data-i18n="s3.t1.r4.c2">A plan with no reaction rule</td></tr></tbody></table></div>
+<h2 id="mistakes" data-i18n="s4.h">4. Common mistakes</h2>
+<ul><li data-i18n="s4.l1.i1">A goal expressed as a percentage improvement with no absolute baseline. "Reduce defects by 50%" from an unknown start cannot be verified.</li><li data-i18n="s4.l1.i2">Skipping the measurement system check because the data already exist. Existing data from an unvalidated gauge is a hypothesis, not a baseline.</li><li data-i18n="s4.l1.i3">Analysing by opinion poll. A team vote on the cause is not an analysis; a stratified comparison is.</li><li data-i18n="s4.l1.i4">Ending at the pilot result. Benefits are realised only after handover, with an owner and a reaction rule.</li><li data-i18n="s4.l1.i5">Running DMAIC on a problem whose cause is already known and the fix is a purchase. Use the structure when the cause is uncertain; otherwise just do the work.</li></ul>
+<h2 id="faq" data-i18n="faq.h">Questions that come up on the floor</h2>
+<h3 data-i18n="faq.q1">How long should a DMAIC project take?</h3>
+<p data-i18n="faq.a1">Three to six months is typical for a first project; focused problems can close in six weeks. If it runs past two quarters without a verified cause, the scope is usually too wide — split it.</p>
+<h3 data-i18n="faq.q2">Do I need a Black Belt?</h3>
+<p data-i18n="faq.a2">You need someone who can run the statistics and someone with authority to change the process — often two people. The belt is a training label; the project needs a sponsor and a data owner more than a title.</p>
+<h3 data-i18n="faq.q3">What if the control phase shows the gain slipping?</h3>
+<p data-i18n="faq.a3">Treat it as a new problem with the same discipline: check whether the standard is followed, whether the measurement changed, and whether an unaddressed cause remains. Do not restart with a new initiative before checking those three.</p>
+<h2 id="related" data-i18n="rel.h">Related guides</h2>
+<ul class="rel"><li data-i18n="rel.1"><a href="/guides/five-whys.html">5 Whys and root cause</a> — the cheapest analysis and the easiest to fake</li><li data-i18n="rel.2"><a href="/guides/spc-control-charts.html">SPC: control charts</a> — separating signal from noise</li><li data-i18n="rel.3"><a href="/guides/doe.html">Design of experiments</a> — changing one factor at a time costs more</li></ul>
+<div class="cta"><div><p class="ct" data-i18n="cta.t">Put a number on the gap</p><p class="cs" data-i18n="cta.s">A DMAIC problem needs a baseline. OEE turns shift data into the loss that the project will attack.</p></div><a href="/#oee" data-i18n="cta.a">Open the OEE calculator →</a></div>
+<nav class="pager" aria-label="Guides">
+<a href="/guides/doe.html"><span class="pl" data-i18n="pager.prev">Previous</span><span class="pt" data-i18n="pager.prev.t">Design of experiments</span></a>
+<a href="/guides/five-whys.html"><span class="pl" data-i18n="pager.next">Next</span><span class="pt" data-i18n="pager.next.t">5 Whys and root cause</span></a>
+</nav>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <div class="bname">IE Field Kit</div>
+      <p data-i18n="foot.note">No account, no tracking. Every calculation runs in your browser and saved results stay on your device.</p>
+    </div>
+    <nav class="foot-links" aria-label="Site information">
+      <a href="/" data-i18n="nav.calc">Calculators</a>
+      <a href="/guides/" data-i18n="foot.guides">Guides</a>
+      <a href="/about.html" data-i18n="foot.about">About</a>
+      <a href="/privacy.html" data-i18n="foot.privacy">Privacy Policy</a>
+      <a href="/contact.html" data-i18n="foot.contact">Contact</a>
+      <a href="/games/" data-i18n="foot.games">Games</a>
+      <a href="/chajazak/" data-i18n="foot.chajazak">Chajazak app</a>
+      <a href="https://www.youtube.com/@Marin78826" target="_blank" rel="noopener">YouTube · @Marin78826</a>
+    </nav>
+    <p class="copy" data-i18n="foot.rights">© 2026 IE Field Kit · Built by an industrial engineer · Content and videos © @Marin78826</p>
+  </div>
+</footer>
+
+<script type="application/json" id="i18n-kr">
+{
+  "brand.tag": "산업공학 엔지니어를 위한 현장 계산기",
+  "nav.calc": "계산기",
+  "nav.guides": "가이드",
+  "nav.games": "게임",
+  "lang.label": "언어",
+  "foot.note": "회원가입도 추적도 없습니다. 계산은 브라우저 안에서만 이루어지고 저장한 결과는 이 기기에 남습니다.",
+  "foot.guides": "가이드",
+  "foot.about": "소개",
+  "foot.privacy": "개인정보 처리방침",
+  "foot.contact": "문의",
+  "foot.games": "게임",
+  "foot.chajazak": "차자작 앱",
+  "foot.rights": "© 2026 IE Field Kit · 현장에서 쓴 도구 · 콘텐츠 © @Marin78826",
+  "crumb.guides": "가이드",
+  "crumb.here": "DMAIC",
+  "kicker": "방법론 가이드 21 · 문제해결",
+  "h1": "DMAIC: 다섯 관문과 각 관문의 통과 조건",
+  "lede": "DMAIC은 통계 기법이 아니라 프로젝트 구조입니다. 가치는 각 관문이 증거 없이는 열리지 않는다는 데 있고, 바로 그것이 개선 프로젝트가 의견의 연속이 되는 것을 막습니다.",
+  "meta.time": "약 12분",
+  "meta.level": "수준: 프로젝트 팀",
+  "meta.updated": "2026년 12월 11일 갱신",
+  "toc.t": "이 페이지에서",
+  "rel.h": "관련 가이드",
+  "pager.prev": "이전 가이드",
+  "pager.next": "다음 가이드",
+  "cta.t": "격차에 숫자를 붙이세요",
+  "cta.s": "DMAIC 문제에는 기준선이 필요합니다. OEE가 교대조 데이터를 프로젝트가 공격할 로스로 바꿔 줍니다.",
+  "cta.a": "OEE 계산기 열기 →",
+  "s1.h": "1. 다섯 관문",
+  "s1.t1.h0": "단계",
+  "s1.t1.h1": "답해야 하는 질문",
+  "s1.t1.h2": "관문을 여는 증거",
+  "s1.t1.r0.c0": "정의",
+  "s1.t1.r0.c1": "무엇이 정확히, 누구에게 잘못되었고, 좋아지면 어떤 모습인가?",
+  "s1.t1.r0.c2": "시점·장소·크기가 있는 문제 정의, 측정 가능한 목표, 후원자",
+  "s1.t1.r1.c0": "측정",
+  "s1.t1.r1.c1": "지금 얼마나 큰가, 신뢰성 있게 잴 수 있는가?",
+  "s1.t1.r1.c2": "검증된 측정시스템, 기준 불량률, 데이터 수집 계획",
+  "s1.t1.r2.c0": "분석",
+  "s1.t1.r2.c1": "측정된 변동을 설명하는 원인은 무엇인가?",
+  "s1.t1.r2.c2": "상관이 아니라 데이터로 검증된 원인, 정량화된 기여도",
+  "s1.t1.r3.c0": "개선",
+  "s1.t1.r3.c1": "어떤 변화가 지표를 얼마나 움직이는가?",
+  "s1.t1.r3.c2": "기준선 대비 파일럿 결과, 변화의 문서화",
+  "s1.t1.r4.c0": "관리",
+  "s1.t1.r4.c1": "어떻게 유지하고, 흔들릴 때 누가 알아채는가?",
+  "s1.t1.r4.c2": "관리계획, 담당자, 대응 규칙, 인수인계",
+  "s1.p1": "가장 흔한 실패는 분석에서 시작하는 프로젝트입니다. 누군가 이미 원인을 알고 있어 정의와 측정을 건너뛰고, 석 달 뒤에는 기준선이 없어 개선을 입증할 수 없습니다. 관문은 형식이 아니라 성과를 방어 가능하게 만드는 기록입니다.",
+  "s2.h": "2. 계산 예시",
+  "s2.p1": "최종 조립 라인이 월 20,000개를 출하하고 최종 검사에서 1,600개 불량이 나옵니다. 불량률 8%입니다. 프로젝트 목표는 검사 인원 추가 없이 한 분기 안에 2%입니다.",
+  "s2.f1": "기준 DPMO = 1,600 ÷ 20,000 × 1,000,000 = 80,000 → 약 2.9σ\n목표 DPMO  = 400 ÷ 20,000 × 1,000,000 = 20,000 → 약 3.5σ\n차이 약 0.6σ, 불량 75% 감소",
+  "s2.p2": "측정 단계: 교대조마다 불량 코드가 달라 공통 코드 목록을 만들고 두 핵심 치수에 게이지 연구를 합니다. 둘 다 기준선을 조금 움직입니다. 기록된 불량 1,600개 중 120개가 측정 잡음이어서 실제 기준선은 7.4%로 나옵니다.",
+  "s2.p3": "분석 단계: 보정된 데이터의 파레토에서 세 코드가 불량의 71%를 차지하고, 공정 비교에서 한 공정이 물량의 20%를 만들면서 불량의 46%를 냅니다. 특성요인도에서 원인 11개를 제안하지만 데이터 확인을 통과하는 것은 둘뿐입니다. 치공구 위치 오차와 400사이클 후 흐르는 토크 설정입니다.",
+  "s2.p4": "개선 단계: 치공구 수정과 300사이클마다 토크 확인을 한 교대조에서 3주간 파일럿합니다. 파일럿 라인 불량은 1.4%로 떨어집니다. 관리 단계: 토크 확인이 교대조 점검표에 들어가고, 연속 두 번 ±3%를 벗어나면 멈추고 재교정하는 대응 규칙이 붙습니다. 주간 차트는 라인 리더가 소유합니다.",
+  "s2.t1.h0": "단계",
+  "s2.t1.h1": "숫자",
+  "s2.t1.h2": "입증한 것",
+  "s2.t1.r0.c0": "정의",
+  "s2.t1.r0.c1": "8.0% → 목표 2.0%",
+  "s2.t1.r0.c2": "크기와 기한",
+  "s2.t1.r1.c0": "측정",
+  "s2.t1.r1.c1": "기준 7.4%, σ 0.21mm",
+  "s2.t1.r1.c2": "기준선이 0.6%p 틀렸음",
+  "s2.t1.r2.c0": "분석",
+  "s2.t1.r2.c1": "코드 3개=71%, 공정 1개=46%",
+  "s2.t1.r2.c2": "불량이 만들어지는 곳",
+  "s2.t1.r3.c0": "개선",
+  "s2.t1.r3.c1": "파일럿 1.4%",
+  "s2.t1.r3.c2": "두 원인이 실제 원인",
+  "s2.t1.r4.c0": "관리",
+  "s2.t1.r4.c1": "주간 차트, 대응 규칙",
+  "s2.t1.r4.c2": "성과에 주인이 있음",
+  "s3.h": "3. 어느 단계에 어느 도구인가",
+  "s3.t1.h0": "단계",
+  "s3.t1.h1": "흔한 도구",
+  "s3.t1.h2": "함정",
+  "s3.t1.r0.c0": "정의",
+  "s3.t1.r0.c1": "SIPOC, 프로젝트 헌장, 고객의 목소리",
+  "s3.t1.r0.c2": "기준선 없는 목표",
+  "s3.t1.r1.c0": "측정",
+  "s3.t1.r1.c1": "MSA, 데이터 수집 계획, 기준 공정능력",
+  "s3.t1.r1.c2": "중요한 것 아니라 쉬운 것을 측정",
+  "s3.t1.r2.c0": "분석",
+  "s3.t1.r2.c1": "파레토, 층별, 가설검정, 회귀",
+  "s3.t1.r2.c2": "상관을 원인으로 제시",
+  "s3.t1.r3.c0": "개선",
+  "s3.t1.r3.c1": "실험계획법, 파일럿, FMEA 갱신",
+  "s3.t1.r3.c2": "생산에 도달하지 못하는 파일럿",
+  "s3.t1.r4.c0": "관리",
+  "s3.t1.r4.c1": "관리계획, SPC, 표준작업, 감사",
+  "s3.t1.r4.c2": "대응 규칙 없는 계획",
+  "s4.h": "4. 흔한 실수",
+  "s4.l1.i1": "절대 기준선 없이 백분율 개선으로 목표를 쓰기. 알 수 없는 출발점에서 “불량 50% 감소”는 검증할 수 없습니다.",
+  "s4.l1.i2": "데이터가 이미 있다고 측정시스템 확인을 건너뛰기. 검증되지 않은 게이지의 기존 데이터는 기준선이 아니라 가설입니다.",
+  "s4.l1.i3": "의견 투표로 분석하기. 원인에 대한 팀 투표는 분석이 아닙니다. 층별 비교가 분석입니다.",
+  "s4.l1.i4": "파일럿 결과에서 끝내기. 성과는 담당자와 대응 규칙을 갖춘 인수인계 후에 실현됩니다.",
+  "s4.l1.i5": "원인이 이미 알려졌고 해결책이 구매인 문제에 DMAIC을 돌리기. 원인이 불확실할 때 구조를 쓰고, 아니면 그냥 일을 하세요.",
+  "toc.1": "다섯 관문",
+  "toc.2": "계산 예시",
+  "toc.3": "어느 단계에 어느 도구인가",
+  "toc.4": "흔한 실수",
+  "faq.h": "현장에서 자주 나오는 질문",
+  "faq.q1": "DMAIC 프로젝트는 얼마나 걸리나요?",
+  "faq.a1": "첫 프로젝트는 보통 3~6개월이고, 집중된 문제는 6주에 끝나기도 합니다. 두 분기를 넘도록 원인이 검증되지 않으면 범위가 대개 너무 넓습니다. 나누세요.",
+  "faq.q2": "블랙벨트가 필요한가요?",
+  "faq.a2": "통계를 다룰 수 있는 사람과 공정을 바꿀 권한이 있는 사람이 필요하며, 대개 두 사람입니다. 벨트는 교육 이력일 뿐이고, 프로젝트에는 직함보다 후원자와 데이터 담당자가 더 필요합니다.",
+  "faq.q3": "관리 단계에서 성과가 흔들리면?",
+  "faq.a3": "같은 규율로 새 문제로 다루세요. 표준이 지켜지는지, 측정이 바뀌었는지, 다루지 않은 원인이 남았는지 확인합니다. 그 셋을 확인하기 전에 새 이니셔티브로 다시 시작하지 마세요.",
+  "rel.1": "<a href=\"/guides/five-whys.html\">5Why와 근본원인</a> — 가장 싸고 가장 쉽게 흉내 낼 수 있는 분석",
+  "rel.2": "<a href=\"/guides/spc-control-charts.html\">SPC: 관리도</a> — 신호와 잡음을 가르는 일",
+  "rel.3": "<a href=\"/guides/doe.html\">실험계획법</a> — 한 번에 하나씩 바꾸는 방식의 비용",
+  "pager.prev.t": "실험계획법",
+  "pager.next.t": "5Why와 근본원인"
+}
+</script>
+</body>
+</html>

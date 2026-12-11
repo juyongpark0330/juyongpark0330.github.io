@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="light"
+      data-title-en="Value stream mapping: lead time you can defend — IE Field Kit"
+      data-title-kr="가치흐름지도: 근거 있는 리드타임 — IE Field Kit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Value stream mapping: lead time you can defend — IE Field Kit</title>
+<meta name="description" content="How to draw a current and future state value stream map, convert inventory to days of lead time, calculate process cycle efficiency, and choose the next flow intervention. Worked five-process example." data-desc-kr="현재·미래 상태 가치흐름지도를 그리는 법, 재고를 리드타임 일수로 바꾸는 계산, 공정 사이클 효율(PCE), 다음 흐름 개선 과제를 고르는 법. 공정 다섯 개 계산 예시.">
+<meta name="theme-color" content="#0b1626">
+<meta name="google-adsense-account" content="ca-pub-4320194362581074">
+<link rel="canonical" href="https://juyongpark0330.github.io/guides/vsm.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M9 23V9h3v14H9zm6 0V9h3l5 8V9h3v14h-3l-5-8v8h-3z' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IE Field Kit">
+<meta property="og:title" content="Value stream mapping: lead time you can defend">
+<meta property="og:description" content="How to draw a current and future state value stream map, convert inventory to days of lead time, calculate process cycle efficiency, and choose the next flow intervention. Worked five-process example.">
+<meta property="og:url" content="https://juyongpark0330.github.io/guides/vsm.html">
+<meta name="twitter:card" content="summary">
+<script>
+try{
+  var st=localStorage.getItem('iekit.theme.v1');
+  if(st==='dark'||(!st&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){
+    document.documentElement.dataset.theme='dark';
+  }
+}catch(e){}
+</script>
+<link rel="stylesheet" href="/assets/doc.css">
+<script src="/assets/doc.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4320194362581074" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Value stream mapping: lead time you can defend",
+ "description": "How to draw a current and future state value stream map, convert inventory to days of lead time, calculate process cycle efficiency, and choose the next flow intervention. Worked five-process example.",
+ "url": "https://juyongpark0330.github.io/guides/vsm.html",
+ "inLanguage": [
+  "en",
+  "ko"
+ ],
+ "datePublished": "2026-12-11",
+ "dateModified": "2026-12-11",
+ "author": {
+  "@type": "Person",
+  "name": "@Marin78826",
+  "url": "https://www.youtube.com/@Marin78826"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "IE Field Kit",
+  "url": "https://juyongpark0330.github.io/"
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "IE Field Kit",
+  "url": "https://juyongpark0330.github.io/"
+ },
+ "about": [
+  "Value stream mapping",
+  "Lead time",
+  "Lean manufacturing"
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does a value stream map have to be hand-drawn?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For the current state, yes, at the line: drawing forces the counting, and the counting is the analysis. Digitising it afterwards for sharing is fine, but a map produced only in software tends to contain assumed numbers."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is a good PCE?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "There is no universal target. Batch discrete manufacturing often sits below 1% and process industries above 20%; the useful number is your own map's PCE before and after an intervention, measured the same way."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How often should the map be redrawn?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Redraw when the information flow or the product mix changes materially, and at least once a year. Between redraws, keep the inventory counts updated monthly — they move fastest."
+   }
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "IE Field Kit",
+   "item": "https://juyongpark0330.github.io/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Guides",
+   "item": "https://juyongpark0330.github.io/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Value stream mapping: lead time you can defend",
+   "item": "https://juyongpark0330.github.io/guides/vsm.html"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true">IE</span>
+      <span>
+        <span class="bname">IE Field Kit</span>
+        <span class="btag" data-i18n="brand.tag">Shop-floor calculators for industrial engineers</span>
+      </span>
+    </a>
+    <div class="tools">
+      <a class="ghost" href="/" data-i18n="nav.calc">Calculators</a>
+      <a class="ghost" href="/guides/" data-i18n="nav.guides" aria-current="page">Guides</a>
+      <a class="ghost" href="/games/" data-i18n="nav.games">Games</a>
+      <div class="seg" role="group" aria-label="Language" data-i18n-aria="lang.label">
+        <button class="langbtn on" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="langbtn" type="button" data-lang="kr" aria-pressed="false">한국어</button>
+      </div>
+      <button class="iconbtn" type="button" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article class="doc">
+<p class="crumb"><a href="/guides/" data-i18n="crumb.guides">Guides</a><span aria-hidden="true">/</span><span data-i18n="crumb.here">Value stream mapping</span></p>
+<span class="kicker" data-i18n="kicker">Method guide 06 · Flow</span>
+<h1 data-i18n="h1">Value stream mapping: lead time you can defend</h1>
+<p class="lede" data-i18n="lede">A value stream map is not a process diagram. It is a calculation of how long a unit takes to cross the plant, built from inventory counts and demand, and it usually shows that the processing time is a rounding error next to the waiting.</p>
+<p class="meta-line">
+  <span data-i18n="meta.time">About 12 minutes to read</span>
+  <span data-i18n="meta.level">Level: pen, paper, stopwatch</span>
+  <span data-i18n="meta.updated">Updated 11 December 2026</span>
+</p>
+<div class="toc"><p class="tt" data-i18n="toc.t">On this page</p><ol>
+<li><a href="#what" data-i18n="toc.1">What goes on the map</a></li><li><a href="#math" data-i18n="toc.2">The two numbers the map produces</a></li><li><a href="#example" data-i18n="toc.3">A worked example: five processes</a></li><li><a href="#draw" data-i18n="toc.4">Drawing it in one morning</a></li><li><a href="#mistakes" data-i18n="toc.5">Common mistakes</a></li></ol></div>
+<h2 id="what" data-i18n="s1.h">1. What goes on the map</h2>
+<p data-i18n="s1.p1">A value stream map shows one product family, end to end, from the supplier's truck to the customer's dock. It has three layers: the process boxes with their cycle times and changeovers, the inventory triangles between them with a count, and the information flow that tells each process what to make next. The information layer is the part people skip, and it is usually where the lead time comes from.</p>
+<p data-i18n="s1.p2">The map is drawn by hand at the line, not produced in an office. A map made from memory reproduces the process chart, which you already have. The value is in the count of what is actually sitting between the machines right now.</p>
+<h2 id="math" data-i18n="s2.h">2. The two numbers the map produces</h2>
+<div class="formula"><p data-i18n="s2.f1">Lead time (days) = total inventory on the map ÷ daily customer demand
+
+Value-added time = the sum of cycle times, in the same unit
+Process cycle efficiency (PCE) = value-added time ÷ lead time</p><span class="sub" data-i18n="s2.f2">Convert both sides to seconds if you want a percentage. Keep the demand convention fixed: units shipped per working day, not the best day.</span></div>
+<p data-i18n="s2.p1">Lead time here is the average time a unit spends in the plant, and the formula is Little's law applied to the whole stream. It assumes a stable process and a steady demand; in a plant with a strong seasonal build it is a snapshot, so date the map.</p>
+<h2 id="example" data-i18n="s3.h">3. A worked example: five processes</h2>
+<p data-i18n="s3.p1">A plant runs 450 units a day over 27,000 production seconds (450 minutes). Five processes, with the inventory counted in front of each.</p>
+<div class="tablewrap"><table><thead><tr><th data-i18n="s3.t1.h0">Process</th><th data-i18n="s3.t1.h1">Cycle (s)</th><th data-i18n="s3.t1.h2">Inventory before (units)</th><th data-i18n="s3.t1.h3">Days of stock</th></tr></thead><tbody><tr><td data-i18n="s3.t1.r0.c0">Cutting</td><td class="num" data-i18n="s3.t1.r0.c1">45</td><td class="num" data-i18n="s3.t1.r0.c2">300</td><td class="num" data-i18n="s3.t1.r0.c3">0.67</td></tr><tr><td data-i18n="s3.t1.r1.c0">Forming</td><td class="num" data-i18n="s3.t1.r1.c1">30</td><td class="num" data-i18n="s3.t1.r1.c2">150</td><td class="num" data-i18n="s3.t1.r1.c3">0.33</td></tr><tr><td data-i18n="s3.t1.r2.c0">Welding</td><td class="num" data-i18n="s3.t1.r2.c1">60</td><td class="num" data-i18n="s3.t1.r2.c2">900</td><td class="num" data-i18n="s3.t1.r2.c3">2.00</td></tr><tr><td data-i18n="s3.t1.r3.c0">Painting</td><td class="num" data-i18n="s3.t1.r3.c1">25</td><td class="num" data-i18n="s3.t1.r3.c2">200</td><td class="num" data-i18n="s3.t1.r3.c3">0.44</td></tr><tr><td data-i18n="s3.t1.r4.c0">Assembly</td><td class="num" data-i18n="s3.t1.r4.c1">40</td><td class="num" data-i18n="s3.t1.r4.c2">50</td><td class="num" data-i18n="s3.t1.r4.c3">0.11</td></tr></tbody></table></div>
+<div class="formula"><p data-i18n="s3.f1">Total inventory = 300 + 150 + 900 + 200 + 50 = 1,600 units
+Lead time = 1,600 ÷ 450 = 3.56 days = 96,120 s of production time
+Value-added time = 45 + 30 + 60 + 25 + 40 = 200 s
+PCE = 200 ÷ 96,120 = 0.21%</p></div>
+<p data-i18n="s3.p2">Two conclusions fall out immediately. First, 99.8% of the time a unit spends in the plant is waiting, and almost half of that waiting is in front of welding. Second, welding's cycle time of 60 seconds equals takt exactly (27,000 ÷ 450 = 60), so welding has no capacity cushion at all — any stop there becomes a late order, not a longer queue.</p>
+<div class="tablewrap"><table><thead><tr><th data-i18n="s3.t2.h0">Intervention</th><th data-i18n="s3.t2.h1">Effect</th><th data-i18n="s3.t2.h2">New lead time</th></tr></thead><tbody><tr><td data-i18n="s3.t2.r0.c0">Cut welding stock from 900 to 300</td><td class="num" data-i18n="s3.t2.r0.c1">−600 units of waiting</td><td class="num" data-i18n="s3.t2.r0.c2">2.22 days</td></tr><tr><td data-i18n="s3.t2.r1.c0">Add a small supermarket before painting, 200 → 100</td><td class="num" data-i18n="s3.t2.r1.c1">−100 units</td><td class="num" data-i18n="s3.t2.r1.c2">2.00 days</td></tr><tr><td data-i18n="s3.t2.r2.c0">Move 5 s of welding work to forming</td><td class="num" data-i18n="s3.t2.r2.c1">Welding at 55 s, a buffer at takt</td><td class="num" data-i18n="s3.t2.r2.c2">2.00 days</td></tr></tbody></table></div>
+<p data-i18n="s3.p3">After the changes the same map reads 2.0 days and 0.37% PCE. The percentage is still tiny, and it should be: in discrete manufacturing with batch processes, inventory reduction is the only lever that moves PCE quickly. Chasing the last seconds of processing time while four days of stock sit on the floor is the classic misallocation.</p>
+<h2 id="draw" data-i18n="s4.h">4. Drawing it in one morning</h2>
+<ol><li data-i18n="s4.l1.i1">Pick one product family that shares equipment and routing. If two families differ by more than a small share of steps, map them separately.</li><li data-i18n="s4.l1.i2">Walk the route backwards from shipping. Counting is easier when you meet the material flow head-on and the process owner is standing there.</li><li data-i18n="s4.l1.i3">For each process write cycle time, changeover, uptime and batch size. For each inventory triangle write the count and nothing else until you get back.</li><li data-i18n="s4.l1.i4">Add the information flow: how does each process learn what to make? A daily schedule, a kanban, a shout across the aisle.</li><li data-i18n="s4.l1.i5">Calculate lead time and PCE, then mark the three biggest waiting triangles and the one process at or above takt. That is your future-state agenda.</li></ol>
+<h2 id="mistakes" data-i18n="s5.h">5. Common mistakes</h2>
+<ul><li data-i18n="s5.l1.i1">Mapping every product. A map of everything explains nothing and takes a month.</li><li data-i18n="s5.l1.i2">Using the ERP inventory instead of the count on the floor. The gap between them is itself a finding.</li><li data-i18n="s5.l1.i3">Forgetting the information layer, then wondering why the future state does not stick. Inventory is a consequence of how work is released.</li><li data-i18n="s5.l1.i4">Setting a future state that removes all buffers at once. Take the two largest triangles first; a map that assumes zero inventory is a drawing, not a plan.</li><li data-i18n="s5.l1.i5">Reporting lead time in days without the demand basis. 3.56 days at 450 a day is a different plant from 3.56 days at 700.</li></ul>
+<h2 id="faq" data-i18n="faq.h">Questions that come up on the floor</h2>
+<h3 data-i18n="faq.q1">Does a value stream map have to be hand-drawn?</h3>
+<p data-i18n="faq.a1">For the current state, yes, at the line: drawing forces the counting, and the counting is the analysis. Digitising it afterwards for sharing is fine, but a map produced only in software tends to contain assumed numbers.</p>
+<h3 data-i18n="faq.q2">What is a good PCE?</h3>
+<p data-i18n="faq.a2">There is no universal target. Batch discrete manufacturing often sits below 1% and process industries above 20%; the useful number is your own map's PCE before and after an intervention, measured the same way.</p>
+<h3 data-i18n="faq.q3">How often should the map be redrawn?</h3>
+<p data-i18n="faq.a3">Redraw when the information flow or the product mix changes materially, and at least once a year. Between redraws, keep the inventory counts updated monthly — they move fastest.</p>
+<h2 id="related" data-i18n="rel.h">Related guides</h2>
+<ul class="rel"><li data-i18n="rel.1"><a href="/guides/takt-time.html">Takt time and crewing</a> — the pace every other number has to answer to</li><li data-i18n="rel.2"><a href="/guides/kanban-pull.html">Kanban and pull</a> — cap the work in process</li><li data-i18n="rel.3"><a href="/guides/heijunka.html">Heijunka and levelling</a> — smoothing the mix, not just the volume</li></ul>
+<div class="cta"><div><p class="ct" data-i18n="cta.t">Check the pace the stream must keep</p><p class="cs" data-i18n="cta.s">Lead time only means something against takt. Put your demand and available time in and see the pace the map has to meet.</p></div><a href="/#takt" data-i18n="cta.a">Open the takt calculator →</a></div>
+<nav class="pager" aria-label="Guides">
+<a href="/guides/bottleneck-tools.html"><span class="pl" data-i18n="pager.prev">Previous</span><span class="pt" data-i18n="pager.prev.t">Five tools for finding the bottleneck</span></a>
+<a href="/guides/smed.html"><span class="pl" data-i18n="pager.next">Next</span><span class="pt" data-i18n="pager.next.t">SMED and changeover</span></a>
+</nav>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <div class="bname">IE Field Kit</div>
+      <p data-i18n="foot.note">No account, no tracking. Every calculation runs in your browser and saved results stay on your device.</p>
+    </div>
+    <nav class="foot-links" aria-label="Site information">
+      <a href="/" data-i18n="nav.calc">Calculators</a>
+      <a href="/guides/" data-i18n="foot.guides">Guides</a>
+      <a href="/about.html" data-i18n="foot.about">About</a>
+      <a href="/privacy.html" data-i18n="foot.privacy">Privacy Policy</a>
+      <a href="/contact.html" data-i18n="foot.contact">Contact</a>
+      <a href="/games/" data-i18n="foot.games">Games</a>
+      <a href="/chajazak/" data-i18n="foot.chajazak">Chajazak app</a>
+      <a href="https://www.youtube.com/@Marin78826" target="_blank" rel="noopener">YouTube · @Marin78826</a>
+    </nav>
+    <p class="copy" data-i18n="foot.rights">© 2026 IE Field Kit · Built by an industrial engineer · Content and videos © @Marin78826</p>
+  </div>
+</footer>
+
+<script type="application/json" id="i18n-kr">
+{
+  "brand.tag": "산업공학 엔지니어를 위한 현장 계산기",
+  "nav.calc": "계산기",
+  "nav.guides": "가이드",
+  "nav.games": "게임",
+  "lang.label": "언어",
+  "foot.note": "회원가입도 추적도 없습니다. 계산은 브라우저 안에서만 이루어지고 저장한 결과는 이 기기에 남습니다.",
+  "foot.guides": "가이드",
+  "foot.about": "소개",
+  "foot.privacy": "개인정보 처리방침",
+  "foot.contact": "문의",
+  "foot.games": "게임",
+  "foot.chajazak": "차자작 앱",
+  "foot.rights": "© 2026 IE Field Kit · 현장에서 쓴 도구 · 콘텐츠 © @Marin78826",
+  "crumb.guides": "가이드",
+  "crumb.here": "가치흐름지도",
+  "kicker": "방법론 가이드 06 · 흐름",
+  "h1": "가치흐름지도: 근거 있는 리드타임",
+  "lede": "가치흐름지도는 공정도가 아닙니다. 재고 수량과 수요로 계산한, 한 제품이 공장을 통과하는 데 걸리는 시간입니다. 그리고 대개 공정 시간이 대기 시간 옆에서 반올림 오차만큼 작다는 것을 보여 줍니다.",
+  "meta.time": "약 12분",
+  "meta.level": "수준: 종이와 펜, 스톱워치",
+  "meta.updated": "2026년 12월 11일 갱신",
+  "toc.t": "이 페이지에서",
+  "rel.h": "관련 가이드",
+  "pager.prev": "이전 가이드",
+  "pager.next": "다음 가이드",
+  "cta.t": "흐름이 지켜야 할 속도를 확인하세요",
+  "cta.s": "리드타임은 탁트와 비교할 때 의미가 있습니다. 수요와 가용시간을 넣어 지도가 맞춰야 할 속도를 보세요.",
+  "cta.a": "탁트 계산기 열기 →",
+  "s1.h": "1. 지도에 무엇을 그리는가",
+  "s1.p1": "가치흐름지도는 한 제품군을 공급사 트럭에서 고객 하차장까지 끝까지 보여 줍니다. 층이 셋입니다. 사이클타임과 교체 시간이 적힌 공정 상자, 그 사이의 재고 삼각형과 그 수량, 각 공정에 다음에 무엇을 만들지 알려 주는 정보 흐름입니다. 사람들이 건너뛰는 것이 정보 층이고, 리드타임은 대개 거기서 나옵니다.",
+  "s1.p2": "지도는 사무실이 아니라 현장에서 손으로 그립니다. 기억으로 그린 지도는 이미 가지고 있는 공정도를 다시 그린 것일 뿐입니다. 가치는 지금 이 순간 설비 사이에 실제로 놓여 있는 것을 세는 데 있습니다.",
+  "s2.h": "2. 지도가 내놓는 두 숫자",
+  "s2.f1": "리드타임(일) = 지도 위 총 재고 ÷ 일 고객 수요\n\n부가가치 시간 = 사이클타임 합계(같은 단위)\n공정 사이클 효율(PCE) = 부가가치 시간 ÷ 리드타임",
+  "s2.f2": "Convert both sides to seconds if you want a percentage. Keep the demand convention fixed: units shipped per working day, not the best day.",
+  "s2.p1": "여기서 리드타임은 한 개가 공장에 머무는 평균 시간이고, 이 식은 전체 흐름에 적용한 리틀의 법칙입니다. 공정이 안정적이고 수요가 꾸준하다고 가정합니다. 계절 변동이 큰 공장에서는 특정 시점의 스냅숏이므로 지도에 날짜를 적으세요.",
+  "s3.h": "3. 계산 예시: 공정 다섯 개",
+  "s3.p1": "공장은 27,000 생산초(450분) 동안 하루 450개를 만듭니다. 공정은 다섯 개이고, 각 공정 앞 재고를 세었습니다.",
+  "s3.t1.h0": "공정",
+  "s3.t1.h1": "사이클(초)",
+  "s3.t1.h2": "앞 재고(개)",
+  "s3.t1.h3": "재고 일수",
+  "s3.t1.r0.c0": "재단",
+  "s3.t1.r0.c1": "45",
+  "s3.t1.r0.c2": "300",
+  "s3.t1.r0.c3": "0.67",
+  "s3.t1.r1.c0": "성형",
+  "s3.t1.r1.c1": "30",
+  "s3.t1.r1.c2": "150",
+  "s3.t1.r1.c3": "0.33",
+  "s3.t1.r2.c0": "용접",
+  "s3.t1.r2.c1": "60",
+  "s3.t1.r2.c2": "900",
+  "s3.t1.r2.c3": "2.00",
+  "s3.t1.r3.c0": "도장",
+  "s3.t1.r3.c1": "25",
+  "s3.t1.r3.c2": "200",
+  "s3.t1.r3.c3": "0.44",
+  "s3.t1.r4.c0": "조립",
+  "s3.t1.r4.c1": "40",
+  "s3.t1.r4.c2": "50",
+  "s3.t1.r4.c3": "0.11",
+  "s3.f1": "총 재고 = 300+150+900+200+50 = 1,600개\n리드타임 = 1,600 ÷ 450 = 3.56일 = 생산시간 96,120초\n부가가치 시간 = 45+30+60+25+40 = 200초\nPCE = 200 ÷ 96,120 = 0.21%",
+  "s3.p2": "결론 두 가지가 바로 나옵니다. 첫째, 제품이 공장에 머무는 시간의 99.8%가 대기이고, 그 대기의 거의 절반이 용접 앞에서 생깁니다. 둘째, 용접의 사이클 60초는 탁트(27,000÷450=60)와 정확히 같아서 용접에는 능력 여유가 전혀 없습니다. 거기서 멈추면 대기가 길어지는 것이 아니라 납기가 밀립니다.",
+  "s3.t2.h0": "개입",
+  "s3.t2.h1": "효과",
+  "s3.t2.h2": "새 리드타임",
+  "s3.t2.r0.c0": "용접 앞 재고 900 → 300",
+  "s3.t2.r0.c1": "대기 600개 감소",
+  "s3.t2.r0.c2": "2.22일",
+  "s3.t2.r1.c0": "도장 앞 소형 슈퍼마켓, 200 → 100",
+  "s3.t2.r1.c1": "100개 감소",
+  "s3.t2.r1.c2": "2.00일",
+  "s3.t2.r2.c0": "용접 작업 5초를 성형으로 이동",
+  "s3.t2.r2.c1": "용접 55초, 탁트 대비 여유",
+  "s3.t2.r2.c2": "2.00일",
+  "s3.p3": "바꾼 뒤 같은 지도는 2.0일, PCE 0.37%입니다. 여전히 아주 작고, 그래야 합니다. 배치 공정이 있는 이산 제조에서는 재고 감축만이 PCE를 빠르게 움직이는 지렛대입니다. 바닥에 나흘치 재고가 있는데 공정 시간의 마지막 몇 초를 쫓는 것이 전형적인 오배분입니다.",
+  "s4.h": "4. 반나절에 그리기",
+  "s4.l1.i1": "설비와 경로를 공유하는 제품군 하나를 고릅니다. 단계의 상당 부분이 다르면 따로 그리세요.",
+  "s4.l1.i2": "출하에서 거꾸로 경로를 걷습니다. 자재 흐름과 마주치고 공정 담당자가 그 자리에 있을 때 세기가 쉽습니다.",
+  "s4.l1.i3": "각 공정에 사이클타임, 교체 시간, 가동률, 배치 크기를 적습니다. 각 재고 삼각형에는 수량만 적고, 돌아올 때까지 다른 것은 쓰지 않습니다.",
+  "s4.l1.i4": "정보 흐름을 더합니다. 각 공정은 무엇을 만들지 어떻게 아는가? 일일 일정, 칸반, 옆자리 외침.",
+  "s4.l1.i5": "리드타임과 PCE를 계산하고, 가장 큰 대기 삼각형 셋과 탁트 이상인 공정 하나를 표시합니다. 그것이 미래 상태 의제입니다.",
+  "s5.h": "5. 흔한 실수",
+  "s5.l1.i1": "모든 제품을 그리기. 전부를 그린 지도는 아무것도 설명하지 못하고 한 달이 걸립니다.",
+  "s5.l1.i2": "현장 실물 대신 ERP 재고를 쓰기. 둘의 차이 자체가 발견입니다.",
+  "s5.l1.i3": "정보 층을 빼놓고 미래 상태가 왜 안 정착하는지 궁금해하기. 재고는 일을 내보내는 방식의 결과입니다.",
+  "s5.l1.i4": "미래 상태에서 모든 버퍼를 한 번에 없애기. 가장 큰 삼각형 둘부터 줄이세요. 재고 0을 가정한 지도는 계획이 아니라 그림입니다.",
+  "s5.l1.i5": "수요 근거 없이 일수만 보고하기. 하루 450개에서 3.56일과 700개에서 3.56일은 다른 공장입니다.",
+  "toc.1": "지도에 무엇을 그리는가",
+  "toc.2": "지도가 내놓는 두 숫자",
+  "toc.3": "계산 예시: 공정 다섯 개",
+  "toc.4": "반나절에 그리기",
+  "toc.5": "흔한 실수",
+  "faq.h": "현장에서 자주 나오는 질문",
+  "faq.q1": "가치흐름지도는 꼭 손으로 그려야 하나요?",
+  "faq.a1": "현재 상태는 현장에서 손으로 그리는 것이 좋습니다. 그리는 행위가 세기를 강제하고, 세기가 곧 분석이기 때문입니다. 공유를 위해 나중에 디지털화하는 것은 괜찮지만, 소프트웨어로만 만든 지도는 가정한 숫자를 담기 쉽습니다.",
+  "faq.q2": "PCE는 얼마면 좋은가요?",
+  "faq.a2": "보편적인 목표는 없습니다. 배치 이산 제조는 1% 아래인 경우가 많고 공정 산업은 20%를 넘기도 합니다. 쓸모 있는 숫자는 같은 방식으로 잰 개입 전후의 자사 PCE입니다.",
+  "faq.q3": "지도는 얼마나 자주 다시 그리나요?",
+  "faq.a3": "정보 흐름이나 제품 구성이 크게 바뀔 때, 그리고 적어도 1년에 한 번 다시 그리세요. 그 사이에는 재고 수량을 월간 갱신하세요. 가장 빨리 움직이는 값입니다.",
+  "rel.1": "<a href=\"/guides/takt-time.html\">탁트타임과 인원 산정</a> — 다른 모든 숫자가 맞춰야 하는 속도",
+  "rel.2": "<a href=\"/guides/kanban-pull.html\">칸반과 풀 시스템</a> — 재공품에 상한을 두기",
+  "rel.3": "<a href=\"/guides/heijunka.html\">헤이준카와 평준화</a> — 물량이 아니라 조합을 고르게",
+  "pager.prev.t": "병목을 찾는 다섯 가지 도구",
+  "pager.next.t": "SMED와 단도구교체"
+}
+</script>
+</body>
+</html>

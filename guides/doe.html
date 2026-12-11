@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="light"
+      data-title-en="Design of experiments: eight runs instead of eighty — IE Field Kit"
+      data-title-kr="실험계획법: 여든 번 대신 여덟 번 — IE Field Kit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design of experiments: eight runs instead of eighty — IE Field Kit</title>
+<meta name="description" content="A 2³ factorial design worked by hand: coding factors, calculating main effects and an interaction, randomisation and blocking, and when a screening design is the better choice." data-desc-kr="손으로 계산하는 2³ 요인실험: 요인 부호화, 주효과와 교호작용 계산, 무작위화와 블록, 선별 실험이 더 나은 경우.">
+<meta name="theme-color" content="#0b1626">
+<meta name="google-adsense-account" content="ca-pub-4320194362581074">
+<link rel="canonical" href="https://juyongpark0330.github.io/guides/doe.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M9 23V9h3v14H9zm6 0V9h3l5 8V9h3v14h-3l-5-8v8h-3z' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IE Field Kit">
+<meta property="og:title" content="Design of experiments: eight runs instead of eighty">
+<meta property="og:description" content="A 2³ factorial design worked by hand: coding factors, calculating main effects and an interaction, randomisation and blocking, and when a screening design is the better choice.">
+<meta property="og:url" content="https://juyongpark0330.github.io/guides/doe.html">
+<meta name="twitter:card" content="summary">
+<script>
+try{
+  var st=localStorage.getItem('iekit.theme.v1');
+  if(st==='dark'||(!st&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){
+    document.documentElement.dataset.theme='dark';
+  }
+}catch(e){}
+</script>
+<link rel="stylesheet" href="/assets/doc.css">
+<script src="/assets/doc.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4320194362581074" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Design of experiments: eight runs instead of eighty",
+ "description": "A 2³ factorial design worked by hand: coding factors, calculating main effects and an interaction, randomisation and blocking, and when a screening design is the better choice.",
+ "url": "https://juyongpark0330.github.io/guides/doe.html",
+ "inLanguage": [
+  "en",
+  "ko"
+ ],
+ "datePublished": "2026-12-11",
+ "dateModified": "2026-12-11",
+ "author": {
+  "@type": "Person",
+  "name": "@Marin78826",
+  "url": "https://www.youtube.com/@Marin78826"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "IE Field Kit",
+  "url": "https://juyongpark0330.github.io/"
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "IE Field Kit",
+  "url": "https://juyongpark0330.github.io/"
+ },
+ "about": [
+  "Design of experiments",
+  "Factorial experiment"
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How many factors can I study at once?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With 16 runs a fractional factorial can screen five to seven factors; a full 2⁴ needs 16 runs and a 2⁵ needs 32. Screen first with many factors at two levels, then study the few that matter in more detail."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I need replicates?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, if you intend to claim an effect is real. Replicates provide the noise estimate; without them the smallest effect you can detect is unknown. Two replicates per condition is a common minimum."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between a screening and an optimisation design?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Screening designs use many factors at two levels to find the few that matter, accepting some confounding. Optimisation designs (response surface, central composite) then model curvature around the best region with fewer factors and more levels."
+   }
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "IE Field Kit",
+   "item": "https://juyongpark0330.github.io/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Guides",
+   "item": "https://juyongpark0330.github.io/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Design of experiments: eight runs instead of eighty",
+   "item": "https://juyongpark0330.github.io/guides/doe.html"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true">IE</span>
+      <span>
+        <span class="bname">IE Field Kit</span>
+        <span class="btag" data-i18n="brand.tag">Shop-floor calculators for industrial engineers</span>
+      </span>
+    </a>
+    <div class="tools">
+      <a class="ghost" href="/" data-i18n="nav.calc">Calculators</a>
+      <a class="ghost" href="/guides/" data-i18n="nav.guides" aria-current="page">Guides</a>
+      <a class="ghost" href="/games/" data-i18n="nav.games">Games</a>
+      <div class="seg" role="group" aria-label="Language" data-i18n-aria="lang.label">
+        <button class="langbtn on" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="langbtn" type="button" data-lang="kr" aria-pressed="false">한국어</button>
+      </div>
+      <button class="iconbtn" type="button" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article class="doc">
+<p class="crumb"><a href="/guides/" data-i18n="crumb.guides">Guides</a><span aria-hidden="true">/</span><span data-i18n="crumb.here">Design of experiments</span></p>
+<span class="kicker" data-i18n="kicker">Method guide 20 · Quality statistics</span>
+<h1 data-i18n="h1">Design of experiments: eight runs instead of eighty</h1>
+<p class="lede" data-i18n="lede">Changing one factor at a time feels careful and is usually the most expensive way to learn. A factorial design changes several factors together, which is how you find the interaction that decides whether the best settings add up.</p>
+<p class="meta-line">
+  <span data-i18n="meta.time">About 12 minutes to read</span>
+  <span data-i18n="meta.level">Level: basic statistics helps</span>
+  <span data-i18n="meta.updated">Updated 11 December 2026</span>
+</p>
+<div class="toc"><p class="tt" data-i18n="toc.t">On this page</p><ol>
+<li><a href="#what" data-i18n="toc.1">Why one factor at a time fails</a></li><li><a href="#example" data-i18n="toc.2">A 2³ factorial by hand</a></li><li><a href="#run" data-i18n="toc.3">Running it without wrecking it</a></li><li><a href="#mistakes" data-i18n="toc.4">Common mistakes</a></li></ol></div>
+<h2 id="what" data-i18n="s1.h">1. Why one factor at a time fails</h2>
+<p data-i18n="s1.p1">With three factors at two levels each, a factorial experiment needs eight runs. Investigating them one at a time needs at least 3 × 2 = 6 runs to find the main effects, and it still cannot tell you whether the best temperature depends on the pressure — an interaction. Most real processes have interactions, so the one-at-a-time study quietly finds the best settings for the wrong conditions.</p>
+<div class="formula"><p data-i18n="s1.f1">Main effect of A = mean(response at A high) − mean(response at A low)
+Interaction AB = half the difference of A's effect at B high and B low</p></div>
+<p data-i18n="s1.p2">The design also decides the cost. Eight runs for a 2³ factorial, sixteen with two replicates, and a fractional design can screen five or six factors in sixteen runs. What you cannot do is recover information you did not collect — decide the design before the first run, not after the data look strange.</p>
+<h2 id="example" data-i18n="s2.h">2. A 2³ factorial by hand</h2>
+<p data-i18n="s2.p1">Three factors: A temperature (low 180 °C, high 200 °C), B pressure (2.0 / 3.0 bar), C hold time (30 / 45 s). The response is a bond strength index; higher is better. The eight runs are made in random order with the other conditions held constant.</p>
+<div class="tablewrap"><table><thead><tr><th data-i18n="s2.t1.h0">Run</th><th data-i18n="s2.t1.h1">A</th><th data-i18n="s2.t1.h2">B</th><th data-i18n="s2.t1.h3">C</th><th data-i18n="s2.t1.h4">Response</th></tr></thead><tbody><tr><td data-i18n="s2.t1.r0.c0">1</td><td class="num" data-i18n="s2.t1.r0.c1">−</td><td class="num" data-i18n="s2.t1.r0.c2">−</td><td class="num" data-i18n="s2.t1.r0.c3">−</td><td class="num" data-i18n="s2.t1.r0.c4">62</td></tr><tr><td data-i18n="s2.t1.r1.c0">2</td><td class="num" data-i18n="s2.t1.r1.c1">+</td><td class="num" data-i18n="s2.t1.r1.c2">−</td><td class="num" data-i18n="s2.t1.r1.c3">−</td><td class="num" data-i18n="s2.t1.r1.c4">68</td></tr><tr><td data-i18n="s2.t1.r2.c0">3</td><td class="num" data-i18n="s2.t1.r2.c1">−</td><td class="num" data-i18n="s2.t1.r2.c2">+</td><td class="num" data-i18n="s2.t1.r2.c3">−</td><td class="num" data-i18n="s2.t1.r2.c4">65</td></tr><tr><td data-i18n="s2.t1.r3.c0">4</td><td class="num" data-i18n="s2.t1.r3.c1">+</td><td class="num" data-i18n="s2.t1.r3.c2">+</td><td class="num" data-i18n="s2.t1.r3.c3">−</td><td class="num" data-i18n="s2.t1.r3.c4">72</td></tr><tr><td data-i18n="s2.t1.r4.c0">5</td><td class="num" data-i18n="s2.t1.r4.c1">−</td><td class="num" data-i18n="s2.t1.r4.c2">−</td><td class="num" data-i18n="s2.t1.r4.c3">+</td><td class="num" data-i18n="s2.t1.r4.c4">64</td></tr><tr><td data-i18n="s2.t1.r5.c0">6</td><td class="num" data-i18n="s2.t1.r5.c1">+</td><td class="num" data-i18n="s2.t1.r5.c2">−</td><td class="num" data-i18n="s2.t1.r5.c3">+</td><td class="num" data-i18n="s2.t1.r5.c4">70</td></tr><tr><td data-i18n="s2.t1.r6.c0">7</td><td class="num" data-i18n="s2.t1.r6.c1">−</td><td class="num" data-i18n="s2.t1.r6.c2">+</td><td class="num" data-i18n="s2.t1.r6.c3">+</td><td class="num" data-i18n="s2.t1.r6.c4">67</td></tr><tr><td data-i18n="s2.t1.r7.c0">8</td><td class="num" data-i18n="s2.t1.r7.c1">+</td><td class="num" data-i18n="s2.t1.r7.c2">+</td><td class="num" data-i18n="s2.t1.r7.c3">+</td><td class="num" data-i18n="s2.t1.r7.c4">74</td></tr></tbody></table></div>
+<div class="formula"><p data-i18n="s2.f1">Mean at A+ = (68+72+70+74) ÷ 4 = 71.0
+Mean at A− = (62+65+64+67) ÷ 4 = 64.5
+Effect A = +6.5
+
+Effect B = 69.5 − 66.0 = +3.5
+Effect C = 68.75 − 66.75 = +2.0
+Interaction AB = 2.0 − 1.5 = +0.5
+Grand mean = 542 ÷ 8 = 67.75</p></div>
+<p data-i18n="s2.p2">Check the model against the data: predicted at all three factors high is 67.75 + (6.5 + 3.5 + 2.0) ÷ 2 = 73.75, and the observed run 8 is 74. The half comes from the fact that an effect is the change from low to high, so moving from the middle to the high level is half of it. If the prediction and the observed run disagree by much, an interaction is missing.</p>
+<p data-i18n="s2.p3">The ranking is A, B, C, and the interaction is small compared with the main effects, so setting all three high is a reasonable next step. The spread within each run matters too: without replicates you cannot separate the effect from noise, which is why two replicates per condition is the minimum for a claim you will defend.</p>
+<h2 id="run" data-i18n="s3.h">3. Running it without wrecking it</h2>
+<ol><li data-i18n="s3.l1.i1">Write the response definition and the measurement method before the first run. If two people measure differently, the experiment measures them.</li><li data-i18n="s3.l1.i2">Randomise the run order. Time-based drift — warm-up, tool wear, humidity — otherwise aliases with the factor you changed last.</li><li data-i18n="s3.l1.i3">Block what you cannot randomise: raw material lot, machine, shift. Put each level of the nuisance variable in every block.</li><li data-i18n="s3.l1.i4">Add centre points to test for curvature. If the response is not linear between the levels, a two-level design only sees the slope, not the optimum.</li><li data-i18n="s3.l1.i5">Decide the analysis before you look: main effects, two-factor interactions, and the noise estimate. Adding tests after seeing the data is how p-values stop meaning anything.</li></ol>
+<h2 id="mistakes" data-i18n="s4.h">4. Common mistakes</h2>
+<ul><li data-i18n="s4.l1.i1">Changing several factors but attributing the result to one. Without a design you cannot separate them.</li><li data-i18n="s4.l1.i2">Ignoring interactions because the main effects are significant. The best settings at A high may be B low once the interaction is real.</li><li data-i18n="s4.l1.i3">Running all the low levels first and all the high levels later. The run order becomes a confounded factor.</li><li data-i18n="s4.l1.i4">Using too wide a factor range. The response may go off a cliff, and the linear model then describes a region you would never run.</li><li data-i18n="s4.l1.i5">Treating the experiment as finished at the best setting. Confirm it with a verification run under production conditions before changing the standard.</li></ul>
+<h2 id="faq" data-i18n="faq.h">Questions that come up on the floor</h2>
+<h3 data-i18n="faq.q1">How many factors can I study at once?</h3>
+<p data-i18n="faq.a1">With 16 runs a fractional factorial can screen five to seven factors; a full 2⁴ needs 16 runs and a 2⁵ needs 32. Screen first with many factors at two levels, then study the few that matter in more detail.</p>
+<h3 data-i18n="faq.q2">Do I need replicates?</h3>
+<p data-i18n="faq.a2">Yes, if you intend to claim an effect is real. Replicates provide the noise estimate; without them the smallest effect you can detect is unknown. Two replicates per condition is a common minimum.</p>
+<h3 data-i18n="faq.q3">What is the difference between a screening and an optimisation design?</h3>
+<p data-i18n="faq.a3">Screening designs use many factors at two levels to find the few that matter, accepting some confounding. Optimisation designs (response surface, central composite) then model curvature around the best region with fewer factors and more levels.</p>
+<h2 id="related" data-i18n="rel.h">Related guides</h2>
+<ul class="rel"><li data-i18n="rel.1"><a href="/guides/dmaic.html">DMAIC</a> — a project structure that survives review</li><li data-i18n="rel.2"><a href="/guides/cpk-ppk.html">Cp, Cpk, Pp and Ppk</a> — capability measured two different ways</li><li data-i18n="rel.3"><a href="/guides/five-whys.html">5 Whys and root cause</a> — the cheapest analysis and the easiest to fake</li></ul>
+<div class="cta"><div><p class="ct" data-i18n="cta.t">Turn the winning setting into output</p><p class="cs" data-i18n="cta.s">A better setting only pays when it reaches the plan. Convert the new cycle into UPH and shifts.</p></div><a href="/#oee" data-i18n="cta.a">Open the calculators →</a></div>
+<nav class="pager" aria-label="Guides">
+<a href="/guides/fmea.html"><span class="pl" data-i18n="pager.prev">Previous</span><span class="pt" data-i18n="pager.prev.t">FMEA and risk priority</span></a>
+<a href="/guides/dmaic.html"><span class="pl" data-i18n="pager.next">Next</span><span class="pt" data-i18n="pager.next.t">DMAIC</span></a>
+</nav>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <div class="bname">IE Field Kit</div>
+      <p data-i18n="foot.note">No account, no tracking. Every calculation runs in your browser and saved results stay on your device.</p>
+    </div>
+    <nav class="foot-links" aria-label="Site information">
+      <a href="/" data-i18n="nav.calc">Calculators</a>
+      <a href="/guides/" data-i18n="foot.guides">Guides</a>
+      <a href="/about.html" data-i18n="foot.about">About</a>
+      <a href="/privacy.html" data-i18n="foot.privacy">Privacy Policy</a>
+      <a href="/contact.html" data-i18n="foot.contact">Contact</a>
+      <a href="/games/" data-i18n="foot.games">Games</a>
+      <a href="/chajazak/" data-i18n="foot.chajazak">Chajazak app</a>
+      <a href="https://www.youtube.com/@Marin78826" target="_blank" rel="noopener">YouTube · @Marin78826</a>
+    </nav>
+    <p class="copy" data-i18n="foot.rights">© 2026 IE Field Kit · Built by an industrial engineer · Content and videos © @Marin78826</p>
+  </div>
+</footer>
+
+<script type="application/json" id="i18n-kr">
+{
+  "brand.tag": "산업공학 엔지니어를 위한 현장 계산기",
+  "nav.calc": "계산기",
+  "nav.guides": "가이드",
+  "nav.games": "게임",
+  "lang.label": "언어",
+  "foot.note": "회원가입도 추적도 없습니다. 계산은 브라우저 안에서만 이루어지고 저장한 결과는 이 기기에 남습니다.",
+  "foot.guides": "가이드",
+  "foot.about": "소개",
+  "foot.privacy": "개인정보 처리방침",
+  "foot.contact": "문의",
+  "foot.games": "게임",
+  "foot.chajazak": "차자작 앱",
+  "foot.rights": "© 2026 IE Field Kit · 현장에서 쓴 도구 · 콘텐츠 © @Marin78826",
+  "crumb.guides": "가이드",
+  "crumb.here": "실험계획법",
+  "kicker": "방법론 가이드 20 · 품질 통계",
+  "h1": "실험계획법: 여든 번 대신 여덟 번",
+  "lede": "한 번에 한 요인만 바꾸는 방식은 신중해 보이지만 대개 학습 비용이 가장 큽니다. 요인실험은 여러 요인을 함께 바꾸고, 최적 설정들이 서로 더해지는지를 결정하는 교호작용을 찾아냅니다.",
+  "meta.time": "약 12분",
+  "meta.level": "수준: 기초 통계를 알면 좋음",
+  "meta.updated": "2026년 12월 11일 갱신",
+  "toc.t": "이 페이지에서",
+  "rel.h": "관련 가이드",
+  "pager.prev": "이전 가이드",
+  "pager.next": "다음 가이드",
+  "cta.t": "찾은 설정을 생산량으로 바꾸세요",
+  "cta.s": "더 좋은 설정은 계획에 도달할 때 값을 합니다. 새 사이클을 UPH와 교대조로 환산해 보세요.",
+  "cta.a": "계산기 열기 →",
+  "s1.h": "1. 한 번에 하나씩 바꾸는 방식이 실패하는 이유",
+  "s1.p1": "요인 셋을 각각 두 수준으로 두는 요인실험은 8회면 됩니다. 하나씩 조사하면 주효과를 찾는 데 최소 3×2=6회가 들고, 최적 온도가 압력에 달려 있는지(교호작용)는 여전히 알 수 없습니다. 실제 공정에는 교호작용이 흔해서, 한 번에 하나씩 하는 실험은 조용히 틀린 조건에서 최적 설정을 찾습니다.",
+  "s1.f1": "A의 주효과 = A 높은 수준의 응답 평균 − A 낮은 수준의 응답 평균\n교호작용 AB = B 높은 수준과 낮은 수준에서의 A 효과 차이의 절반",
+  "s1.p2": "설계가 비용도 정합니다. 2³ 요인실험은 8회, 2회 반복하면 16회이고, 부분 요인실험은 16회로 요인 다섯~여섯 개를 선별할 수 있습니다. 수집하지 않은 정보는 되살릴 수 없습니다. 데이터가 이상해 보인 뒤가 아니라 첫 실험 전에 설계를 정하세요.",
+  "s2.h": "2. 손으로 하는 2³ 요인실험",
+  "s2.p1": "요인 셋: A 온도(낮음 180°C, 높음 200°C), B 압력(2.0/3.0bar), C 유지시간(30/45초). 응답은 접착 강도 지수이고 높을수록 좋습니다. 나머지 조건을 일정하게 두고 8회를 무작위 순서로 실시합니다.",
+  "s2.t1.h0": "실험",
+  "s2.t1.h1": "A",
+  "s2.t1.h2": "B",
+  "s2.t1.h3": "C",
+  "s2.t1.h4": "응답",
+  "s2.t1.r0.c0": "1",
+  "s2.t1.r0.c1": "−",
+  "s2.t1.r0.c2": "−",
+  "s2.t1.r0.c3": "−",
+  "s2.t1.r0.c4": "62",
+  "s2.t1.r1.c0": "2",
+  "s2.t1.r1.c1": "+",
+  "s2.t1.r1.c2": "−",
+  "s2.t1.r1.c3": "−",
+  "s2.t1.r1.c4": "68",
+  "s2.t1.r2.c0": "3",
+  "s2.t1.r2.c1": "−",
+  "s2.t1.r2.c2": "+",
+  "s2.t1.r2.c3": "−",
+  "s2.t1.r2.c4": "65",
+  "s2.t1.r3.c0": "4",
+  "s2.t1.r3.c1": "+",
+  "s2.t1.r3.c2": "+",
+  "s2.t1.r3.c3": "−",
+  "s2.t1.r3.c4": "72",
+  "s2.t1.r4.c0": "5",
+  "s2.t1.r4.c1": "−",
+  "s2.t1.r4.c2": "−",
+  "s2.t1.r4.c3": "+",
+  "s2.t1.r4.c4": "64",
+  "s2.t1.r5.c0": "6",
+  "s2.t1.r5.c1": "+",
+  "s2.t1.r5.c2": "−",
+  "s2.t1.r5.c3": "+",
+  "s2.t1.r5.c4": "70",
+  "s2.t1.r6.c0": "7",
+  "s2.t1.r6.c1": "−",
+  "s2.t1.r6.c2": "+",
+  "s2.t1.r6.c3": "+",
+  "s2.t1.r6.c4": "67",
+  "s2.t1.r7.c0": "8",
+  "s2.t1.r7.c1": "+",
+  "s2.t1.r7.c2": "+",
+  "s2.t1.r7.c3": "+",
+  "s2.t1.r7.c4": "74",
+  "s2.f1": "A+ 평균 = (68+72+70+74) ÷ 4 = 71.0\nA− 평균 = (62+65+64+67) ÷ 4 = 64.5\nA 효과 = +6.5\n\nB 효과 = 69.5 − 66.0 = +3.5\nC 효과 = 68.75 − 66.75 = +2.0\n교호작용 AB = 2.0 − 1.5 = +0.5\n전체 평균 = 542 ÷ 8 = 67.75",
+  "s2.p2": "모형을 데이터와 맞춰 봅니다. 세 요인 모두 높을 때 예측값은 67.75 + (6.5+3.5+2.0)÷2 = 73.75이고 관측된 8번은 74입니다. 절반이 붙는 이유는 효과가 낮은 수준에서 높은 수준으로의 변화이므로, 중간에서 높은 수준으로 가는 것은 그 절반이기 때문입니다. 예측과 관측이 크게 어긋나면 빠진 교호작용이 있습니다.",
+  "s2.p3": "순위는 A, B, C이고 교호작용은 주효과에 비해 작으므로 셋 다 높게 두는 것이 합리적인 다음 단계입니다. 각 실험 안의 산포도 중요합니다. 반복이 없으면 효과와 잡음을 가를 수 없고, 그래서 조건당 2회 반복이 방어 가능한 주장의 최소 조건입니다.",
+  "s3.h": "3. 실험을 망치지 않고 하기",
+  "s3.l1.i1": "첫 실험 전에 응답 정의와 측정 방법을 씁니다. 두 사람이 다르게 측정하면 실험은 그들을 재는 것이 됩니다.",
+  "s3.l1.i2": "실험 순서를 무작위화합니다. 예열, 공구 마모, 습도 같은 시간에 따른 흐름이 그렇지 않으면 마지막에 바꾼 요인과 뒤섞입니다.",
+  "s3.l1.i3": "무작위화할 수 없는 것은 블록으로 묶습니다. 원자재 로트, 설비, 교대조. 교란 변수의 각 수준이 모든 블록에 들어가게 하세요.",
+  "s3.l1.i4": "중심점을 넣어 곡률을 시험합니다. 수준 사이에서 응답이 선형이 아니면 두 수준 설계는 기울기만 보고 최적점은 보지 못합니다.",
+  "s3.l1.i5": "보기 전에 분석을 정합니다. 주효과, 이요인 교호작용, 잡음 추정. 데이터를 본 뒤 검정을 추가하면 p값이 의미를 잃습니다.",
+  "s4.h": "4. 흔한 실수",
+  "s4.l1.i1": "여러 요인을 바꾸고 결과를 하나에 귀속시키기. 설계가 없으면 분리할 수 없습니다.",
+  "s4.l1.i2": "주효과가 유의하다고 교호작용을 무시하기. 교호작용이 실제로 존재하면 A 높은 수준에서 최적이 B 낮음일 수 있습니다.",
+  "s4.l1.i3": "낮은 수준을 먼저 모두 하고 높은 수준을 나중에 하기. 실험 순서가 교란 요인이 됩니다.",
+  "s4.l1.i4": "요인 범위를 너무 넓게 잡기. 응답이 절벽처럼 떨어질 수 있고, 선형 모형이 실제로는 절대 돌리지 않을 영역을 설명하게 됩니다.",
+  "s4.l1.i5": "최적 설정에서 실험을 끝내기. 표준을 바꾸기 전에 생산 조건에서 확인 실험으로 검증하세요.",
+  "toc.1": "한 번에 하나씩 바꾸는 방식이 실패하는 이유",
+  "toc.2": "손으로 하는 2³ 요인실험",
+  "toc.3": "실험을 망치지 않고 하기",
+  "toc.4": "흔한 실수",
+  "faq.h": "현장에서 자주 나오는 질문",
+  "faq.q1": "한 번에 요인 몇 개까지 볼 수 있나요?",
+  "faq.a1": "16회 부분 요인실험으로 요인 다섯~일곱 개를 선별할 수 있습니다. 완전 2⁴는 16회, 2⁵는 32회입니다. 먼저 많은 요인을 두 수준으로 선별하고, 중요한 몇 개를 더 자세히 연구하세요.",
+  "faq.q2": "반복이 꼭 필요한가요?",
+  "faq.a2": "효과가 실제한다고 주장하려면 필요합니다. 반복이 잡음 추정을 제공합니다. 없으면 감지할 수 있는 최소 효과를 알 수 없습니다. 조건당 2회가 흔한 최소값입니다.",
+  "faq.q3": "선별 설계와 최적화 설계의 차이는?",
+  "faq.a3": "선별 설계는 많은 요인을 두 수준으로 두어 중요한 몇 개를 찾고 일부 교락을 받아들입니다. 최적화 설계(반응표면, 중심합성)는 그다음 단계로, 더 적은 요인과 더 많은 수준으로 최적 영역 주변의 곡률을 모형화합니다.",
+  "rel.1": "<a href=\"/guides/dmaic.html\">DMAIC</a> — 검토를 견디는 프로젝트 구조",
+  "rel.2": "<a href=\"/guides/cpk-ppk.html\">Cp·Cpk·Pp·Ppk</a> — 두 가지 방식으로 재는 공정능력",
+  "rel.3": "<a href=\"/guides/five-whys.html\">5Why와 근본원인</a> — 가장 싸고 가장 쉽게 흉내 낼 수 있는 분석",
+  "pager.prev.t": "FMEA와 리스크 우선순위",
+  "pager.next.t": "DMAIC"
+}
+</script>
+</body>
+</html>

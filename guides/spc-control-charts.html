@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="light"
+      data-title-en="Control charts: limits, rules and choosing the chart — IE Field Kit"
+      data-title-kr="관리도: 관리한계, 판정 규칙, 차트 선택 — IE Field Kit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control charts: limits, rules and choosing the chart — IE Field Kit</title>
+<meta name="description" content="X-bar and R control charts from 25 subgroups: the constants, the calculations, the Western Electric rules that detect drift, how to choose between variables and attributes charts, and the mistakes that make limits meaningless." data-desc-kr="25개 부분군으로 만드는 X-bar·R 관리도: 계수, 계산, 흐름을 잡는 웨스턴 일렉트릭 규칙, 계량형·계수형 차트 선택, 관리한계를 무의미하게 만드는 실수.">
+<meta name="theme-color" content="#0b1626">
+<meta name="google-adsense-account" content="ca-pub-4320194362581074">
+<link rel="canonical" href="https://juyongpark0330.github.io/guides/spc-control-charts.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M9 23V9h3v14H9zm6 0V9h3l5 8V9h3v14h-3l-5-8v8h-3z' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IE Field Kit">
+<meta property="og:title" content="Control charts: limits, rules and choosing the chart">
+<meta property="og:description" content="X-bar and R control charts from 25 subgroups: the constants, the calculations, the Western Electric rules that detect drift, how to choose between variables and attributes charts, and the mistakes that make limits meaningless.">
+<meta property="og:url" content="https://juyongpark0330.github.io/guides/spc-control-charts.html">
+<meta name="twitter:card" content="summary">
+<script>
+try{
+  var st=localStorage.getItem('iekit.theme.v1');
+  if(st==='dark'||(!st&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){
+    document.documentElement.dataset.theme='dark';
+  }
+}catch(e){}
+</script>
+<link rel="stylesheet" href="/assets/doc.css">
+<script src="/assets/doc.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4320194362581074" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Control charts: limits, rules and choosing the chart",
+ "description": "X-bar and R control charts from 25 subgroups: the constants, the calculations, the Western Electric rules that detect drift, how to choose between variables and attributes charts, and the mistakes that make limits meaningless.",
+ "url": "https://juyongpark0330.github.io/guides/spc-control-charts.html",
+ "inLanguage": [
+  "en",
+  "ko"
+ ],
+ "datePublished": "2026-12-11",
+ "dateModified": "2026-12-11",
+ "author": {
+  "@type": "Person",
+  "name": "@Marin78826",
+  "url": "https://www.youtube.com/@Marin78826"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "IE Field Kit",
+  "url": "https://juyongpark0330.github.io/"
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "IE Field Kit",
+  "url": "https://juyongpark0330.github.io/"
+ },
+ "about": [
+  "Statistical process control",
+  "Control chart",
+  "Western Electric rules"
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How many subgroups do I need before the limits are valid?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The usual minimum is 20–25 subgroups, which gives a usable estimate of σ. With fewer, treat the limits as provisional and mark them as such on the chart."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should the control chart be automated?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Calculation yes, reaction no. Automate plotting and rule checks, but keep a person deciding what a signal means, and record that decision. Automated alarms without a response log train people to ignore alarms."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What if the data are not normally distributed?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "X-bar charts are fairly robust for subgroup means by the central limit theorem. For individuals charts and for capability indices, check the distribution; skewed data may need a transformation or an attribute chart instead."
+   }
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "IE Field Kit",
+   "item": "https://juyongpark0330.github.io/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Guides",
+   "item": "https://juyongpark0330.github.io/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Control charts: limits, rules and choosing the chart",
+   "item": "https://juyongpark0330.github.io/guides/spc-control-charts.html"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true">IE</span>
+      <span>
+        <span class="bname">IE Field Kit</span>
+        <span class="btag" data-i18n="brand.tag">Shop-floor calculators for industrial engineers</span>
+      </span>
+    </a>
+    <div class="tools">
+      <a class="ghost" href="/" data-i18n="nav.calc">Calculators</a>
+      <a class="ghost" href="/guides/" data-i18n="nav.guides" aria-current="page">Guides</a>
+      <a class="ghost" href="/games/" data-i18n="nav.games">Games</a>
+      <div class="seg" role="group" aria-label="Language" data-i18n-aria="lang.label">
+        <button class="langbtn on" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="langbtn" type="button" data-lang="kr" aria-pressed="false">한국어</button>
+      </div>
+      <button class="iconbtn" type="button" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article class="doc">
+<p class="crumb"><a href="/guides/" data-i18n="crumb.guides">Guides</a><span aria-hidden="true">/</span><span data-i18n="crumb.here">Control charts</span></p>
+<span class="kicker" data-i18n="kicker">Method guide 16 · Quality statistics</span>
+<h1 data-i18n="h1">Control charts: limits, rules and choosing the chart</h1>
+<p class="lede" data-i18n="lede">A control chart answers a narrow, valuable question: is this variation the process behaving normally, or has something changed? Its limits are computed from the process, not from the specification, and that distinction decides whether you react or leave it alone.</p>
+<p class="meta-line">
+  <span data-i18n="meta.time">About 13 minutes to read</span>
+  <span data-i18n="meta.level">Level: basic statistics helps</span>
+  <span data-i18n="meta.updated">Updated 11 December 2026</span>
+</p>
+<div class="toc"><p class="tt" data-i18n="toc.t">On this page</p><ol>
+<li><a href="#what" data-i18n="toc.1">Two kinds of variation</a></li><li><a href="#math" data-i18n="toc.2">Building an X-bar and R chart</a></li><li><a href="#example" data-i18n="toc.3">A worked example</a></li><li><a href="#choose" data-i18n="toc.4">Which chart</a></li><li><a href="#mistakes" data-i18n="toc.5">Common mistakes</a></li></ol></div>
+<h2 id="what" data-i18n="s1.h">1. Two kinds of variation</h2>
+<p data-i18n="s1.p1">Every process varies. Common-cause variation is the sum of many small, unmanaged sources and is stable enough to predict; special-cause variation comes from something identifiable that has entered the process — a new lot, a worn tool, a changed operator, a shifted setting. A control chart separates them by asking whether the pattern of points is consistent with the process's own short-term variation.</p>
+<div class="callout warn"><p class="ch" data-i18n="s1.ch1">Limits are not specifications</p><p data-i18n="s1.cp1">Control limits come from the data: plus and minus three standard deviations of the plotted statistic. Specification limits come from the design. A process can be perfectly in control and produce nothing but scrap, or wildly out of control while every unit is within tolerance.</p></div>
+<h2 id="math" data-i18n="s2.h">2. Building an X-bar and R chart</h2>
+<p data-i18n="s2.p1">Take 25 subgroups of five consecutive parts, at a fixed interval. For each subgroup calculate the mean and the range. Then average the means and average the ranges across all 25.</p>
+<div class="formula"><p data-i18n="s2.f1">X-bar chart:  UCL = X̄̄ + A₂·R̄        LCL = X̄̄ − A₂·R̄
+R chart:      UCL = D₄·R̄            LCL = D₃·R̄
+Process sigma estimate:  σ̂ = R̄ ÷ d₂</p></div>
+<div class="tablewrap"><table><thead><tr><th data-i18n="s2.t1.h0">n</th><th data-i18n="s2.t1.h1">A₂</th><th data-i18n="s2.t1.h2">D₃</th><th data-i18n="s2.t1.h3">D₄</th><th data-i18n="s2.t1.h4">d₂</th></tr></thead><tbody><tr><td class="num" data-i18n="s2.t1.r0.c0">3</td><td class="num" data-i18n="s2.t1.r0.c1">1.023</td><td class="num" data-i18n="s2.t1.r0.c2">0</td><td class="num" data-i18n="s2.t1.r0.c3">2.574</td><td class="num" data-i18n="s2.t1.r0.c4">1.693</td></tr><tr><td class="num" data-i18n="s2.t1.r1.c0">4</td><td class="num" data-i18n="s2.t1.r1.c1">0.729</td><td class="num" data-i18n="s2.t1.r1.c2">0</td><td class="num" data-i18n="s2.t1.r1.c3">2.282</td><td class="num" data-i18n="s2.t1.r1.c4">2.059</td></tr><tr><td class="num" data-i18n="s2.t1.r2.c0">5</td><td class="num" data-i18n="s2.t1.r2.c1">0.577</td><td class="num" data-i18n="s2.t1.r2.c2">0</td><td class="num" data-i18n="s2.t1.r2.c3">2.114</td><td class="num" data-i18n="s2.t1.r2.c4">2.326</td></tr><tr><td class="num" data-i18n="s2.t1.r3.c0">6</td><td class="num" data-i18n="s2.t1.r3.c1">0.483</td><td class="num" data-i18n="s2.t1.r3.c2">0</td><td class="num" data-i18n="s2.t1.r3.c3">2.004</td><td class="num" data-i18n="s2.t1.r3.c4">2.534</td></tr></tbody></table></div>
+<p data-i18n="s2.p2">The R chart is read first. If the ranges are out of control, the process variation is unstable and the X-bar limits, which are built from R̄, are not meaningful yet. Fix the range problem, then rebuild both charts.</p>
+<h2 id="example" data-i18n="s3.h">3. A worked example</h2>
+<p data-i18n="s3.p1">A shaft diameter is measured five times an hour. Over 25 subgroups the grand mean is 50.02 mm and the average range is 0.48 mm. The specification is 50.00 ± 0.60 mm.</p>
+<div class="formula"><p data-i18n="s3.f1">UCL(X̄) = 50.02 + 0.577 × 0.48 = 50.297 mm
+LCL(X̄) = 50.02 − 0.577 × 0.48 = 49.743 mm
+UCL(R) = 2.114 × 0.48 = 1.015 mm      LCL(R) = 0
+σ̂ = 0.48 ÷ 2.326 = 0.206 mm</p></div>
+<p data-i18n="s3.p2">The limits cross-check: three sigma of a subgroup mean is 3 × 0.206 ÷ √5 = 0.277, and 50.02 ± 0.277 gives exactly the same 50.297 and 49.743. If the two routes disagree, a constant or a subgroup size is wrong.</p>
+<p data-i18n="s3.p3">Now the reading. Suppose the last six subgroup means are 50.19, 50.21, 50.23, 50.20, 50.22, 50.24 — all inside the limits. Nothing is out of control by the one-point rule, yet six points in a row above the centre line is a signal that the mean has shifted. That is the whole point of the run rules: drift announces itself before it crosses a limit.</p>
+<div class="tablewrap"><table><thead><tr><th data-i18n="s3.t1.h0">Rule</th><th data-i18n="s3.t1.h1">Pattern</th><th data-i18n="s3.t1.h2">Typical cause</th></tr></thead><tbody><tr><td class="num" data-i18n="s3.t1.r0.c0">1</td><td data-i18n="s3.t1.r0.c1">One point beyond 3σ</td><td data-i18n="s3.t1.r0.c2">Tool break, bad lot, setting error</td></tr><tr><td class="num" data-i18n="s3.t1.r1.c0">2</td><td data-i18n="s3.t1.r1.c1">9 points on one side of the centre line</td><td data-i18n="s3.t1.r1.c2">Mean shift: new material, worn tool</td></tr><tr><td class="num" data-i18n="s3.t1.r2.c0">3</td><td data-i18n="s3.t1.r2.c1">6 points trending up or down</td><td data-i18n="s3.t1.r2.c2">Drift: warming, wear, consumption</td></tr><tr><td class="num" data-i18n="s3.t1.r3.c0">4</td><td data-i18n="s3.t1.r3.c1">14 points alternating</td><td data-i18n="s3.t1.r3.c2">Two sources mixed, over-adjustment</td></tr></tbody></table></div>
+<p data-i18n="s3.p4">The Western Electric rules exist because human eyes see patterns in noise. Choose the rules before looking at the data, write down which ones you use, and apply them the same way every shift. A chart whose rules change with the mood of the reader is a decoration.</p>
+<h2 id="choose" data-i18n="s4.h">4. Which chart</h2>
+<div class="tablewrap"><table><thead><tr><th data-i18n="s4.t1.h0">Data</th><th data-i18n="s4.t1.h1">Chart</th><th data-i18n="s4.t1.h2">When</th></tr></thead><tbody><tr><td data-i18n="s4.t1.r0.c0">Measured value, n = 2–9</td><td class="num" data-i18n="s4.t1.r0.c1">X̄–R</td><td class="num" data-i18n="s4.t1.r0.c2">The default on the floor: simple, works by hand</td></tr><tr><td data-i18n="s4.t1.r1.c0">Measured value, n ≥ 10</td><td class="num" data-i18n="s4.t1.r1.c1">X̄–s</td><td class="num" data-i18n="s4.t1.r1.c2">Wide subgroups; R becomes inefficient</td></tr><tr><td data-i18n="s4.t1.r2.c0">One measurement per lot</td><td class="num" data-i18n="s4.t1.r2.c1">Individuals–moving range</td><td class="num" data-i18n="s4.t1.r2.c2">Slow processes, destructive tests</td></tr><tr><td data-i18n="s4.t1.r3.c0">Defectives (pass/fail), n varies</td><td class="num" data-i18n="s4.t1.r3.c1">p or np</td><td class="num" data-i18n="s4.t1.r3.c2">Inspection with varying sample size</td></tr><tr><td data-i18n="s4.t1.r4.c0">Defect counts per unit</td><td class="num" data-i18n="s4.t1.r4.c1">c or u</td><td class="num" data-i18n="s4.t1.r4.c2">Scratches, solder defects, complaints</td></tr></tbody></table></div>
+<p data-i18n="s4.p1">Subgroup size is a design decision, not a default. Subgroups should be homogeneous — parts made close together under the same conditions — so that the within-subgroup variation measures short-term noise. If you mix two shifts into one subgroup, the limits widen and real shifts hide inside them.</p>
+<h2 id="mistakes" data-i18n="s5.h">5. Common mistakes</h2>
+<ul><li data-i18n="s5.l1.i1">Recalculating limits after every point. The limits are the process's voice; moving them to fit today's data removes the signal.</li><li data-i18n="s5.l1.i2">Using specification limits as control limits. Then every unit inside tolerance looks fine and the drift is invisible until it is scrap.</li><li data-i18n="s5.l1.i3">Building limits from data that includes a known special cause. Remove the identified cause first, then compute, and say what you removed.</li><li data-i18n="s5.l1.i4">Plotting the mean of a batch instead of a subgroup of consecutive parts. Batch means hide the within-batch variation the chart is meant to see.</li><li data-i18n="s5.l1.i5">Reacting to every point. A chart is a filter; if operators adjust after each common-cause wobble, they add variation instead of removing it.</li></ul>
+<h2 id="faq" data-i18n="faq.h">Questions that come up on the floor</h2>
+<h3 data-i18n="faq.q1">How many subgroups do I need before the limits are valid?</h3>
+<p data-i18n="faq.a1">The usual minimum is 20–25 subgroups, which gives a usable estimate of σ. With fewer, treat the limits as provisional and mark them as such on the chart.</p>
+<h3 data-i18n="faq.q2">Should the control chart be automated?</h3>
+<p data-i18n="faq.a2">Calculation yes, reaction no. Automate plotting and rule checks, but keep a person deciding what a signal means, and record that decision. Automated alarms without a response log train people to ignore alarms.</p>
+<h3 data-i18n="faq.q3">What if the data are not normally distributed?</h3>
+<p data-i18n="faq.a3">X-bar charts are fairly robust for subgroup means by the central limit theorem. For individuals charts and for capability indices, check the distribution; skewed data may need a transformation or an attribute chart instead.</p>
+<h2 id="related" data-i18n="rel.h">Related guides</h2>
+<ul class="rel"><li data-i18n="rel.1"><a href="/guides/cpk-ppk.html">Cp, Cpk, Pp and Ppk</a> — capability measured two different ways</li><li data-i18n="rel.2"><a href="/guides/msa-gauge-rr.html">Gauge R&R and MSA</a> — before you trust a capability number</li><li data-i18n="rel.3"><a href="/guides/dmaic.html">DMAIC</a> — a project structure that survives review</li></ul>
+<div class="cta"><div><p class="ct" data-i18n="cta.t">Before the chart, check the process</p><p class="cs" data-i18n="cta.s">Control shows stability; OEE and capability show what that stability is worth. Start from your shift data.</p></div><a href="/#oee" data-i18n="cta.a">Open the calculators →</a></div>
+<nav class="pager" aria-label="Guides">
+<a href="/guides/modapts.html"><span class="pl" data-i18n="pager.prev">Previous</span><span class="pt" data-i18n="pager.prev.t">MODAPTS and work measurement</span></a>
+<a href="/guides/cpk-ppk.html"><span class="pl" data-i18n="pager.next">Next</span><span class="pt" data-i18n="pager.next.t">Cp, Cpk, Pp and Ppk</span></a>
+</nav>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <div class="bname">IE Field Kit</div>
+      <p data-i18n="foot.note">No account, no tracking. Every calculation runs in your browser and saved results stay on your device.</p>
+    </div>
+    <nav class="foot-links" aria-label="Site information">
+      <a href="/" data-i18n="nav.calc">Calculators</a>
+      <a href="/guides/" data-i18n="foot.guides">Guides</a>
+      <a href="/about.html" data-i18n="foot.about">About</a>
+      <a href="/privacy.html" data-i18n="foot.privacy">Privacy Policy</a>
+      <a href="/contact.html" data-i18n="foot.contact">Contact</a>
+      <a href="/games/" data-i18n="foot.games">Games</a>
+      <a href="/chajazak/" data-i18n="foot.chajazak">Chajazak app</a>
+      <a href="https://www.youtube.com/@Marin78826" target="_blank" rel="noopener">YouTube · @Marin78826</a>
+    </nav>
+    <p class="copy" data-i18n="foot.rights">© 2026 IE Field Kit · Built by an industrial engineer · Content and videos © @Marin78826</p>
+  </div>
+</footer>
+
+<script type="application/json" id="i18n-kr">
+{
+  "brand.tag": "산업공학 엔지니어를 위한 현장 계산기",
+  "nav.calc": "계산기",
+  "nav.guides": "가이드",
+  "nav.games": "게임",
+  "lang.label": "언어",
+  "foot.note": "회원가입도 추적도 없습니다. 계산은 브라우저 안에서만 이루어지고 저장한 결과는 이 기기에 남습니다.",
+  "foot.guides": "가이드",
+  "foot.about": "소개",
+  "foot.privacy": "개인정보 처리방침",
+  "foot.contact": "문의",
+  "foot.games": "게임",
+  "foot.chajazak": "차자작 앱",
+  "foot.rights": "© 2026 IE Field Kit · 현장에서 쓴 도구 · 콘텐츠 © @Marin78826",
+  "crumb.guides": "가이드",
+  "crumb.here": "관리도",
+  "kicker": "방법론 가이드 16 · 품질 통계",
+  "h1": "관리도: 관리한계, 판정 규칙, 차트 선택",
+  "lede": "관리도는 좁지만 값진 질문에 답합니다. 이 변동이 공정이 정상적으로 움직이는 것인가, 아니면 무언가 바뀐 것인가? 관리한계는 규격이 아니라 공정에서 계산합니다. 이 구분이 대응할지 말지를 결정합니다.",
+  "meta.time": "약 13분",
+  "meta.level": "수준: 기초 통계를 알면 좋음",
+  "meta.updated": "2026년 12월 11일 갱신",
+  "toc.t": "이 페이지에서",
+  "rel.h": "관련 가이드",
+  "pager.prev": "이전 가이드",
+  "pager.next": "다음 가이드",
+  "cta.t": "차트를 그리기 전에 공정을 확인하세요",
+  "cta.s": "관리도는 안정성을, OEE와 공정능력은 그 안정성의 값어치를 보여 줍니다. 교대조 데이터에서 시작하세요.",
+  "cta.a": "계산기 열기 →",
+  "s1.h": "1. 두 종류의 변동",
+  "s1.p1": "모든 공정은 변합니다. 우연원인 변동은 작고 관리되지 않는 많은 원인의 합이며 예측할 수 있을 만큼 안정적입니다. 이상원인 변동은 공정에 들어온 식별 가능한 무언가 — 새 로트, 마모된 공구, 바뀐 작업자, 달라진 설정 — 에서 옵니다. 관리도는 점들의 패턴이 공정 자체의 단기 변동과 일관되는지 물어 둘을 가릅니다.",
+  "s1.ch1": "관리한계는 규격이 아님",
+  "s1.cp1": "관리한계는 데이터에서 나옵니다. 그려진 통계량의 표준편차 ±3배입니다. 규격한계는 설계에서 나옵니다. 완벽히 관리 상태이면서 전부 불량인 공정도, 관리 상태를 크게 벗어나면서 모든 제품이 규격 안인 공정도 있습니다.",
+  "s2.h": "2. X-bar·R 관리도 만들기",
+  "s2.p1": "일정 간격으로 연속 5개씩 25개 부분군을 잡습니다. 각 부분군의 평균과 범위를 계산하고, 25개 전체의 평균의 평균과 범위의 평균을 냅니다.",
+  "s2.f1": "X-bar 관리도:  UCL = X̄̄ + A₂·R̄      LCL = X̄̄ − A₂·R̄\nR 관리도:      UCL = D₄·R̄          LCL = D₃·R̄\n공정 표준편차 추정:  σ̂ = R̄ ÷ d₂",
+  "s2.t1.h0": "n",
+  "s2.t1.h1": "A₂",
+  "s2.t1.h2": "D₃",
+  "s2.t1.h3": "D₄",
+  "s2.t1.h4": "d₂",
+  "s2.t1.r0.c0": "3",
+  "s2.t1.r0.c1": "1.023",
+  "s2.t1.r0.c2": "0",
+  "s2.t1.r0.c3": "2.574",
+  "s2.t1.r0.c4": "1.693",
+  "s2.t1.r1.c0": "4",
+  "s2.t1.r1.c1": "0.729",
+  "s2.t1.r1.c2": "0",
+  "s2.t1.r1.c3": "2.282",
+  "s2.t1.r1.c4": "2.059",
+  "s2.t1.r2.c0": "5",
+  "s2.t1.r2.c1": "0.577",
+  "s2.t1.r2.c2": "0",
+  "s2.t1.r2.c3": "2.114",
+  "s2.t1.r2.c4": "2.326",
+  "s2.t1.r3.c0": "6",
+  "s2.t1.r3.c1": "0.483",
+  "s2.t1.r3.c2": "0",
+  "s2.t1.r3.c3": "2.004",
+  "s2.t1.r3.c4": "2.534",
+  "s2.p2": "R 관리도를 먼저 읽습니다. 범위가 관리 상태를 벗어나면 공정 변동이 불안정하고, R̄로 만든 X-bar 관리한계는 아직 의미가 없습니다. 범위 문제를 먼저 해결하고 두 차트를 다시 만드세요.",
+  "s3.h": "3. 계산 예시",
+  "s3.p1": "축 지름을 한 시간에 다섯 번 측정합니다. 25개 부분군에서 전체 평균은 50.02mm, 평균 범위는 0.48mm입니다. 규격은 50.00 ± 0.60mm입니다.",
+  "s3.f1": "UCL(X̄) = 50.02 + 0.577×0.48 = 50.297mm\nLCL(X̄) = 50.02 − 0.577×0.48 = 49.743mm\nUCL(R) = 2.114×0.48 = 1.015mm      LCL(R) = 0\nσ̂ = 0.48 ÷ 2.326 = 0.206mm",
+  "s3.p2": "관리한계를 검산해 봅니다. 부분군 평균의 3시그마는 3×0.206÷√5 = 0.277이고, 50.02±0.277은 정확히 50.297과 49.743입니다. 두 경로가 다르면 계수나 부분군 크기가 틀린 것입니다.",
+  "s3.p3": "이제 읽습니다. 마지막 여섯 부분군 평균이 50.19, 50.21, 50.23, 50.20, 50.22, 50.24로 모두 관리한계 안이라고 합시다. 한 점 규칙으로는 이상이 없지만, 중심선 위에 여섯 점이 연속되는 것은 평균이 이동했다는 신호입니다. 연속 규칙의 핵심이 이것입니다. 흐름은 한계를 넘기 전에 먼저 알립니다.",
+  "s3.t1.h0": "규칙",
+  "s3.t1.h1": "패턴",
+  "s3.t1.h2": "흔한 원인",
+  "s3.t1.r0.c0": "1",
+  "s3.t1.r0.c1": "한 점이 3σ 밖",
+  "s3.t1.r0.c2": "공구 파손, 불량 로트, 설정 오류",
+  "s3.t1.r1.c0": "2",
+  "s3.t1.r1.c1": "중심선 한쪽에 9점 연속",
+  "s3.t1.r1.c2": "평균 이동: 새 자재, 공구 마모",
+  "s3.t1.r2.c0": "3",
+  "s3.t1.r2.c1": "6점이 계속 상승 또는 하락",
+  "s3.t1.r2.c2": "흐름: 온도 상승, 마모, 소모",
+  "s3.t1.r3.c0": "4",
+  "s3.t1.r3.c1": "14점이 번갈아 나타남",
+  "s3.t1.r3.c2": "두 원인 혼합, 과잉 조정",
+  "s3.p4": "웨스턴 일렉트릭 규칙이 있는 이유는 사람의 눈이 잡음에서 패턴을 보기 때문입니다. 데이터를 보기 전에 규칙을 정하고, 어떤 규칙을 쓰는지 적고, 매 교대조 같은 방식으로 적용하세요. 읽는 사람의 기분에 따라 규칙이 바뀌는 차트는 장식입니다.",
+  "s4.h": "4. 어떤 차트를 쓰나",
+  "s4.t1.h0": "데이터",
+  "s4.t1.h1": "차트",
+  "s4.t1.h2": "언제",
+  "s4.t1.r0.c0": "측정값, n=2~9",
+  "s4.t1.r0.c1": "X̄–R",
+  "s4.t1.r0.c2": "현장 기본: 단순하고 손으로 가능",
+  "s4.t1.r1.c0": "측정값, n≥10",
+  "s4.t1.r1.c1": "X̄–s",
+  "s4.t1.r1.c2": "큰 부분군. R은 효율이 떨어짐",
+  "s4.t1.r2.c0": "로트당 1개 측정",
+  "s4.t1.r2.c1": "개별값–이동범위",
+  "s4.t1.r2.c2": "느린 공정, 파괴 검사",
+  "s4.t1.r3.c0": "불량품(합격/불합격), n 변동",
+  "s4.t1.r3.c1": "p 또는 np",
+  "s4.t1.r3.c2": "시료 크기가 변하는 검사",
+  "s4.t1.r4.c0": "단위당 결점 수",
+  "s4.t1.r4.c1": "c 또는 u",
+  "s4.t1.r4.c2": "흠집, 납땜 결함, 클레임",
+  "s4.p1": "부분군 크기는 기본값이 아니라 설계 결정입니다. 부분군은 동질적이어야 합니다. 같은 조건에서 가까운 시간에 만든 제품이어야 부분군 내 변동이 단기 잡음을 잽니다. 두 교대조를 한 부분군에 섞으면 한계가 넓어져 실제 이동이 그 안에 숨습니다.",
+  "s5.h": "5. 흔한 실수",
+  "s5.l1.i1": "점이 나올 때마다 관리한계를 다시 계산하기. 관리한계는 공정의 목소리입니다. 오늘 데이터에 맞춰 옮기면 신호가 사라집니다.",
+  "s5.l1.i2": "규격한계를 관리한계로 쓰기. 그러면 규격 안의 모든 제품이 괜찮아 보이고, 불량이 될 때까지 흐름이 보이지 않습니다.",
+  "s5.l1.i3": "이미 알려진 이상원인이 포함된 데이터로 한계를 만들기. 확인된 원인을 먼저 제거한 뒤 계산하고, 무엇을 뺐는지 밝히세요.",
+  "s5.l1.i4": "연속 부품의 부분군 대신 배치 평균을 그리기. 배치 평균은 차트가 보려는 배치 내 변동을 숨깁니다.",
+  "s5.l1.i5": "모든 점에 대응하기. 차트는 필터입니다. 우연원인 흔들림마다 작업자가 조정하면 변동을 줄이는 것이 아니라 더합니다.",
+  "toc.1": "두 종류의 변동",
+  "toc.2": "X-bar·R 관리도 만들기",
+  "toc.3": "계산 예시",
+  "toc.4": "어떤 차트를 쓰나",
+  "toc.5": "흔한 실수",
+  "faq.h": "현장에서 자주 나오는 질문",
+  "faq.q1": "관리한계가 유효하려면 부분군이 몇 개 필요한가요?",
+  "faq.a1": "보통 최소 20~25개입니다. 그래야 σ 추정이 쓸 만해집니다. 더 적다면 관리한계를 잠정으로 표시하고 차트에 그렇게 적으세요.",
+  "faq.q2": "관리도는 자동화해야 하나요?",
+  "faq.a2": "계산은 그렇고, 대응은 아닙니다. 작도와 규칙 확인은 자동화하되 신호의 의미를 판단하는 사람은 남기고 그 판단을 기록하세요. 대응 기록 없는 자동 경보는 사람을 경보 무시로 훈련시킵니다.",
+  "faq.q3": "데이터가 정규분포가 아니면 어떻게 하나요?",
+  "faq.a3": "중심극한정리 덕분에 부분군 평균의 X-bar 차트는 비교적 강건합니다. 개별값 차트와 공정능력 지수에서는 분포를 확인하세요. 치우친 데이터는 변환이나 계수형 차트가 필요할 수 있습니다.",
+  "rel.1": "<a href=\"/guides/cpk-ppk.html\">Cp·Cpk·Pp·Ppk</a> — 두 가지 방식으로 재는 공정능력",
+  "rel.2": "<a href=\"/guides/msa-gauge-rr.html\">게이지 R&R과 측정시스템분석</a> — 공정능력 숫자를 믿기 전에",
+  "rel.3": "<a href=\"/guides/dmaic.html\">DMAIC</a> — 검토를 견디는 프로젝트 구조",
+  "pager.prev.t": "MODAPTS와 작업시간 측정",
+  "pager.next.t": "Cp·Cpk·Pp·Ppk"
+}
+</script>
+</body>
+</html>

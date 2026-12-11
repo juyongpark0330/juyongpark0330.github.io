@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="light"
+      data-title-en="TPM: maintenance as everyone's work — IE Field Kit"
+      data-title-kr="TPM: 모두의 일이 되는 보전 — IE Field Kit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TPM: maintenance as everyone's work — IE Field Kit</title>
+<meta name="description" content="The eight pillars, seven steps of autonomous maintenance, MTBF and MTTR arithmetic on real shift data, and how to tell planned work from emergency work." data-desc-kr="여덟 기둥, 자주보전 7단계, 실제 교대조 데이터로 계산하는 MTBF·MTTR, 계획보전과 돌발보전을 구별하는 법.">
+<meta name="theme-color" content="#0b1626">
+<meta name="google-adsense-account" content="ca-pub-4320194362581074">
+<link rel="canonical" href="https://juyongpark0330.github.io/guides/tpm.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M9 23V9h3v14H9zm6 0V9h3l5 8V9h3v14h-3l-5-8v8h-3z' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IE Field Kit">
+<meta property="og:title" content="TPM: maintenance as everyone's work">
+<meta property="og:description" content="The eight pillars, seven steps of autonomous maintenance, MTBF and MTTR arithmetic on real shift data, and how to tell planned work from emergency work.">
+<meta property="og:url" content="https://juyongpark0330.github.io/guides/tpm.html">
+<meta name="twitter:card" content="summary">
+<script>
+try{
+  var st=localStorage.getItem('iekit.theme.v1');
+  if(st==='dark'||(!st&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){
+    document.documentElement.dataset.theme='dark';
+  }
+}catch(e){}
+</script>
+<link rel="stylesheet" href="/assets/doc.css">
+<script src="/assets/doc.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4320194362581074" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "TPM: maintenance as everyone's work",
+ "description": "The eight pillars, seven steps of autonomous maintenance, MTBF and MTTR arithmetic on real shift data, and how to tell planned work from emergency work.",
+ "url": "https://juyongpark0330.github.io/guides/tpm.html",
+ "inLanguage": [
+  "en",
+  "ko"
+ ],
+ "datePublished": "2026-12-11",
+ "dateModified": "2026-12-11",
+ "author": {
+  "@type": "Person",
+  "name": "@Marin78826",
+  "url": "https://www.youtube.com/@Marin78826"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "IE Field Kit",
+  "url": "https://juyongpark0330.github.io/"
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "IE Field Kit",
+  "url": "https://juyongpark0330.github.io/"
+ },
+ "about": [
+  "Total productive maintenance",
+  "Autonomous maintenance",
+  "MTBF"
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Do operators need to become mechanics?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. They need to keep basic conditions — clean, lubricated, tightened, correctly set — and to recognise and report abnormal conditions early. Specialists keep the diagnostic and repair work."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is a good planned-to-emergency ratio?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Many plants target 80:20 by work hours within a few years; the starting point is often 40:60. Track the ratio by hours, not by number of work orders, which counts a five-minute fix like a rebuild."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does TPM relate to OEE?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "OEE is the scoreboard TPM improves. Availability losses point to maintenance, performance losses to conditions and minor stops, quality losses to process conditions. Without the loss split, TPM becomes cleaning with good intentions."
+   }
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "IE Field Kit",
+   "item": "https://juyongpark0330.github.io/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Guides",
+   "item": "https://juyongpark0330.github.io/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "TPM: maintenance as everyone's work",
+   "item": "https://juyongpark0330.github.io/guides/tpm.html"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true">IE</span>
+      <span>
+        <span class="bname">IE Field Kit</span>
+        <span class="btag" data-i18n="brand.tag">Shop-floor calculators for industrial engineers</span>
+      </span>
+    </a>
+    <div class="tools">
+      <a class="ghost" href="/" data-i18n="nav.calc">Calculators</a>
+      <a class="ghost" href="/guides/" data-i18n="nav.guides" aria-current="page">Guides</a>
+      <a class="ghost" href="/games/" data-i18n="nav.games">Games</a>
+      <div class="seg" role="group" aria-label="Language" data-i18n-aria="lang.label">
+        <button class="langbtn on" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="langbtn" type="button" data-lang="kr" aria-pressed="false">한국어</button>
+      </div>
+      <button class="iconbtn" type="button" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article class="doc">
+<p class="crumb"><a href="/guides/" data-i18n="crumb.guides">Guides</a><span aria-hidden="true">/</span><span data-i18n="crumb.here">TPM</span></p>
+<span class="kicker" data-i18n="kicker">Method guide 24 · Equipment</span>
+<h1 data-i18n="h1">TPM: maintenance as everyone's work</h1>
+<p class="lede" data-i18n="lede">Total productive maintenance is not a maintenance department programme. It is an agreement that operators keep their equipment clean, lubricated and inspected, so that specialists spend their time on improvement instead of emergencies.</p>
+<p class="meta-line">
+  <span data-i18n="meta.time">About 11 minutes to read</span>
+  <span data-i18n="meta.level">Level: production and maintenance together</span>
+  <span data-i18n="meta.updated">Updated 11 December 2026</span>
+</p>
+<div class="toc"><p class="tt" data-i18n="toc.t">On this page</p><ol>
+<li><a href="#pillars" data-i18n="toc.1">What the pillars are for</a></li><li><a href="#math" data-i18n="toc.2">MTBF, MTTR and what availability means</a></li><li><a href="#autonomous" data-i18n="toc.3">The seven steps of autonomous maintenance</a></li><li><a href="#mistakes" data-i18n="toc.4">Common mistakes</a></li></ol></div>
+<h2 id="pillars" data-i18n="s1.h">1. What the pillars are for</h2>
+<p data-i18n="s1.p1">The eight pillars are a map of the work, not a sequence to be completed. Most plants get their return from three of them: autonomous maintenance (operators look after basic conditions), planned maintenance (the right work at the right interval) and focused improvement (projects on the losses that remain).</p>
+<div class="tablewrap"><table><thead><tr><th data-i18n="s1.t1.h0">Pillar</th><th data-i18n="s1.t1.h1">Practical meaning</th></tr></thead><tbody><tr><td class="num" data-i18n="s1.t1.r0.c0">Autonomous maintenance</td><td data-i18n="s1.t1.r0.c1">Operators clean, lubricate and inspect their own equipment against a standard</td></tr><tr><td class="num" data-i18n="s1.t1.r1.c0">Planned maintenance</td><td data-i18n="s1.t1.r1.c1">Time-based and condition-based work scheduled with production</td></tr><tr><td class="num" data-i18n="s1.t1.r2.c0">Focused improvement</td><td data-i18n="s1.t1.r2.c1">Small teams attack the largest remaining losses</td></tr><tr><td class="num" data-i18n="s1.t1.r3.c0">Quality maintenance</td><td data-i18n="s1.t1.r3.c1">Equipment conditions that guarantee quality are defined and held</td></tr><tr><td class="num" data-i18n="s1.t1.r4.c0">Early equipment management</td><td data-i18n="s1.t1.r4.c1">Maintainability and failure history designed into new equipment</td></tr><tr><td class="num" data-i18n="s1.t1.r5.c0">Education and training</td><td data-i18n="s1.t1.r5.c1">Skills for inspection, lubrication and problem solving</td></tr><tr><td class="num" data-i18n="s1.t1.r6.c0">Safety and environment</td><td data-i18n="s1.t1.r6.c1">Zero accidents as a condition of the work, not a slogan</td></tr><tr><td class="num" data-i18n="s1.t1.r7.c0">Office TPM</td><td data-i18n="s1.t1.r7.c1">The same loss logic applied to administrative processes</td></tr></tbody></table></div>
+<h2 id="math" data-i18n="s2.h">2. MTBF, MTTR and what availability means</h2>
+<div class="formula"><p data-i18n="s2.f1">MTBF = operating time ÷ number of failures
+MTTR = total repair time ÷ number of failures
+Availability = MTBF ÷ (MTBF + MTTR)</p></div>
+<p data-i18n="s2.p1">A press ran 6,000 hours last year and failed 12 times, with 36 hours of total repair time.</p>
+<div class="formula"><p data-i18n="s2.f2">MTBF = 6,000 ÷ 12 = 500 hours
+MTTR = 36 ÷ 12 = 3 hours
+Availability = 500 ÷ 503 = 99.4%</p></div>
+<p data-i18n="s2.p2">Two cautions. First, this availability is availability against breakdown only; OEE availability also includes setup, material waits and every recorded stop, so the OEE figure will be lower and the two should never be compared directly. Second, MTBF is an average over a period in which the failure rate may have been changing; a machine with a wear-out pattern has a rising failure rate and an MTBF that describes no particular moment.</p>
+<div class="tablewrap"><table><thead><tr><th data-i18n="s2.t1.h0">Metric</th><th data-i18n="s2.t1.h1">What it tells you</th><th data-i18n="s2.t1.h2">What it hides</th></tr></thead><tbody><tr><td class="num" data-i18n="s2.t1.r0.c0">MTBF</td><td data-i18n="s2.t1.r0.c1">How often failures occur</td><td data-i18n="s2.t1.r0.c2">Severity: 12 small stops and 12 major failures look alike</td></tr><tr><td class="num" data-i18n="s2.t1.r1.c0">MTTR</td><td data-i18n="s2.t1.r1.c1">How fast you recover</td><td data-i18n="s2.t1.r1.c2">Waiting time before the repair starts</td></tr><tr><td class="num" data-i18n="s2.t1.r2.c0">Availability</td><td data-i18n="s2.t1.r2.c1">Share of time the equipment can run</td><td data-i18n="s2.t1.r2.c2">Whether it runs at the right speed or makes good parts</td></tr></tbody></table></div>
+<h2 id="autonomous" data-i18n="s3.h">3. The seven steps of autonomous maintenance</h2>
+<ol><li data-i18n="s3.l1.i1">Clean the equipment and find abnormalities. The cleaning is the inspection; tag every leak, wobble and loose bolt.</li><li data-i18n="s3.l1.i2">Eliminate the sources of contamination and hard-to-access places. If it gets dirty again in a week, the source is still there.</li><li data-i18n="s3.l1.i3">Write provisional cleaning and lubrication standards. Provisional is honest; a perfect standard six months later is a fiction now.</li><li data-i18n="s3.l1.i4">Inspect general equipment conditions: bolts, belts, guards, air and oil leaks.</li><li data-i18n="s3.l1.i5">Inspect the process conditions that affect quality: pressure, temperature, alignment, tool wear.</li><li data-i18n="s3.l1.i6">Standardise the checks and visual controls so anyone can see normal from abnormal at a glance.</li><li data-i18n="s3.l1.i7">Manage the system: audit, improve, and extend to the next machine.</li></ol>
+<div class="callout"><p class="ch" data-i18n="s3.ch1">The first step is not cleaning</p><p data-i18n="s3.cp1">The first step is finding abnormalities. Cleaning is the method. If the team cleans for two weeks and logs nothing, they have done housekeeping, not autonomous maintenance.</p></div>
+<h2 id="mistakes" data-i18n="s4.h">4. Common mistakes</h2>
+<ul><li data-i18n="s4.l1.i1">Launching all eight pillars at once. Three done well beat eight announced.</li><li data-i18n="s4.l1.i2">Operators clean but are not allowed to stop the machine or request repair. Maintenance without authority is cleaning.</li><li data-i18n="s4.l1.i3">Measuring only breakdowns. Planned maintenance that replaces a good part is also waste; track planned versus emergency ratio.</li><li data-i18n="s4.l1.i4">No spare-parts decision. A 99.4% availability machine that waits three days for a bearing has a 99.4% number and a customer problem.</li><li data-i18n="s4.l1.i5">Auditing the checklist instead of the equipment. What matters is whether the machine is clean and the bolt is tight, not whether the sheet is signed.</li></ul>
+<h2 id="faq" data-i18n="faq.h">Questions that come up on the floor</h2>
+<h3 data-i18n="faq.q1">Do operators need to become mechanics?</h3>
+<p data-i18n="faq.a1">No. They need to keep basic conditions — clean, lubricated, tightened, correctly set — and to recognise and report abnormal conditions early. Specialists keep the diagnostic and repair work.</p>
+<h3 data-i18n="faq.q2">What is a good planned-to-emergency ratio?</h3>
+<p data-i18n="faq.a2">Many plants target 80:20 by work hours within a few years; the starting point is often 40:60. Track the ratio by hours, not by number of work orders, which counts a five-minute fix like a rebuild.</p>
+<h3 data-i18n="faq.q3">How does TPM relate to OEE?</h3>
+<p data-i18n="faq.a3">OEE is the scoreboard TPM improves. Availability losses point to maintenance, performance losses to conditions and minor stops, quality losses to process conditions. Without the loss split, TPM becomes cleaning with good intentions.</p>
+<h2 id="related" data-i18n="rel.h">Related guides</h2>
+<ul class="rel"><li data-i18n="rel.1"><a href="/guides/oee.html">OEE and the six big losses</a> — where the planned output actually went</li><li data-i18n="rel.2"><a href="/guides/five-s.html">5S</a> — the foundation everyone skips</li><li data-i18n="rel.3"><a href="/guides/jidoka-andon.html">Jidoka and andon</a> — stop the line before the defect travels</li></ul>
+<div class="cta"><div><p class="ct" data-i18n="cta.t">Split the loss before you schedule maintenance</p><p class="cs" data-i18n="cta.s">OEE separates availability, performance and quality so the maintenance plan attacks the right one.</p></div><a href="/#oee" data-i18n="cta.a">Open the OEE calculator →</a></div>
+<nav class="pager" aria-label="Guides">
+<a href="/guides/a3-problem-solving.html"><span class="pl" data-i18n="pager.prev">Previous</span><span class="pt" data-i18n="pager.prev.t">A3 problem solving</span></a>
+<a href="/guides/hoshin-kanri.html"><span class="pl" data-i18n="pager.next">Next</span><span class="pt" data-i18n="pager.next.t">Hoshin Kanri</span></a>
+</nav>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <div class="bname">IE Field Kit</div>
+      <p data-i18n="foot.note">No account, no tracking. Every calculation runs in your browser and saved results stay on your device.</p>
+    </div>
+    <nav class="foot-links" aria-label="Site information">
+      <a href="/" data-i18n="nav.calc">Calculators</a>
+      <a href="/guides/" data-i18n="foot.guides">Guides</a>
+      <a href="/about.html" data-i18n="foot.about">About</a>
+      <a href="/privacy.html" data-i18n="foot.privacy">Privacy Policy</a>
+      <a href="/contact.html" data-i18n="foot.contact">Contact</a>
+      <a href="/games/" data-i18n="foot.games">Games</a>
+      <a href="/chajazak/" data-i18n="foot.chajazak">Chajazak app</a>
+      <a href="https://www.youtube.com/@Marin78826" target="_blank" rel="noopener">YouTube · @Marin78826</a>
+    </nav>
+    <p class="copy" data-i18n="foot.rights">© 2026 IE Field Kit · Built by an industrial engineer · Content and videos © @Marin78826</p>
+  </div>
+</footer>
+
+<script type="application/json" id="i18n-kr">
+{
+  "brand.tag": "산업공학 엔지니어를 위한 현장 계산기",
+  "nav.calc": "계산기",
+  "nav.guides": "가이드",
+  "nav.games": "게임",
+  "lang.label": "언어",
+  "foot.note": "회원가입도 추적도 없습니다. 계산은 브라우저 안에서만 이루어지고 저장한 결과는 이 기기에 남습니다.",
+  "foot.guides": "가이드",
+  "foot.about": "소개",
+  "foot.privacy": "개인정보 처리방침",
+  "foot.contact": "문의",
+  "foot.games": "게임",
+  "foot.chajazak": "차자작 앱",
+  "foot.rights": "© 2026 IE Field Kit · 현장에서 쓴 도구 · 콘텐츠 © @Marin78826",
+  "crumb.guides": "가이드",
+  "crumb.here": "TPM",
+  "kicker": "방법론 가이드 24 · 설비",
+  "h1": "TPM: 모두의 일이 되는 보전",
+  "lede": "전사적 보전은 보전 부서의 프로그램이 아닙니다. 작업자가 자기 설비를 청소·급유·점검하고, 전문가는 돌발 대응 대신 개선에 시간을 쓰는 합의입니다.",
+  "meta.time": "약 11분",
+  "meta.level": "수준: 생산과 보전이 함께",
+  "meta.updated": "2026년 12월 11일 갱신",
+  "toc.t": "이 페이지에서",
+  "rel.h": "관련 가이드",
+  "pager.prev": "이전 가이드",
+  "pager.next": "다음 가이드",
+  "cta.t": "보전 일정을 짜기 전에 로스를 나누세요",
+  "cta.s": "OEE가 가동·성능·품질을 나눠 주어 보전 계획이 맞는 곳을 공격하게 합니다.",
+  "cta.a": "OEE 계산기 열기 →",
+  "s1.h": "1. 기둥의 용도",
+  "s1.p1": "여덟 기둥은 일의 지도이지 완주해야 할 순서가 아닙니다. 대부분의 공장은 그중 셋에서 성과를 냅니다. 자주보전(작업자가 기본 조건을 돌봄), 계획보전(맞는 간격에 맞는 일), 집중개선(남은 로스에 대한 프로젝트)입니다.",
+  "s1.t1.h0": "기둥",
+  "s1.t1.h1": "실무적 의미",
+  "s1.t1.r0.c0": "자주보전",
+  "s1.t1.r0.c1": "작업자가 표준에 따라 자기 설비를 청소·급유·점검",
+  "s1.t1.r1.c0": "계획보전",
+  "s1.t1.r1.c1": "시간·상태 기준 작업을 생산과 일정 조율",
+  "s1.t1.r2.c0": "집중개선",
+  "s1.t1.r2.c1": "작은 팀이 남은 최대 로스를 공격",
+  "s1.t1.r3.c0": "품질보전",
+  "s1.t1.r3.c1": "품질을 보장하는 설비 조건을 정의하고 유지",
+  "s1.t1.r4.c0": "초기 설비 관리",
+  "s1.t1.r4.c1": "새 설비에 보전성과 고장 이력을 설계",
+  "s1.t1.r5.c0": "교육·훈련",
+  "s1.t1.r5.c1": "점검·급유·문제해결 기술",
+  "s1.t1.r6.c0": "안전·환경",
+  "s1.t1.r6.c1": "무재해를 구호가 아닌 작업 조건으로",
+  "s1.t1.r7.c0": "사무 TPM",
+  "s1.t1.r7.c1": "같은 로스 논리를 사무 공정에 적용",
+  "s2.h": "2. MTBF·MTTR과 가용성의 의미",
+  "s2.f1": "MTBF = 가동시간 ÷ 고장 횟수\nMTTR = 총 수리시간 ÷ 고장 횟수\n가용성 = MTBF ÷ (MTBF + MTTR)",
+  "s2.p1": "프레스가 작년에 6,000시간 돌았고 12번 고장 났으며 총 수리시간은 36시간입니다.",
+  "s2.f2": "MTBF = 6,000 ÷ 12 = 500시간\nMTTR = 36 ÷ 12 = 3시간\n가용성 = 500 ÷ 503 = 99.4%",
+  "s2.p2": "주의 둘. 첫째, 이 가용성은 돌발 고장에 대한 가용성입니다. OEE 가용성은 셋업, 자재 대기, 기록된 모든 정지를 포함하므로 OEE 값이 더 낮고 둘을 직접 비교해서는 안 됩니다. 둘째, MTBF는 고장률이 변했을 수 있는 기간의 평균입니다. 마모 패턴이 있는 설비는 고장률이 오르고, 그 MTBF는 어느 특정 시점도 설명하지 않습니다.",
+  "s2.t1.h0": "지표",
+  "s2.t1.h1": "말해 주는 것",
+  "s2.t1.h2": "숨기는 것",
+  "s2.t1.r0.c0": "MTBF",
+  "s2.t1.r0.c1": "고장이 얼마나 자주 나는가",
+  "s2.t1.r0.c2": "심각도: 작은 정지 12번과 큰 고장 12번이 같아 보임",
+  "s2.t1.r1.c0": "MTTR",
+  "s2.t1.r1.c1": "얼마나 빨리 회복하는가",
+  "s2.t1.r1.c2": "수리 시작 전 대기시간",
+  "s2.t1.r2.c0": "가용성",
+  "s2.t1.r2.c1": "설비가 돌 수 있는 시간 비율",
+  "s2.t1.r2.c2": "적정 속도로 도는지, 양품을 만드는지",
+  "s3.h": "3. 자주보전 7단계",
+  "s3.l1.i1": "설비를 청소하고 이상을 찾습니다. 청소가 곧 점검입니다. 모든 누유·흔들림·풀린 볼트에 표를 붙이세요.",
+  "s3.l1.i2": "오염 원인과 접근 어려운 곳을 없앱니다. 일주일 만에 다시 더러워지면 원인이 아직 있습니다.",
+  "s3.l1.i3": "잠정 청소·급유 표준을 씁니다. 잠정이 정직합니다. 6개월 뒤의 완벽한 표준은 지금은 허구입니다.",
+  "s3.l1.i4": "설비 일반 상태를 점검합니다. 볼트, 벨트, 가드, 공기·오일 누설.",
+  "s3.l1.i5": "품질에 영향을 주는 공정 조건을 점검합니다. 압력, 온도, 정렬, 공구 마모.",
+  "s3.l1.i6": "누구나 정상과 이상을 한눈에 볼 수 있게 점검과 시각 관리를 표준화합니다.",
+  "s3.l1.i7": "시스템을 관리합니다. 감사, 개선, 다음 설비로 확장.",
+  "s3.ch1": "첫 단계는 청소가 아님",
+  "s3.cp1": "첫 단계는 이상 찾기입니다. 청소는 방법입니다. 팀이 2주간 청소하고 아무것도 기록하지 않았다면 자주보전이 아니라 청소를 한 것입니다.",
+  "s4.h": "4. 흔한 실수",
+  "s4.l1.i1": "여덟 기둥을 한꺼번에 시작하기. 잘한 셋이 선언한 여덟을 이깁니다.",
+  "s4.l1.i2": "작업자가 청소는 하지만 설비 정지나 수리 요청 권한이 없음. 권한 없는 보전은 청소입니다.",
+  "s4.l1.i3": "고장만 측정하기. 좋은 부품을 교체하는 계획보전도 낭비입니다. 계획 대 돌발 비율을 추적하세요.",
+  "s4.l1.i4": "예비품 결정이 없음. 베어링을 사흘 기다리는 99.4% 설비는 숫자는 99.4%지만 고객 문제가 있습니다.",
+  "s4.l1.i5": "설비가 아니라 체크리스트를 감사하기. 중요한 것은 설비가 깨끗하고 볼트가 조여 있는지이지, 종이에 서명이 있는지가 아닙니다.",
+  "toc.1": "기둥의 용도",
+  "toc.2": "MTBF·MTTR과 가용성의 의미",
+  "toc.3": "자주보전 7단계",
+  "toc.4": "흔한 실수",
+  "faq.h": "현장에서 자주 나오는 질문",
+  "faq.q1": "작업자가 정비공이 되어야 하나요?",
+  "faq.a1": "아니요. 기본 조건(청소, 급유, 조임, 올바른 설정)을 유지하고 이상 상태를 일찍 알아채 보고하면 됩니다. 진단과 수리는 전문가가 맡습니다.",
+  "faq.q2": "계획 대 돌발 비율은 얼마가 좋나요?",
+  "faq.a2": "많은 공장이 몇 년 안에 작업시간 기준 80:20을 목표로 하고, 출발점은 대개 40:60입니다. 작업지시 건수가 아니라 시간으로 추적하세요. 건수는 5분 수리와 재조립을 같게 셉니다.",
+  "faq.q3": "TPM과 OEE의 관계는?",
+  "faq.a3": "OEE는 TPM이 개선하는 점수판입니다. 가동 로스는 보전을, 성능 로스는 조건과 순간 정지를, 품질 로스는 공정 조건을 가리킵니다. 로스 분해가 없으면 TPM은 좋은 의도의 청소가 됩니다.",
+  "rel.1": "<a href=\"/guides/oee.html\">OEE와 6대 로스</a> — 계획한 생산량이 실제로 어디로 갔는지",
+  "rel.2": "<a href=\"/guides/five-s.html\">5S</a> — 모두가 건너뛰는 기초",
+  "rel.3": "<a href=\"/guides/jidoka-andon.html\">자주화와 안돈</a> — 불량이 흘러가기 전에 라인을 세우기",
+  "pager.prev.t": "A3 문제해결",
+  "pager.next.t": "방침관리"
+}
+</script>
+</body>
+</html>

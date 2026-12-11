@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="light"
+      data-title-en="MODAPTS: predetermining a standard time — IE Field Kit"
+      data-title-kr="MODAPTS: 표준시간을 미리 정하기 — IE Field Kit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MODAPTS: predetermining a standard time — IE Field Kit</title>
+<meta name="description" content="How MODAPTS works: the 0.129-second MOD unit, the basic motion codes, a 14-MOD assembly calculated step by step, allowances, and why the standard differs from the stopwatch." data-desc-kr="MODAPTS의 원리: 0.129초 MOD 단위, 기본 동작 코드, 14 MOD 조립 작업 단계별 계산, 여유율, 표준시간이 스톱워치와 다른 이유.">
+<meta name="theme-color" content="#0b1626">
+<meta name="google-adsense-account" content="ca-pub-4320194362581074">
+<link rel="canonical" href="https://juyongpark0330.github.io/guides/modapts.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M9 23V9h3v14H9zm6 0V9h3l5 8V9h3v14h-3l-5-8v8h-3z' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IE Field Kit">
+<meta property="og:title" content="MODAPTS: predetermining a standard time">
+<meta property="og:description" content="How MODAPTS works: the 0.129-second MOD unit, the basic motion codes, a 14-MOD assembly calculated step by step, allowances, and why the standard differs from the stopwatch.">
+<meta property="og:url" content="https://juyongpark0330.github.io/guides/modapts.html">
+<meta name="twitter:card" content="summary">
+<script>
+try{
+  var st=localStorage.getItem('iekit.theme.v1');
+  if(st==='dark'||(!st&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){
+    document.documentElement.dataset.theme='dark';
+  }
+}catch(e){}
+</script>
+<link rel="stylesheet" href="/assets/doc.css">
+<script src="/assets/doc.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4320194362581074" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "MODAPTS: predetermining a standard time",
+ "description": "How MODAPTS works: the 0.129-second MOD unit, the basic motion codes, a 14-MOD assembly calculated step by step, allowances, and why the standard differs from the stopwatch.",
+ "url": "https://juyongpark0330.github.io/guides/modapts.html",
+ "inLanguage": [
+  "en",
+  "ko"
+ ],
+ "datePublished": "2026-12-11",
+ "dateModified": "2026-12-11",
+ "author": {
+  "@type": "Person",
+  "name": "@Marin78826",
+  "url": "https://www.youtube.com/@Marin78826"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "IE Field Kit",
+  "url": "https://juyongpark0330.github.io/"
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "IE Field Kit",
+  "url": "https://juyongpark0330.github.io/"
+ },
+ "about": [
+  "MODAPTS",
+  "Predetermined motion time system",
+  "Work measurement"
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is MODAPTS still used?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, mainly in automotive and electronics assembly, often alongside MTM-family systems. It is fast to apply by hand, which is why it survives in line design and cost estimating."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How accurate is it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Published comparisons put it within about 5% of MTM for typical manual work when the method is described correctly. The dominant error is the method description, not the code table."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can it set a line's staffing?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, as the work content input: total MOD time ÷ takt gives the theoretical crew, rounded up with the allowance and balance losses stated. It is the same logic as the takt calculator, with a more defensible work content."
+   }
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "IE Field Kit",
+   "item": "https://juyongpark0330.github.io/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Guides",
+   "item": "https://juyongpark0330.github.io/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "MODAPTS: predetermining a standard time",
+   "item": "https://juyongpark0330.github.io/guides/modapts.html"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true">IE</span>
+      <span>
+        <span class="bname">IE Field Kit</span>
+        <span class="btag" data-i18n="brand.tag">Shop-floor calculators for industrial engineers</span>
+      </span>
+    </a>
+    <div class="tools">
+      <a class="ghost" href="/" data-i18n="nav.calc">Calculators</a>
+      <a class="ghost" href="/guides/" data-i18n="nav.guides" aria-current="page">Guides</a>
+      <a class="ghost" href="/games/" data-i18n="nav.games">Games</a>
+      <div class="seg" role="group" aria-label="Language" data-i18n-aria="lang.label">
+        <button class="langbtn on" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="langbtn" type="button" data-lang="kr" aria-pressed="false">한국어</button>
+      </div>
+      <button class="iconbtn" type="button" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article class="doc">
+<p class="crumb"><a href="/guides/" data-i18n="crumb.guides">Guides</a><span aria-hidden="true">/</span><span data-i18n="crumb.here">MODAPTS</span></p>
+<span class="kicker" data-i18n="kicker">Method guide 15 · Work design</span>
+<h1 data-i18n="h1">MODAPTS: predetermining a standard time</h1>
+<p class="lede" data-i18n="lede">A stopwatch measures what one operator did on one day. A predetermined time system estimates what the method requires, before the method exists — which is exactly what you need when designing a station.</p>
+<p class="meta-line">
+  <span data-i18n="meta.time">About 9 minutes to read</span>
+  <span data-i18n="meta.level">Level: IE with a code table</span>
+  <span data-i18n="meta.updated">Updated 11 December 2026</span>
+</p>
+<div class="toc"><p class="tt" data-i18n="toc.t">On this page</p><ol>
+<li><a href="#what" data-i18n="toc.1">Time before the method exists</a></li><li><a href="#codes" data-i18n="toc.2">A small part of the code table</a></li><li><a href="#example" data-i18n="toc.3">A 14-MOD assembly</a></li><li><a href="#use" data-i18n="toc.4">Using it without abusing it</a></li><li><a href="#mistakes" data-i18n="toc.5">Common mistakes</a></li></ol></div>
+<h2 id="what" data-i18n="s1.h">1. Time before the method exists</h2>
+<p data-i18n="s1.p1">Predetermined time systems build a standard time from basic motions rather than from observation. Each motion — reach, grasp, move, position, apply pressure — has a published time, and a method is the sum of its motions plus allowances. The advantage is that you can cost a station on paper, compare two designs before building either, and get the same answer from two analysts.</p>
+<p data-i18n="s1.p2">MODAPTS uses a single unit, the MOD, equal to 0.129 seconds. Motions are coded by body member and distance, and the codes are designed to be added in your head: a hand move of 2 cm is M2, a forearm move of 15 cm is M3, and a grasp is G1 or G3.</p>
+<div class="formula"><p data-i18n="s1.f1">Standard time = (sum of MOD) × 0.129 s × (1 + allowance)
+Allowance covers personal needs, fatigue, and unavoidable delays</p></div>
+<h2 id="codes" data-i18n="s2.h">2. A small part of the code table</h2>
+<div class="tablewrap"><table><thead><tr><th data-i18n="s2.t1.h0">Code</th><th data-i18n="s2.t1.h1">Motion</th><th data-i18n="s2.t1.h2">MOD</th></tr></thead><tbody><tr><td class="num" data-i18n="s2.t1.r0.c0">M1 / M2</td><td class="num" data-i18n="s2.t1.r0.c1">Finger / hand move</td><td class="num" data-i18n="s2.t1.r0.c2">1 / 2</td></tr><tr><td class="num" data-i18n="s2.t1.r1.c0">M3 / M4</td><td class="num" data-i18n="s2.t1.r1.c1">Forearm / upper arm move</td><td class="num" data-i18n="s2.t1.r1.c2">3 / 4</td></tr><tr><td class="num" data-i18n="s2.t1.r2.c0">G1 / G3</td><td class="num" data-i18n="s2.t1.r2.c1">Simple / difficult grasp</td><td class="num" data-i18n="s2.t1.r2.c2">1 / 3</td></tr><tr><td class="num" data-i18n="s2.t1.r3.c0">P2 / P5</td><td class="num" data-i18n="s2.t1.r3.c1">Simple / difficult position</td><td class="num" data-i18n="s2.t1.r3.c2">2 / 5</td></tr><tr><td class="num" data-i18n="s2.t1.r4.c0">A4</td><td class="num" data-i18n="s2.t1.r4.c1">Apply pressure</td><td class="num" data-i18n="s2.t1.r4.c2">4</td></tr><tr><td class="num" data-i18n="s2.t1.r5.c0">R2</td><td class="num" data-i18n="s2.t1.r5.c1">Regrasp</td><td class="num" data-i18n="s2.t1.r5.c2">2</td></tr><tr><td class="num" data-i18n="s2.t1.r6.c0">W5</td><td class="num" data-i18n="s2.t1.r6.c1">Walk one step</td><td class="num" data-i18n="s2.t1.r6.c2">5</td></tr></tbody></table></div>
+<p data-i18n="s2.p1">The table is short on purpose. Most manual work is made of a dozen codes, and the skill is in describing the method honestly — the code is only as good as the description of what the hand actually does.</p>
+<h2 id="example" data-i18n="s3.h">3. A 14-MOD assembly</h2>
+<p data-i18n="s3.p1">An operator picks a bracket from a bin 30 cm away, moves it 10 cm to the fixture, and presses it home.</p>
+<div class="tablewrap"><table><thead><tr><th data-i18n="s3.t1.h0">Element</th><th data-i18n="s3.t1.h1">Code</th><th data-i18n="s3.t1.h2">MOD</th></tr></thead><tbody><tr><td data-i18n="s3.t1.r0.c0">Reach to the bin and grasp the bracket</td><td data-i18n="s3.t1.r0.c1">M4 G1</td><td class="num" data-i18n="s3.t1.r0.c2">5</td></tr><tr><td data-i18n="s3.t1.r1.c0">Move to the fixture and position</td><td data-i18n="s3.t1.r1.c1">M3 P2</td><td class="num" data-i18n="s3.t1.r1.c2">5</td></tr><tr><td data-i18n="s3.t1.r2.c0">Press to seat</td><td data-i18n="s3.t1.r2.c1">A4</td><td class="num" data-i18n="s3.t1.r2.c2">4</td></tr><tr><td data-i18n="s3.t1.r3.c0"><b>Total</b></td><td></td><td class="num" data-i18n="s3.t1.r3.c2"><b>14</b></td></tr></tbody></table></div>
+<div class="formula"><p data-i18n="s3.f1">Basic time = 14 × 0.129 = 1.806 s
+With 12% allowance = 1.806 × 1.12 = 2.02 s
+At a 60 s takt this element is 3.4% of the cycle</p></div>
+<p data-i18n="s3.p2">Compare it with the stopwatch. The observed average for the same element was 3.4 seconds. The 1.4-second gap is not a slow operator; it is the difference between the method as described and the method as performed — searching for the bracket, correcting a bad position, occasionally regrasping. That gap is the improvement opportunity, and MODAPTS located it on paper before anyone stood at the station.</p>
+<h2 id="use" data-i18n="s4.h">4. Using it without abusing it</h2>
+<ul><li data-i18n="s4.l1.i1">Use it for design and comparison, not for discipline. A standard time used to push pace produces hiding, not productivity.</li><li data-i18n="s4.l1.i2">Validate with a stopwatch on the real method. A code table cannot see a fixture that fights the part.</li><li data-i18n="s4.l1.i3">State the allowance and where it came from. Ten percent and twenty percent are different promises to the operator.</li><li data-i18n="s4.l1.i4">Update the standard time when the method changes. An old time attached to a new method is a wrong target.</li><li data-i18n="s4.l1.i5">Train the analyst. Two people coding the same motion differently turns the method into an opinion.</li></ul>
+<h2 id="mistakes" data-i18n="s5.h">5. Common mistakes</h2>
+<ul><li data-i18n="s5.l1.i1">Coding the ideal method rather than the current one. Then the standard time describes a station that does not exist.</li><li data-i18n="s5.l1.i2">Forgetting eye travel, decisions and walking. They are small per cycle and large per shift.</li><li data-i18n="s5.l1.i3">Applying the same allowance to every station. Heat, weight and precision change the allowance.</li><li data-i18n="s5.l1.i4">Treating the result as exact. It is an estimate with a method definition attached; report the method with the number.</li><li data-i18n="s5.l1.i5">Using it where a stopwatch is better. For a complex, variable manual process, time study with a rating and allowance may be more defensible.</li></ul>
+<h2 id="faq" data-i18n="faq.h">Questions that come up on the floor</h2>
+<h3 data-i18n="faq.q1">Is MODAPTS still used?</h3>
+<p data-i18n="faq.a1">Yes, mainly in automotive and electronics assembly, often alongside MTM-family systems. It is fast to apply by hand, which is why it survives in line design and cost estimating.</p>
+<h3 data-i18n="faq.q2">How accurate is it?</h3>
+<p data-i18n="faq.a2">Published comparisons put it within about 5% of MTM for typical manual work when the method is described correctly. The dominant error is the method description, not the code table.</p>
+<h3 data-i18n="faq.q3">Can it set a line's staffing?</h3>
+<p data-i18n="faq.a3">Yes, as the work content input: total MOD time ÷ takt gives the theoretical crew, rounded up with the allowance and balance losses stated. It is the same logic as the takt calculator, with a more defensible work content.</p>
+<h2 id="related" data-i18n="rel.h">Related guides</h2>
+<ul class="rel"><li data-i18n="rel.1"><a href="/guides/standard-work.html">Standard work</a> — the baseline any improvement is measured against</li><li data-i18n="rel.2"><a href="/guides/takt-time.html">Takt time and crewing</a> — the pace every other number has to answer to</li><li data-i18n="rel.3"><a href="/guides/kaizen.html">Kaizen</a> — small changes, kept in the standard</li></ul>
+<div class="cta"><div><p class="ct" data-i18n="cta.t">Put the work content into crewing</p><p class="cs" data-i18n="cta.s">A MOD total is a work content in seconds. Divide it by takt and see the crew it implies.</p></div><a href="/#takt" data-i18n="cta.a">Open the takt calculator →</a></div>
+<nav class="pager" aria-label="Guides">
+<a href="/guides/kaizen.html"><span class="pl" data-i18n="pager.prev">Previous</span><span class="pt" data-i18n="pager.prev.t">Kaizen</span></a>
+<a href="/guides/spc-control-charts.html"><span class="pl" data-i18n="pager.next">Next</span><span class="pt" data-i18n="pager.next.t">SPC: control charts</span></a>
+</nav>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <div class="bname">IE Field Kit</div>
+      <p data-i18n="foot.note">No account, no tracking. Every calculation runs in your browser and saved results stay on your device.</p>
+    </div>
+    <nav class="foot-links" aria-label="Site information">
+      <a href="/" data-i18n="nav.calc">Calculators</a>
+      <a href="/guides/" data-i18n="foot.guides">Guides</a>
+      <a href="/about.html" data-i18n="foot.about">About</a>
+      <a href="/privacy.html" data-i18n="foot.privacy">Privacy Policy</a>
+      <a href="/contact.html" data-i18n="foot.contact">Contact</a>
+      <a href="/games/" data-i18n="foot.games">Games</a>
+      <a href="/chajazak/" data-i18n="foot.chajazak">Chajazak app</a>
+      <a href="https://www.youtube.com/@Marin78826" target="_blank" rel="noopener">YouTube · @Marin78826</a>
+    </nav>
+    <p class="copy" data-i18n="foot.rights">© 2026 IE Field Kit · Built by an industrial engineer · Content and videos © @Marin78826</p>
+  </div>
+</footer>
+
+<script type="application/json" id="i18n-kr">
+{
+  "brand.tag": "산업공학 엔지니어를 위한 현장 계산기",
+  "nav.calc": "계산기",
+  "nav.guides": "가이드",
+  "nav.games": "게임",
+  "lang.label": "언어",
+  "foot.note": "회원가입도 추적도 없습니다. 계산은 브라우저 안에서만 이루어지고 저장한 결과는 이 기기에 남습니다.",
+  "foot.guides": "가이드",
+  "foot.about": "소개",
+  "foot.privacy": "개인정보 처리방침",
+  "foot.contact": "문의",
+  "foot.games": "게임",
+  "foot.chajazak": "차자작 앱",
+  "foot.rights": "© 2026 IE Field Kit · 현장에서 쓴 도구 · 콘텐츠 © @Marin78826",
+  "crumb.guides": "가이드",
+  "crumb.here": "MODAPTS",
+  "kicker": "방법론 가이드 15 · 작업 설계",
+  "h1": "MODAPTS: 표준시간을 미리 정하기",
+  "lede": "스톱워치는 한 작업자가 어느 날 한 일을 잽니다. 미리 정해진 시간 체계는 방법이 존재하기 전에 그 방법이 요구하는 시간을 추정합니다. 공정을 설계할 때 정확히 필요한 것입니다.",
+  "meta.time": "약 9분",
+  "meta.level": "수준: 코드표를 가진 IE",
+  "meta.updated": "2026년 12월 11일 갱신",
+  "toc.t": "이 페이지에서",
+  "rel.h": "관련 가이드",
+  "pager.prev": "이전 가이드",
+  "pager.next": "다음 가이드",
+  "cta.t": "작업량을 인원 산정에 넣으세요",
+  "cta.s": "MOD 합계는 초 단위 작업량입니다. 탁트로 나누면 필요한 인원이 보입니다.",
+  "cta.a": "탁트 계산기 열기 →",
+  "s1.h": "1. 방법이 생기기 전의 시간",
+  "s1.p1": "미리 정해진 시간 체계는 관찰이 아니라 기본 동작에서 표준시간을 만듭니다. 뻗기, 잡기, 옮기기, 위치 맞추기, 압력 가하기 같은 동작마다 공표된 시간이 있고, 방법은 그 동작들의 합에 여유를 더한 것입니다. 장점은 종이 위에서 공정 원가를 낼 수 있고, 둘 다 만들기 전에 두 설계를 비교할 수 있고, 두 분석가가 같은 답을 낸다는 것입니다.",
+  "s1.p2": "MODAPTS는 MOD라는 단일 단위를 쓰고 0.129초입니다. 동작은 신체 부위와 거리로 부호화되고, 머릿속에서 더할 수 있게 설계되었습니다. 손 2cm 이동은 M2, 팔뚝 15cm 이동은 M3, 잡기는 G1 또는 G3입니다.",
+  "s1.f1": "표준시간 = (MOD 합계) × 0.129초 × (1 + 여유율)\n여유는 생리적 필요, 피로, 불가피한 지연을 덮습니다",
+  "s2.h": "2. 코드표의 일부",
+  "s2.t1.h0": "코드",
+  "s2.t1.h1": "동작",
+  "s2.t1.h2": "MOD",
+  "s2.t1.r0.c0": "M1 / M2",
+  "s2.t1.r0.c1": "손가락 / 손 이동",
+  "s2.t1.r0.c2": "1 / 2",
+  "s2.t1.r1.c0": "M3 / M4",
+  "s2.t1.r1.c1": "팔뚝 / 상완 이동",
+  "s2.t1.r1.c2": "3 / 4",
+  "s2.t1.r2.c0": "G1 / G3",
+  "s2.t1.r2.c1": "단순 / 어려운 잡기",
+  "s2.t1.r2.c2": "1 / 3",
+  "s2.t1.r3.c0": "P2 / P5",
+  "s2.t1.r3.c1": "단순 / 어려운 위치 맞추기",
+  "s2.t1.r3.c2": "2 / 5",
+  "s2.t1.r4.c0": "A4",
+  "s2.t1.r4.c1": "압력 가하기",
+  "s2.t1.r4.c2": "4",
+  "s2.t1.r5.c0": "R2",
+  "s2.t1.r5.c1": "다시 잡기",
+  "s2.t1.r5.c2": "2",
+  "s2.t1.r6.c0": "W5",
+  "s2.t1.r6.c1": "한 걸음 걷기",
+  "s2.t1.r6.c2": "5",
+  "s2.p1": "표가 짧은 것은 의도적입니다. 대부분의 수작업은 열두 개 남짓한 코드로 이루어지고, 기술은 방법을 정직하게 서술하는 데 있습니다. 코드는 손이 실제로 하는 일을 서술한 만큼만 좋습니다.",
+  "s3.h": "3. 14 MOD 조립 작업",
+  "s3.p1": "작업자가 30cm 떨어진 통에서 브래킷을 집어 10cm 옮겨 치공구에 놓고 눌러 끼웁니다.",
+  "s3.t1.h0": "요소",
+  "s3.t1.h1": "코드",
+  "s3.t1.h2": "MOD",
+  "s3.t1.r0.c0": "통으로 뻗어 브래킷 잡기",
+  "s3.t1.r0.c1": "M4 G1",
+  "s3.t1.r0.c2": "5",
+  "s3.t1.r1.c0": "치공구로 옮겨 위치 맞추기",
+  "s3.t1.r1.c1": "M3 P2",
+  "s3.t1.r1.c2": "5",
+  "s3.t1.r2.c0": "눌러 끼우기",
+  "s3.t1.r2.c1": "A4",
+  "s3.t1.r2.c2": "4",
+  "s3.t1.r3.c0": "<b>합계</b>",
+  "s3.t1.r3.c2": "<b>14</b>",
+  "s3.f1": "기본 시간 = 14 × 0.129 = 1.806초\n여유 12% 적용 = 1.806 × 1.12 = 2.02초\n탁트 60초에서 이 요소는 사이클의 3.4%",
+  "s3.p2": "스톱워치와 비교해 봅니다. 같은 요소의 관측 평균은 3.4초였습니다. 1.4초 차이는 느린 작업자가 아니라, 서술된 방법과 수행되는 방법의 차이입니다. 브래킷 찾기, 잘못된 위치 교정, 이따금 다시 잡기. 그 차이가 개선 기회이고, MODAPTS가 아무도 공정에 서기 전에 종이 위에서 그것을 찾아냈습니다.",
+  "s4.h": "4. 오용하지 않고 쓰기",
+  "s4.l1.i1": "설계와 비교에 쓰고 징계에 쓰지 않습니다. 속도를 밀어붙이는 데 쓴 표준시간은 생산성이 아니라 숨기를 만듭니다.",
+  "s4.l1.i2": "실제 방법에 스톱워치로 검증합니다. 코드표는 부품과 싸우는 치공구를 보지 못합니다.",
+  "s4.l1.i3": "여유율과 근거를 밝힙니다. 10%와 20%는 작업자에게 다른 약속입니다.",
+  "s4.l1.i4": "방법이 바뀌면 표준시간을 갱신합니다. 새 방법에 붙은 옛 시간은 틀린 목표입니다.",
+  "s4.l1.i5": "분석가를 훈련합니다. 같은 동작을 두 사람이 다르게 부호화하면 방법이 의견이 됩니다.",
+  "s5.h": "5. 흔한 실수",
+  "s5.l1.i1": "현재 방법이 아니라 이상적 방법을 부호화하기. 그러면 표준시간이 존재하지 않는 공정을 서술합니다.",
+  "s5.l1.i2": "눈의 이동, 판단, 걷기를 빼먹기. 사이클당 작지만 교대조당 큽니다.",
+  "s5.l1.i3": "모든 공정에 같은 여유율을 적용하기. 열, 무게, 정밀도가 여유를 바꿉니다.",
+  "s5.l1.i4": "결과를 정확값으로 다루기. 방법 정의가 붙은 추정입니다. 숫자와 함께 방법을 보고하세요.",
+  "s5.l1.i5": "스톱워치가 나은 곳에 쓰기. 복잡하고 변동이 큰 수작업은 평가와 여유가 있는 시간연구가 더 방어 가능할 수 있습니다.",
+  "toc.1": "방법이 생기기 전의 시간",
+  "toc.2": "코드표의 일부",
+  "toc.3": "14 MOD 조립 작업",
+  "toc.4": "오용하지 않고 쓰기",
+  "toc.5": "흔한 실수",
+  "faq.h": "현장에서 자주 나오는 질문",
+  "faq.q1": "MODAPTS는 아직 쓰나요?",
+  "faq.a1": "네. 주로 자동차·전자 조립에서 MTM 계열과 함께 쓰입니다. 손으로 빠르게 적용할 수 있어 라인 설계와 원가 추정에서 살아남았습니다.",
+  "faq.q2": "얼마나 정확한가요?",
+  "faq.a2": "공표된 비교에 따르면 방법을 바르게 서술했을 때 일반 수작업에서 MTM과 약 5% 이내입니다. 지배적인 오차는 코드표가 아니라 방법 서술입니다.",
+  "faq.q3": "라인 인원 산정에 쓸 수 있나요?",
+  "faq.a3": "네, 작업량 입력으로 쓸 수 있습니다. 총 MOD 시간 ÷ 탁트가 이론 인원이고, 여유와 밸런스 손실을 밝혀 올림합니다. 탁트 계산기와 같은 논리이며 작업량이 더 방어 가능합니다.",
+  "rel.1": "<a href=\"/guides/standard-work.html\">표준작업</a> — 모든 개선의 기준선",
+  "rel.2": "<a href=\"/guides/takt-time.html\">탁트타임과 인원 산정</a> — 다른 모든 숫자가 맞춰야 하는 속도",
+  "rel.3": "<a href=\"/guides/kaizen.html\">카이젠</a> — 작은 변화를 표준에 남기기",
+  "pager.prev.t": "카이젠",
+  "pager.next.t": "SPC: 관리도"
+}
+</script>
+</body>
+</html>

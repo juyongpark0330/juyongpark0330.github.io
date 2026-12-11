@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="light"
+      data-title-en="SMED: taking changeover from 48 minutes to 9 — IE Field Kit"
+      data-title-kr="SMED: 교체 시간을 48분에서 9분으로 — IE Field Kit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMED: taking changeover from 48 minutes to 9 — IE Field Kit</title>
+<meta name="description" content="SMED in practice: separating internal and external work, converting setup steps, a 14-element changeover cut from 48 to 9 minutes, and the lot-size arithmetic that shows the gain." data-desc-kr="실무 SMED: 내부·외부 작업 분리, 셋업 단계 전환, 14개 요소 교체를 48분에서 9분으로, 개선 효과를 보여 주는 로트 크기 계산.">
+<meta name="theme-color" content="#0b1626">
+<meta name="google-adsense-account" content="ca-pub-4320194362581074">
+<link rel="canonical" href="https://juyongpark0330.github.io/guides/smed.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M9 23V9h3v14H9zm6 0V9h3l5 8V9h3v14h-3l-5-8v8h-3z' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IE Field Kit">
+<meta property="og:title" content="SMED: taking changeover from 48 minutes to 9">
+<meta property="og:description" content="SMED in practice: separating internal and external work, converting setup steps, a 14-element changeover cut from 48 to 9 minutes, and the lot-size arithmetic that shows the gain.">
+<meta property="og:url" content="https://juyongpark0330.github.io/guides/smed.html">
+<meta name="twitter:card" content="summary">
+<script>
+try{
+  var st=localStorage.getItem('iekit.theme.v1');
+  if(st==='dark'||(!st&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){
+    document.documentElement.dataset.theme='dark';
+  }
+}catch(e){}
+</script>
+<link rel="stylesheet" href="/assets/doc.css">
+<script src="/assets/doc.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4320194362581074" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "SMED: taking changeover from 48 minutes to 9",
+ "description": "SMED in practice: separating internal and external work, converting setup steps, a 14-element changeover cut from 48 to 9 minutes, and the lot-size arithmetic that shows the gain.",
+ "url": "https://juyongpark0330.github.io/guides/smed.html",
+ "inLanguage": [
+  "en",
+  "ko"
+ ],
+ "datePublished": "2026-12-11",
+ "dateModified": "2026-12-11",
+ "author": {
+  "@type": "Person",
+  "name": "@Marin78826",
+  "url": "https://www.youtube.com/@Marin78826"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "IE Field Kit",
+  "url": "https://juyongpark0330.github.io/"
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "IE Field Kit",
+  "url": "https://juyongpark0330.github.io/"
+ },
+ "about": [
+  "Single-minute exchange of die",
+  "SMED",
+  "Setup reduction"
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What counts as a changeover?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "From the last good part of the previous product to the first good part of the next, including trial and adjustment. If you stop counting at \"machine running\", you are measuring the easy half."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How fast can a changeover get?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Halving is common in a first workshop; 80–90% reductions are achievable on presses and moulders with quick clamps, staged dies and standard settings. The limit is usually the first-piece verification, not the mechanical work."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do we need to reduce lot size at the same time?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not at the same time, but soon after. Setup reduction without a lot-size change leaves the benefit in capacity; the inventory and lead-time gains require the smaller lot, which the reduced setup now makes economic."
+   }
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "IE Field Kit",
+   "item": "https://juyongpark0330.github.io/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Guides",
+   "item": "https://juyongpark0330.github.io/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "SMED: taking changeover from 48 minutes to 9",
+   "item": "https://juyongpark0330.github.io/guides/smed.html"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true">IE</span>
+      <span>
+        <span class="bname">IE Field Kit</span>
+        <span class="btag" data-i18n="brand.tag">Shop-floor calculators for industrial engineers</span>
+      </span>
+    </a>
+    <div class="tools">
+      <a class="ghost" href="/" data-i18n="nav.calc">Calculators</a>
+      <a class="ghost" href="/guides/" data-i18n="nav.guides" aria-current="page">Guides</a>
+      <a class="ghost" href="/games/" data-i18n="nav.games">Games</a>
+      <div class="seg" role="group" aria-label="Language" data-i18n-aria="lang.label">
+        <button class="langbtn on" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="langbtn" type="button" data-lang="kr" aria-pressed="false">한국어</button>
+      </div>
+      <button class="iconbtn" type="button" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article class="doc">
+<p class="crumb"><a href="/guides/" data-i18n="crumb.guides">Guides</a><span aria-hidden="true">/</span><span data-i18n="crumb.here">SMED</span></p>
+<span class="kicker" data-i18n="kicker">Method guide 07 · Flow</span>
+<h1 data-i18n="h1">SMED: taking changeover from 48 minutes to 9</h1>
+<p class="lede" data-i18n="lede">Changeover time is treated as a property of the machine. It is mostly a property of how the work is organised around it, which is why a team with a video camera and a stopwatch can usually halve it without buying anything.</p>
+<p class="meta-line">
+  <span data-i18n="meta.time">About 11 minutes to read</span>
+  <span data-i18n="meta.level">Level: team with a stopwatch and a camera</span>
+  <span data-i18n="meta.updated">Updated 11 December 2026</span>
+</p>
+<div class="toc"><p class="tt" data-i18n="toc.t">On this page</p><ol>
+<li><a href="#what" data-i18n="toc.1">Internal, external, converted</a></li><li><a href="#example" data-i18n="toc.2">Fourteen elements, before and after</a></li><li><a href="#math" data-i18n="toc.3">What the nine minutes are worth</a></li><li><a href="#do" data-i18n="toc.4">How to run the first one</a></li><li><a href="#mistakes" data-i18n="toc.5">Common mistakes</a></li></ol></div>
+<h2 id="what" data-i18n="s1.h">1. Internal, external, converted</h2>
+<p data-i18n="s1.p1">Setup work splits into two kinds. <b>Internal</b> work can only be done with the machine stopped: removing the old die, mounting the new one, adjusting, first-piece trial. <b>External</b> work can be done while the machine is still running: fetching the die, tools and gauges, preheating, checking the setting sheet. The first SMED gain is almost always made by moving work from internal to external.</p>
+<div class="formula"><p data-i18n="s1.f1">Changeover time = internal work + external work done during the stop
+First target: external work = 0 during the stop
+Second target: internal work reduced by fixtures, quick clamps, standard settings</p></div>
+<p data-i18n="s1.p2">The second gain comes from converting adjustments into settings. An adjustment is a search: turn until it looks right. A setting is a number: put it at 12 mm. Every adjustment that becomes a setting removes minutes and removes variation between operators.</p>
+<h2 id="example" data-i18n="s2.h">2. Fourteen elements, before and after</h2>
+<p data-i18n="s2.p1">A press changeover was filmed and broken into elements. The team classified each as internal or external and asked two questions of every internal element: can it be done while running, and can it be done without adjustment?</p>
+<div class="tablewrap"><table><thead><tr><th data-i18n="s2.t1.h0">Element</th><th data-i18n="s2.t1.h1">Before (min)</th><th data-i18n="s2.t1.h2">After (min)</th><th data-i18n="s2.t1.h3">Type after</th></tr></thead><tbody><tr><td data-i18n="s2.t1.r0.c0">Find and fetch die</td><td class="num" data-i18n="s2.t1.r0.c1">12</td><td class="num" data-i18n="s2.t1.r0.c2">2</td><td data-i18n="s2.t1.r0.c3">External</td></tr><tr><td data-i18n="s2.t1.r1.c0">Transport to press</td><td class="num" data-i18n="s2.t1.r1.c1">5</td><td class="num" data-i18n="s2.t1.r1.c2">0</td><td data-i18n="s2.t1.r1.c3">External, pre-staged</td></tr><tr><td data-i18n="s2.t1.r2.c0">Remove old die</td><td class="num" data-i18n="s2.t1.r2.c1">8</td><td class="num" data-i18n="s2.t1.r2.c2">3</td><td data-i18n="s2.t1.r2.c3">Internal</td></tr><tr><td data-i18n="s2.t1.r3.c0">Clean mounting surface</td><td class="num" data-i18n="s2.t1.r3.c1">4</td><td class="num" data-i18n="s2.t1.r3.c2">1</td><td data-i18n="s2.t1.r3.c3">Internal</td></tr><tr><td data-i18n="s2.t1.r4.c0">Position new die</td><td class="num" data-i18n="s2.t1.r4.c1">6</td><td class="num" data-i18n="s2.t1.r4.c2">1</td><td data-i18n="s2.t1.r4.c3">Internal, locating pins</td></tr><tr><td data-i18n="s2.t1.r5.c0">Clamp</td><td class="num" data-i18n="s2.t1.r5.c1">5</td><td class="num" data-i18n="s2.t1.r5.c2">1</td><td data-i18n="s2.t1.r5.c3">Internal, hydraulic</td></tr><tr><td data-i18n="s2.t1.r6.c0">Connect services</td><td class="num" data-i18n="s2.t1.r6.c1">3</td><td class="num" data-i18n="s2.t1.r6.c2">0.5</td><td data-i18n="s2.t1.r6.c3">Internal, quick couplings</td></tr><tr><td data-i18n="s2.t1.r7.c0">First-piece trial</td><td class="num" data-i18n="s2.t1.r7.c1">5</td><td class="num" data-i18n="s2.t1.r7.c2">0.5</td><td data-i18n="s2.t1.r7.c3">Internal, setting sheet</td></tr></tbody></table></div>
+<div class="formula"><p data-i18n="s2.f1">Before: 12 + 5 + 8 + 4 + 6 + 5 + 3 + 5 = 48 min
+After: internal 3 + 1 + 1 + 1 + 0.5 + 0.5 = 7 min
+external during stop 0; external before stop 2 min
+Total changeover = 9 min (−81%)</p></div>
+<p data-i18n="s2.p2">No capital was required. The locating pins and quick couplings were made in the tool room; the die cart and a shadow board for tools cost less than a week of the press's lost time. The first-piece trial fell from 5 minutes to 30 seconds because the setting sheet gave numbers instead of a procedure to search.</p>
+<h2 id="math" data-i18n="s3.h">3. What the nine minutes are worth</h2>
+<div class="formula"><p data-i18n="s3.f1">Before: 4 changeovers × 48 min = 192 min of 480 = 40% of the shift
+After:  4 × 9 = 36 min = 7.5% of the shift
+Recovered: 156 min per shift, 32.5% of available time</p></div>
+<p data-i18n="s3.p1">The capacity gain is the visible part. The less visible and often larger gain is that smaller lots become affordable. With a 600-unit lot, setup cost per unit was 48 ÷ 600 = 0.08 min. At nine minutes, a 200-unit lot costs 9 ÷ 200 = 0.045 min — still cheaper than the old setup on the old lot size.</p>
+<div class="tablewrap"><table><thead><tr><th data-i18n="s3.t1.h0">Lot size</th><th data-i18n="s3.t1.h1">Setup per unit, before</th><th data-i18n="s3.t1.h2">Setup per unit, after</th></tr></thead><tbody><tr><td class="num" data-i18n="s3.t1.r0.c0">600</td><td class="num" data-i18n="s3.t1.r0.c1">0.080 min</td><td class="num" data-i18n="s3.t1.r0.c2">0.015 min</td></tr><tr><td class="num" data-i18n="s3.t1.r1.c0">300</td><td class="num" data-i18n="s3.t1.r1.c1">0.160 min</td><td class="num" data-i18n="s3.t1.r1.c2">0.030 min</td></tr><tr><td class="num" data-i18n="s3.t1.r2.c0">200</td><td class="num" data-i18n="s3.t1.r2.c1">0.240 min</td><td class="num" data-i18n="s3.t1.r2.c2">0.045 min</td></tr><tr><td class="num" data-i18n="s3.t1.r3.c0">100</td><td class="num" data-i18n="s3.t1.r3.c1">0.480 min</td><td class="num" data-i18n="s3.t1.r3.c2">0.090 min</td></tr></tbody></table></div>
+<p data-i18n="s3.p2">Smaller lots reduce finished-goods and work-in-process inventory, shorten lead time and make the line more responsive. That is the strategic reason to do SMED: not the 156 minutes, but the ability to run 200 units economically.</p>
+<h2 id="do" data-i18n="s4.h">4. How to run the first one</h2>
+<ol><li data-i18n="s4.l1.i1">Film two changeovers from a fixed position. Watching the video is more convincing than any argument about what happens.</li><li data-i18n="s4.l1.i2">Write the elements with times, and classify each as internal or external. Expect 15–30 elements and at least three that surprise the team.</li><li data-i18n="s4.l1.i3">Move every possible element outside the stop: a staged cart, a shadow board, a pre-checked setting sheet, preheating.</li><li data-i18n="s4.l1.i4">Convert adjustments to settings with locating pins, stops and number scales, and record the numbers on the sheet.</li><li data-i18n="s4.l1.i5">Standardise and practise. A changeover team that has rehearsed the new method does it in nine minutes; one that has only read about it does it in twenty.</li></ol>
+<h2 id="mistakes" data-i18n="s5.h">5. Common mistakes</h2>
+<ul><li data-i18n="s5.l1.i1">Buying a quick-change system before analysing the work. Half the gain is organisation, and it is free.</li><li data-i18n="s5.l1.i2">Measuring only the stop time and ignoring the quality ramp after start-up. A fast changeover that produces scrap for an hour is not fast.</li><li data-i18n="s5.l1.i3">Reducing setup without touching lot size. The gain stays in capacity and never reaches inventory or lead time.</li><li data-i18n="s5.l1.i4">Letting each operator keep their own method. Setup variation then looks like machine variation.</li><li data-i18n="s5.l1.i5">Declaring the project finished at nine minutes. The standard has to be audited monthly or it drifts back to twenty.</li></ul>
+<h2 id="faq" data-i18n="faq.h">Questions that come up on the floor</h2>
+<h3 data-i18n="faq.q1">What counts as a changeover?</h3>
+<p data-i18n="faq.a1">From the last good part of the previous product to the first good part of the next, including trial and adjustment. If you stop counting at "machine running", you are measuring the easy half.</p>
+<h3 data-i18n="faq.q2">How fast can a changeover get?</h3>
+<p data-i18n="faq.a2">Halving is common in a first workshop; 80–90% reductions are achievable on presses and moulders with quick clamps, staged dies and standard settings. The limit is usually the first-piece verification, not the mechanical work.</p>
+<h3 data-i18n="faq.q3">Do we need to reduce lot size at the same time?</h3>
+<p data-i18n="faq.a3">Not at the same time, but soon after. Setup reduction without a lot-size change leaves the benefit in capacity; the inventory and lead-time gains require the smaller lot, which the reduced setup now makes economic.</p>
+<h2 id="related" data-i18n="rel.h">Related guides</h2>
+<ul class="rel"><li data-i18n="rel.1"><a href="/guides/heijunka.html">Heijunka and levelling</a> — smoothing the mix, not just the volume</li><li data-i18n="rel.2"><a href="/guides/kanban-pull.html">Kanban and pull</a> — cap the work in process</li><li data-i18n="rel.3"><a href="/guides/line-balancing.html">Line balancing and bottlenecks</a> — how the work is shared out between stations</li></ul>
+<div class="cta"><div><p class="ct" data-i18n="cta.t">See what the recovered minutes produce</p><p class="cs" data-i18n="cta.s">156 minutes a shift only matters as output. Convert the new available time into UPH and units per shift.</p></div><a href="/#uph" data-i18n="cta.a">Open the UPH calculator →</a></div>
+<nav class="pager" aria-label="Guides">
+<a href="/guides/vsm.html"><span class="pl" data-i18n="pager.prev">Previous</span><span class="pt" data-i18n="pager.prev.t">Value stream mapping</span></a>
+<a href="/guides/kanban-pull.html"><span class="pl" data-i18n="pager.next">Next</span><span class="pt" data-i18n="pager.next.t">Kanban and pull</span></a>
+</nav>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <div class="bname">IE Field Kit</div>
+      <p data-i18n="foot.note">No account, no tracking. Every calculation runs in your browser and saved results stay on your device.</p>
+    </div>
+    <nav class="foot-links" aria-label="Site information">
+      <a href="/" data-i18n="nav.calc">Calculators</a>
+      <a href="/guides/" data-i18n="foot.guides">Guides</a>
+      <a href="/about.html" data-i18n="foot.about">About</a>
+      <a href="/privacy.html" data-i18n="foot.privacy">Privacy Policy</a>
+      <a href="/contact.html" data-i18n="foot.contact">Contact</a>
+      <a href="/games/" data-i18n="foot.games">Games</a>
+      <a href="/chajazak/" data-i18n="foot.chajazak">Chajazak app</a>
+      <a href="https://www.youtube.com/@Marin78826" target="_blank" rel="noopener">YouTube · @Marin78826</a>
+    </nav>
+    <p class="copy" data-i18n="foot.rights">© 2026 IE Field Kit · Built by an industrial engineer · Content and videos © @Marin78826</p>
+  </div>
+</footer>
+
+<script type="application/json" id="i18n-kr">
+{
+  "brand.tag": "산업공학 엔지니어를 위한 현장 계산기",
+  "nav.calc": "계산기",
+  "nav.guides": "가이드",
+  "nav.games": "게임",
+  "lang.label": "언어",
+  "foot.note": "회원가입도 추적도 없습니다. 계산은 브라우저 안에서만 이루어지고 저장한 결과는 이 기기에 남습니다.",
+  "foot.guides": "가이드",
+  "foot.about": "소개",
+  "foot.privacy": "개인정보 처리방침",
+  "foot.contact": "문의",
+  "foot.games": "게임",
+  "foot.chajazak": "차자작 앱",
+  "foot.rights": "© 2026 IE Field Kit · 현장에서 쓴 도구 · 콘텐츠 © @Marin78826",
+  "crumb.guides": "가이드",
+  "crumb.here": "SMED",
+  "kicker": "방법론 가이드 07 · 흐름",
+  "h1": "SMED: 교체 시간을 48분에서 9분으로",
+  "lede": "교체 시간은 설비의 성질로 여겨집니다. 대개는 설비 주변의 일을 조직하는 방식의 성질이고, 그래서 비디오카메라와 스톱워치를 든 팀이 대개 아무것도 사지 않고 절반으로 줄일 수 있습니다.",
+  "meta.time": "약 11분",
+  "meta.level": "수준: 스톱워치와 카메라를 든 팀",
+  "meta.updated": "2026년 12월 11일 갱신",
+  "toc.t": "이 페이지에서",
+  "rel.h": "관련 가이드",
+  "pager.prev": "이전 가이드",
+  "pager.next": "다음 가이드",
+  "cta.t": "회수한 분이 만드는 생산량을 보세요",
+  "cta.s": "교대조당 156분은 생산량으로만 의미가 있습니다. 새 가용시간을 UPH와 교대조 생산량으로 환산하세요.",
+  "cta.a": "UPH 계산기 열기 →",
+  "s1.h": "1. 내부, 외부, 전환",
+  "s1.p1": "셋업 작업은 두 종류입니다. <b>내부</b> 작업은 설비를 세워야만 할 수 있습니다. 기존 금형 제거, 새 금형 장착, 조정, 초물 시험. <b>외부</b> 작업은 설비가 도는 동안 할 수 있습니다. 금형·공구·게이지 준비, 예열, 설정표 확인. SMED의 첫 성과는 거의 항상 작업을 내부에서 외부로 옮겨서 나옵니다.",
+  "s1.f1": "교체 시간 = 내부 작업 + 정지 중에 한 외부 작업\n첫 목표: 정지 중 외부 작업 = 0\n둘째 목표: 치공구·퀵클램프·표준 설정으로 내부 작업 축소",
+  "s1.p2": "두 번째 성과는 조정을 설정으로 바꾸는 데서 나옵니다. 조정은 탐색입니다. 맞아 보일 때까지 돌립니다. 설정은 숫자입니다. 12mm에 놓습니다. 설정이 된 조정은 분을 없애고 작업자 간 변동도 없앱니다.",
+  "s2.h": "2. 열네 요소, 전과 후",
+  "s2.p1": "프레스 교체를 촬영해 요소로 나눴습니다. 팀이 각 요소를 내부·외부로 분류하고 모든 내부 요소에 두 가지를 물었습니다. 도는 동안 할 수 있는가, 조정 없이 할 수 있는가?",
+  "s2.t1.h0": "요소",
+  "s2.t1.h1": "전(분)",
+  "s2.t1.h2": "후(분)",
+  "s2.t1.h3": "후 유형",
+  "s2.t1.r0.c0": "금형 찾아 오기",
+  "s2.t1.r0.c1": "12",
+  "s2.t1.r0.c2": "2",
+  "s2.t1.r0.c3": "외부",
+  "s2.t1.r1.c0": "프레스로 운반",
+  "s2.t1.r1.c1": "5",
+  "s2.t1.r1.c2": "0",
+  "s2.t1.r1.c3": "외부, 사전 대기",
+  "s2.t1.r2.c0": "기존 금형 제거",
+  "s2.t1.r2.c1": "8",
+  "s2.t1.r2.c2": "3",
+  "s2.t1.r2.c3": "내부",
+  "s2.t1.r3.c0": "장착면 청소",
+  "s2.t1.r3.c1": "4",
+  "s2.t1.r3.c2": "1",
+  "s2.t1.r3.c3": "내부",
+  "s2.t1.r4.c0": "새 금형 위치",
+  "s2.t1.r4.c1": "6",
+  "s2.t1.r4.c2": "1",
+  "s2.t1.r4.c3": "내부, 위치결정 핀",
+  "s2.t1.r5.c0": "클램프",
+  "s2.t1.r5.c1": "5",
+  "s2.t1.r5.c2": "1",
+  "s2.t1.r5.c3": "내부, 유압",
+  "s2.t1.r6.c0": "서비스 연결",
+  "s2.t1.r6.c1": "3",
+  "s2.t1.r6.c2": "0.5",
+  "s2.t1.r6.c3": "내부, 퀵 커플링",
+  "s2.t1.r7.c0": "초물 시험",
+  "s2.t1.r7.c1": "5",
+  "s2.t1.r7.c2": "0.5",
+  "s2.t1.r7.c3": "내부, 설정표",
+  "s2.f1": "전: 12+5+8+4+6+5+3+5 = 48분\n후: 내부 3+1+1+1+0.5+0.5 = 7분\n정지 중 외부 0, 정지 전 외부 2분\n총 교체 = 9분 (−81%)",
+  "s2.p2": "투자는 필요 없었습니다. 위치결정 핀과 퀵 커플링은 공구실에서 만들었고, 금형 카트와 공구 그림자판은 프레스 손실 일주일치보다 쌌습니다. 초물 시험이 5분에서 30초로 줄어든 이유는 설정표가 탐색 절차 대신 숫자를 주었기 때문입니다.",
+  "s3.h": "3. 9분의 값어치",
+  "s3.f1": "전: 교체 4회 × 48분 = 192분, 480분의 40%\n후: 4 × 9 = 36분, 480분의 7.5%\n회수: 교대조당 156분, 가용시간의 32.5%",
+  "s3.p1": "능력 증가는 눈에 보이는 부분입니다. 덜 보이고 종종 더 큰 부분은 작은 로트가 감당 가능해진다는 것입니다. 600개 로트에서 개당 셋업은 48÷600 = 0.08분이었습니다. 9분이면 200개 로트가 9÷200 = 0.045분으로, 예전 로트 크기의 예전 셋업보다 여전히 쌉니다.",
+  "s3.t1.h0": "로트 크기",
+  "s3.t1.h1": "전 개당 셋업",
+  "s3.t1.h2": "후 개당 셋업",
+  "s3.t1.r0.c0": "600",
+  "s3.t1.r0.c1": "0.080분",
+  "s3.t1.r0.c2": "0.015분",
+  "s3.t1.r1.c0": "300",
+  "s3.t1.r1.c1": "0.160분",
+  "s3.t1.r1.c2": "0.030분",
+  "s3.t1.r2.c0": "200",
+  "s3.t1.r2.c1": "0.240분",
+  "s3.t1.r2.c2": "0.045분",
+  "s3.t1.r3.c0": "100",
+  "s3.t1.r3.c1": "0.480분",
+  "s3.t1.r3.c2": "0.090분",
+  "s3.p2": "작은 로트는 완제품·재공 재고를 줄이고 리드타임을 줄이며 라인을 더 민첩하게 만듭니다. SMED를 하는 전략적 이유는 156분이 아니라 200개를 경제적으로 돌릴 수 있는 능력입니다.",
+  "s4.h": "4. 첫 교체를 진행하는 법",
+  "s4.l1.i1": "교체 두 번을 고정 위치에서 촬영합니다. 영상을 보는 것이 무슨 일이 일어나는지에 대한 어떤 논쟁보다 설득력 있습니다.",
+  "s4.l1.i2": "시간과 함께 요소를 적고 내부·외부로 분류합니다. 15~30개 요소와 팀을 놀라게 하는 최소 세 개가 나옵니다.",
+  "s4.l1.i3": "가능한 모든 요소를 정지 밖으로 옮깁니다. 준비된 카트, 그림자판, 미리 확인한 설정표, 예열.",
+  "s4.l1.i4": "위치결정 핀·스톱·숫자 눈금으로 조정을 설정으로 바꾸고 숫자를 시트에 적습니다.",
+  "s4.l1.i5": "표준화하고 연습합니다. 새 방법을 리허설한 교체 팀은 9분에 하고, 읽기만 한 팀은 20분에 합니다.",
+  "s5.h": "5. 흔한 실수",
+  "s5.l1.i1": "작업을 분석하기 전에 퀵 체인지 시스템을 사기. 성과의 절반은 조직화이고 그것은 무료입니다.",
+  "s5.l1.i2": "정지 시간만 재고 시동 후 품질 상승 구간을 무시하기. 한 시간 동안 불량을 내는 빠른 교체는 빠른 것이 아닙니다.",
+  "s5.l1.i3": "로트 크기를 건드리지 않고 셋업만 줄이기. 성과가 능력에만 머물고 재고나 리드타임에 닿지 않습니다.",
+  "s5.l1.i4": "작업자마다 자기 방법을 유지하게 두기. 그러면 셋업 변동이 설비 변동처럼 보입니다.",
+  "s5.l1.i5": "9분에서 프로젝트를 끝났다고 선언하기. 표준을 월간 감사하지 않으면 20분으로 되돌아갑니다.",
+  "toc.1": "내부, 외부, 전환",
+  "toc.2": "열네 요소, 전과 후",
+  "toc.3": "9분의 값어치",
+  "toc.4": "첫 교체를 진행하는 법",
+  "toc.5": "흔한 실수",
+  "faq.h": "현장에서 자주 나오는 질문",
+  "faq.q1": "무엇을 교체로 세나요?",
+  "faq.a1": "이전 제품의 마지막 양품부터 다음 제품의 첫 양품까지이고 시험과 조정을 포함합니다. “설비가 돌기 시작할 때”에서 세기를 멈추면 쉬운 절반만 재는 것입니다.",
+  "faq.q2": "교체는 얼마나 빨라질 수 있나요?",
+  "faq.a2": "첫 워크숍에서 절반으로 줄이는 것은 흔하고, 프레스·성형기는 퀵클램프·사전 준비 금형·표준 설정으로 80~90% 감소도 가능합니다. 한계는 대개 기계 작업이 아니라 초물 검증입니다.",
+  "faq.q3": "동시에 로트 크기를 줄여야 하나요?",
+  "faq.a3": "동시에 할 필요는 없지만 곧 이어서 해야 합니다. 로트 크기 변경 없는 셋업 감축은 성과를 능력에 남깁니다. 재고와 리드타임 성과는 줄어든 셋업이 경제적으로 만든 작은 로트를 필요로 합니다.",
+  "rel.1": "<a href=\"/guides/heijunka.html\">헤이준카와 평준화</a> — 물량이 아니라 조합을 고르게",
+  "rel.2": "<a href=\"/guides/kanban-pull.html\">칸반과 풀 시스템</a> — 재공품에 상한을 두기",
+  "rel.3": "<a href=\"/guides/line-balancing.html\">라인 밸런싱과 병목</a> — 작업이 공정 사이에 어떻게 나뉘는지",
+  "pager.prev.t": "가치흐름지도",
+  "pager.next.t": "칸반과 풀 시스템"
+}
+</script>
+</body>
+</html>

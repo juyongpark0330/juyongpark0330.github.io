@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="light"
+      data-title-en="Gauge R&amp;R: is the measurement good enough to judge? — IE Field Kit"
+      data-title-kr="게이지 R&amp;R: 이 측정으로 판정해도 되는가 — IE Field Kit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gauge R&amp;R: is the measurement good enough to judge? — IE Field Kit</title>
+<meta name="description" content="Measurement system analysis in practice: repeatability and reproducibility, the 10×3×3 study, %GRR against tolerance and process variation, the number of distinct categories, and what to fix when the gauge fails." data-desc-kr="실무 측정시스템분석: 반복성과 재현성, 10×3×3 연구, 공차와 공정 변동에 대한 %GRR, 구별 가능한 범주 수, 게이지가 부적합할 때 고칠 것.">
+<meta name="theme-color" content="#0b1626">
+<meta name="google-adsense-account" content="ca-pub-4320194362581074">
+<link rel="canonical" href="https://juyongpark0330.github.io/guides/msa-gauge-rr.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M9 23V9h3v14H9zm6 0V9h3l5 8V9h3v14h-3l-5-8v8h-3z' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IE Field Kit">
+<meta property="og:title" content="Gauge R&amp;R: is the measurement good enough to judge?">
+<meta property="og:description" content="Measurement system analysis in practice: repeatability and reproducibility, the 10×3×3 study, %GRR against tolerance and process variation, the number of distinct categories, and what to fix when the gauge fails.">
+<meta property="og:url" content="https://juyongpark0330.github.io/guides/msa-gauge-rr.html">
+<meta name="twitter:card" content="summary">
+<script>
+try{
+  var st=localStorage.getItem('iekit.theme.v1');
+  if(st==='dark'||(!st&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){
+    document.documentElement.dataset.theme='dark';
+  }
+}catch(e){}
+</script>
+<link rel="stylesheet" href="/assets/doc.css">
+<script src="/assets/doc.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4320194362581074" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Gauge R&R: is the measurement good enough to judge?",
+ "description": "Measurement system analysis in practice: repeatability and reproducibility, the 10×3×3 study, %GRR against tolerance and process variation, the number of distinct categories, and what to fix when the gauge fails.",
+ "url": "https://juyongpark0330.github.io/guides/msa-gauge-rr.html",
+ "inLanguage": [
+  "en",
+  "ko"
+ ],
+ "datePublished": "2026-12-11",
+ "dateModified": "2026-12-11",
+ "author": {
+  "@type": "Person",
+  "name": "@Marin78826",
+  "url": "https://www.youtube.com/@Marin78826"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "IE Field Kit",
+  "url": "https://juyongpark0330.github.io/"
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "IE Field Kit",
+  "url": "https://juyongpark0330.github.io/"
+ },
+ "about": [
+  "Measurement system analysis",
+  "Gauge R&R",
+  "Repeatability"
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Can I skip MSA if the gauge is calibrated?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Calibration confirms the gauge reads a known standard correctly; it says nothing about how operators use it on real parts, which is what reproducibility measures. A calibrated gauge with a poor fixture can still fail."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What if %GRR of tolerance passes but variation fails?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Then the gauge can decide shipment but not detect improvement. That is a legitimate state; write it down, and for improvement projects use a tighter measurement or average several readings to reduce noise."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many parts and trials are enough?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The standard design is 10 parts × 3 operators × 3 trials. Fewer parts inflate the uncertainty of the part-variation estimate, which makes every ratio unstable. More trials help repeatability but not reproducibility."
+   }
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "IE Field Kit",
+   "item": "https://juyongpark0330.github.io/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Guides",
+   "item": "https://juyongpark0330.github.io/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Gauge R&R: is the measurement good enough to judge?",
+   "item": "https://juyongpark0330.github.io/guides/msa-gauge-rr.html"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true">IE</span>
+      <span>
+        <span class="bname">IE Field Kit</span>
+        <span class="btag" data-i18n="brand.tag">Shop-floor calculators for industrial engineers</span>
+      </span>
+    </a>
+    <div class="tools">
+      <a class="ghost" href="/" data-i18n="nav.calc">Calculators</a>
+      <a class="ghost" href="/guides/" data-i18n="nav.guides" aria-current="page">Guides</a>
+      <a class="ghost" href="/games/" data-i18n="nav.games">Games</a>
+      <div class="seg" role="group" aria-label="Language" data-i18n-aria="lang.label">
+        <button class="langbtn on" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="langbtn" type="button" data-lang="kr" aria-pressed="false">한국어</button>
+      </div>
+      <button class="iconbtn" type="button" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article class="doc">
+<p class="crumb"><a href="/guides/" data-i18n="crumb.guides">Guides</a><span aria-hidden="true">/</span><span data-i18n="crumb.here">Gauge R&R</span></p>
+<span class="kicker" data-i18n="kicker">Method guide 18 · Quality statistics</span>
+<h1 data-i18n="h1">Gauge R&R: is the measurement good enough to judge?</h1>
+<p class="lede" data-i18n="lede">Every capability index, every control chart and every accept/reject decision rests on a measurement. Gauge R&R asks how much of the variation you see is the part and how much is the act of measuring it.</p>
+<p class="meta-line">
+  <span data-i18n="meta.time">About 10 minutes to read</span>
+  <span data-i18n="meta.level">Level: basic statistics helps</span>
+  <span data-i18n="meta.updated">Updated 11 December 2026</span>
+</p>
+<div class="toc"><p class="tt" data-i18n="toc.t">On this page</p><ol>
+<li><a href="#what" data-i18n="toc.1">What the study separates</a></li><li><a href="#design" data-i18n="toc.2">Running the study</a></li><li><a href="#example" data-i18n="toc.3">A worked example</a></li><li><a href="#mistakes" data-i18n="toc.4">Common mistakes</a></li></ol></div>
+<h2 id="what" data-i18n="s1.h">1. What the study separates</h2>
+<p data-i18n="s1.p1">The variation you observe on a gauge is the part-to-part variation plus the measurement system's own variation. If the second is large, you will reject good parts, pass bad ones, and compute a capability index that describes your gauge rather than your process.</p>
+<p data-i18n="s1.p2">The measurement variation splits in two. <b>Repeatability</b> is one operator measuring the same part twice with the same gauge — the equipment and method. <b>Reproducibility</b> is different operators measuring the same part — the appraiser effect, including how they hold the part, read the display and interpret the procedure. A gauge can repeat perfectly and still reproduce badly.</p>
+<div class="formula"><p data-i18n="s1.f1">GRR = √(EV² + AV²)
+TV  = √(GRR² + PV²)
+%GRR (of variation) = GRR ÷ TV × 100
+%GRR (of tolerance) = 6 × GRR ÷ (USL − LSL) × 100
+ndc = 1.41 × (PV ÷ GRR)</p><span class="sub" data-i18n="s1.f2">EV = repeatability, AV = reproducibility, PV = part variation, TV = total. All in the same unit as the measurement.</span></div>
+<h2 id="design" data-i18n="s2.h">2. Running the study</h2>
+<ol><li data-i18n="s2.l1.i1">Choose 10 parts that span the process range, not 10 parts from one batch. If every part is nearly identical, PV collapses and %GRR looks terrible for the wrong reason.</li><li data-i18n="s2.l1.i2">Use three operators who normally do the measurement, not the metrology engineer.</li><li data-i18n="s2.l1.i3">Each operator measures all 10 parts three times, in random order, without seeing previous readings. Randomise the part order separately for each operator.</li><li data-i18n="s2.l1.i4">Keep the method identical: same fixture, same clamping point, same warm-up. The study measures the system you have, so do not improve it halfway through.</li><li data-i18n="s2.l1.i5">Calculate EV and AV, then report %GRR against both tolerance and process variation. They answer different questions and can disagree.</li></ol>
+<div class="callout"><p class="ch" data-i18n="s2.ch1">Two denominators, two decisions</p><p data-i18n="s2.cp1">Tolerance-based %GRR decides whether the gauge can sort product against the specification. Variation-based %GRR decides whether the gauge can see process change. A gauge can be adequate for shipping and useless for improvement.</p></div>
+<h2 id="example" data-i18n="s3.h">3. A worked example</h2>
+<p data-i18n="s3.p1">A 50 mm bore is measured with a bore gauge. Ten parts, three operators, three trials. The study gives a repeatability standard deviation of 0.030 mm, a reproducibility of 0.020 mm, and a part-to-part standard deviation of 0.150 mm. The drawing tolerance is 1.00 mm.</p>
+<div class="formula"><p data-i18n="s3.f1">GRR = √(0.030² + 0.020²) = √0.0013 = 0.0361 mm
+TV  = √(0.0361² + 0.150²) = √0.0238 = 0.1543 mm
+%GRR of variation = 0.0361 ÷ 0.1543 = 23.4%
+%GRR of tolerance  = 6 × 0.0361 ÷ 1.00 = 21.7%
+ndc = 1.41 × (0.150 ÷ 0.0361) = 5.9 → 5 categories</p></div>
+<div class="tablewrap"><table><thead><tr><th data-i18n="s3.t1.h0">%GRR</th><th data-i18n="s3.t1.h1">Usual interpretation</th><th data-i18n="s3.t1.h2">Use</th></tr></thead><tbody><tr><td class="num" data-i18n="s3.t1.r0.c0">Under 10%</td><td data-i18n="s3.t1.r0.c1">Acceptable</td><td data-i18n="s3.t1.r0.c2">Suitable for product decisions and process improvement</td></tr><tr><td class="num" data-i18n="s3.t1.r1.c0">10–30%</td><td data-i18n="s3.t1.r1.c1">Conditional, depending on the cost of error</td><td data-i18n="s3.t1.r1.c2">May be used for sorting with a wider guard band; weak for improvement</td></tr><tr><td class="num" data-i18n="s3.t1.r2.c0">Over 30%</td><td data-i18n="s3.t1.r2.c1">Unacceptable</td><td data-i18n="s3.t1.r2.c2">Fix the system before using the data for decisions</td></tr></tbody></table></div>
+<p data-i18n="s3.p2">This gauge is in the conditional band: 21.7% of the tolerance and 23.4% of the variation. For shipping, it can be used if the guard band is widened — treat a part within roughly 0.03 mm of the limit as undecided and re-measure by a better method. For improvement work it is marginal: five distinct categories is the minimum most practitioners accept, and it means a process shift smaller than about a fifth of the part variation will be invisible.</p>
+<p data-i18n="s3.p3">Where the 0.036 mm comes from matters for the fix. Repeatability 0.030 is the larger part, so look first at the fixture and the gauge resolution: a gauge reading to 0.01 mm on a 1.00 mm tolerance is coarse. Reproducibility 0.020 usually responds to a written method and a short calibration of technique between operators.</p>
+<h2 id="mistakes" data-i18n="s4.h">4. Common mistakes</h2>
+<ul><li data-i18n="s4.l1.i1">Selecting parts that are all close to nominal. The study then measures almost no part variation and reports a frightening %GRR that says nothing about fitness for use.</li><li data-i18n="s4.l1.i2">Letting operators see previous readings or measure the same part consecutively by memory. That measures memory, not repeatability.</li><li data-i18n="s4.l1.i3">Using a gauge with resolution coarser than a tenth of the tolerance. No amount of training fixes resolution.</li><li data-i18n="s4.l1.i4">Reporting only %GRR of tolerance. For process improvement the variation denominator is the one that decides.</li><li data-i18n="s4.l1.i5">Doing the study once and filing it. Re-run when the gauge, fixture, method or operators change, and after any repair.</li></ul>
+<h2 id="faq" data-i18n="faq.h">Questions that come up on the floor</h2>
+<h3 data-i18n="faq.q1">Can I skip MSA if the gauge is calibrated?</h3>
+<p data-i18n="faq.a1">No. Calibration confirms the gauge reads a known standard correctly; it says nothing about how operators use it on real parts, which is what reproducibility measures. A calibrated gauge with a poor fixture can still fail.</p>
+<h3 data-i18n="faq.q2">What if %GRR of tolerance passes but variation fails?</h3>
+<p data-i18n="faq.a2">Then the gauge can decide shipment but not detect improvement. That is a legitimate state; write it down, and for improvement projects use a tighter measurement or average several readings to reduce noise.</p>
+<h3 data-i18n="faq.q3">How many parts and trials are enough?</h3>
+<p data-i18n="faq.a3">The standard design is 10 parts × 3 operators × 3 trials. Fewer parts inflate the uncertainty of the part-variation estimate, which makes every ratio unstable. More trials help repeatability but not reproducibility.</p>
+<h2 id="related" data-i18n="rel.h">Related guides</h2>
+<ul class="rel"><li data-i18n="rel.1"><a href="/guides/cpk-ppk.html">Cp, Cpk, Pp and Ppk</a> — capability measured two different ways</li><li data-i18n="rel.2"><a href="/guides/spc-control-charts.html">SPC: control charts</a> — separating signal from noise</li><li data-i18n="rel.3"><a href="/guides/dmaic.html">DMAIC</a> — a project structure that survives review</li></ul>
+<div class="cta"><div><p class="ct" data-i18n="cta.t">Check what the measurement noise is costing</p><p class="cs" data-i18n="cta.s">If quality loss looks random, the gauge may be part of it. Compare the quality factor with your measured reject rate.</p></div><a href="/#oee" data-i18n="cta.a">Open the OEE calculator →</a></div>
+<nav class="pager" aria-label="Guides">
+<a href="/guides/cpk-ppk.html"><span class="pl" data-i18n="pager.prev">Previous</span><span class="pt" data-i18n="pager.prev.t">Cp, Cpk, Pp and Ppk</span></a>
+<a href="/guides/fmea.html"><span class="pl" data-i18n="pager.next">Next</span><span class="pt" data-i18n="pager.next.t">FMEA and risk priority</span></a>
+</nav>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <div class="bname">IE Field Kit</div>
+      <p data-i18n="foot.note">No account, no tracking. Every calculation runs in your browser and saved results stay on your device.</p>
+    </div>
+    <nav class="foot-links" aria-label="Site information">
+      <a href="/" data-i18n="nav.calc">Calculators</a>
+      <a href="/guides/" data-i18n="foot.guides">Guides</a>
+      <a href="/about.html" data-i18n="foot.about">About</a>
+      <a href="/privacy.html" data-i18n="foot.privacy">Privacy Policy</a>
+      <a href="/contact.html" data-i18n="foot.contact">Contact</a>
+      <a href="/games/" data-i18n="foot.games">Games</a>
+      <a href="/chajazak/" data-i18n="foot.chajazak">Chajazak app</a>
+      <a href="https://www.youtube.com/@Marin78826" target="_blank" rel="noopener">YouTube · @Marin78826</a>
+    </nav>
+    <p class="copy" data-i18n="foot.rights">© 2026 IE Field Kit · Built by an industrial engineer · Content and videos © @Marin78826</p>
+  </div>
+</footer>
+
+<script type="application/json" id="i18n-kr">
+{
+  "brand.tag": "산업공학 엔지니어를 위한 현장 계산기",
+  "nav.calc": "계산기",
+  "nav.guides": "가이드",
+  "nav.games": "게임",
+  "lang.label": "언어",
+  "foot.note": "회원가입도 추적도 없습니다. 계산은 브라우저 안에서만 이루어지고 저장한 결과는 이 기기에 남습니다.",
+  "foot.guides": "가이드",
+  "foot.about": "소개",
+  "foot.privacy": "개인정보 처리방침",
+  "foot.contact": "문의",
+  "foot.games": "게임",
+  "foot.chajazak": "차자작 앱",
+  "foot.rights": "© 2026 IE Field Kit · 현장에서 쓴 도구 · 콘텐츠 © @Marin78826",
+  "crumb.guides": "가이드",
+  "crumb.here": "게이지 R&R",
+  "kicker": "방법론 가이드 18 · 품질 통계",
+  "h1": "게이지 R&R: 이 측정으로 판정해도 되는가",
+  "lede": "모든 공정능력 지수, 모든 관리도, 모든 합격·불합격 판정은 측정 위에 서 있습니다. 게이지 R&R은 지금 보이는 변동 중 얼마가 제품의 것이고 얼마가 재는 행위의 것인지 묻습니다.",
+  "meta.time": "약 10분",
+  "meta.level": "수준: 기초 통계를 알면 좋음",
+  "meta.updated": "2026년 12월 11일 갱신",
+  "toc.t": "이 페이지에서",
+  "rel.h": "관련 가이드",
+  "pager.prev": "이전 가이드",
+  "pager.next": "다음 가이드",
+  "cta.t": "측정 잡음이 만드는 비용을 확인하세요",
+  "cta.s": "품질 로스가 무작위로 보인다면 게이지도 그 일부일 수 있습니다. 품질 요인과 실제 불량률을 비교해 보세요.",
+  "cta.a": "OEE 계산기 열기 →",
+  "s1.h": "1. 이 연구가 가르는 것",
+  "s1.p1": "게이지에서 관찰되는 변동은 제품 간 변동에 측정시스템 자체의 변동을 더한 것입니다. 두 번째가 크면 좋은 제품을 불합격시키고 나쁜 제품을 통과시키며, 공정이 아니라 게이지를 설명하는 공정능력 지수를 계산하게 됩니다.",
+  "s1.p2": "측정 변동은 둘로 나뉩니다. <b>반복성</b>은 한 작업자가 같은 부품을 같은 게이지로 두 번 재는 것으로 설비와 방법의 변동입니다. <b>재현성</b>은 다른 작업자가 같은 부품을 재는 것으로, 부품을 잡는 법, 눈금을 읽는 법, 절차를 해석하는 법이 포함된 측정자 효과입니다. 게이지는 완벽히 반복하면서도 재현성은 나쁠 수 있습니다.",
+  "s1.f1": "GRR = √(EV² + AV²)\nTV  = √(GRR² + PV²)\n%GRR(변동 기준) = GRR ÷ TV × 100\n%GRR(공차 기준) = 6 × GRR ÷ (USL − LSL) × 100\nndc = 1.41 × (PV ÷ GRR)",
+  "s1.f2": "EV = repeatability, AV = reproducibility, PV = part variation, TV = total. All in the same unit as the measurement.",
+  "s2.h": "2. 연구 진행",
+  "s2.l1.i1": "공정 범위를 넓게 덮는 10개를 고릅니다. 한 배치에서 10개를 뽑지 마세요. 모두 거의 같으면 PV가 무너져 엉뚱한 이유로 %GRR이 나빠 보입니다.",
+  "s2.l1.i2": "평소 그 측정을 하는 작업자 세 명을 씁니다. 계측 담당자가 아닙니다.",
+  "s2.l1.i3": "각 작업자가 10개를 세 번, 무작위 순서로, 이전 값을 보지 않고 잽니다. 작업자마다 부품 순서를 따로 무작위화하세요.",
+  "s2.l1.i4": "방법을 동일하게 유지합니다. 같은 치공구, 같은 고정점, 같은 예열. 연구는 현재 시스템을 재는 것이므로 중간에 개선하지 마세요.",
+  "s2.l1.i5": "EV와 AV를 계산하고 공차와 공정 변동 양쪽에 대한 %GRR을 보고합니다. 서로 다른 질문에 답하며 어긋날 수 있습니다.",
+  "s2.ch1": "분모 둘, 결정 둘",
+  "s2.cp1": "공차 기준 %GRR은 게이지가 규격 대비 제품을 선별할 수 있는지를 결정합니다. 변동 기준 %GRR은 게이지가 공정 변화를 볼 수 있는지를 결정합니다. 출하 판정에는 충분하지만 개선에는 쓸모없는 게이지가 있을 수 있습니다.",
+  "s3.h": "3. 계산 예시",
+  "s3.p1": "50mm 보어를 보어 게이지로 잽니다. 부품 10개, 작업자 3명, 3회 반복. 연구 결과 반복성 표준편차 0.030mm, 재현성 0.020mm, 부품 간 표준편차 0.150mm입니다. 도면 공차는 1.00mm입니다.",
+  "s3.f1": "GRR = √(0.030² + 0.020²) = √0.0013 = 0.0361mm\nTV  = √(0.0361² + 0.150²) = √0.0238 = 0.1543mm\n변동 기준 %GRR = 0.0361 ÷ 0.1543 = 23.4%\n공차 기준 %GRR  = 6 × 0.0361 ÷ 1.00 = 21.7%\nndc = 1.41 × (0.150 ÷ 0.0361) = 5.9 → 5개 범주",
+  "s3.t1.h0": "%GRR",
+  "s3.t1.h1": "일반적 해석",
+  "s3.t1.h2": "용도",
+  "s3.t1.r0.c0": "10% 미만",
+  "s3.t1.r0.c1": "수용 가능",
+  "s3.t1.r0.c2": "제품 판정과 공정 개선 모두 가능",
+  "s3.t1.r1.c0": "10~30%",
+  "s3.t1.r1.c1": "오류 비용에 따라 조건부",
+  "s3.t1.r1.c2": "가드밴드를 넓히면 선별 가능, 개선에는 약함",
+  "s3.t1.r2.c0": "30% 초과",
+  "s3.t1.r2.c1": "수용 불가",
+  "s3.t1.r2.c2": "결정에 쓰기 전에 시스템을 고칠 것",
+  "s3.p2": "이 게이지는 조건부 구간입니다. 공차의 21.7%, 변동의 23.4%입니다. 출하 판정에는 가드밴드를 넓히면 쓸 수 있습니다. 한계에서 약 0.03mm 안쪽은 판정 보류로 두고 더 나은 방법으로 다시 재는 것입니다. 개선 작업에는 한계선입니다. 구별 가능한 범주 다섯 개는 많은 실무자가 받아들이는 최소값이며, 부품 변동의 약 5분의 1보다 작은 공정 이동은 보이지 않는다는 뜻입니다.",
+  "s3.p3": "0.036mm가 어디서 오는지가 대책을 정합니다. 반복성 0.030이 더 큰 부분이므로 치공구와 게이지 분해능을 먼저 봅니다. 1.00mm 공차에 0.01mm 단위로 읽는 게이지는 거칩니다. 재현성 0.020은 대개 문서화된 방법과 작업자 간 짧은 기법 교육으로 좋아집니다.",
+  "s4.h": "4. 흔한 실수",
+  "s4.l1.i1": "모두 공칭값 근처인 부품을 고르기. 제품 변동이 거의 없어 쓸모와 무관한 무서운 %GRR이 나옵니다.",
+  "s4.l1.i2": "작업자가 이전 값을 보거나 기억으로 같은 부품을 연달아 재게 하기. 그것은 기억을 재는 것입니다.",
+  "s4.l1.i3": "공차의 10분의 1보다 거친 분해능의 게이지를 쓰기. 교육으로 분해능은 고쳐지지 않습니다.",
+  "s4.l1.i4": "공차 기준 %GRR만 보고하기. 공정 개선에는 변동 기준이 결정합니다.",
+  "s4.l1.i5": "연구를 한 번 하고 보관하기. 게이지·치공구·방법·작업자가 바뀌거나 수리 후에는 다시 하세요.",
+  "toc.1": "이 연구가 가르는 것",
+  "toc.2": "연구 진행",
+  "toc.3": "계산 예시",
+  "toc.4": "흔한 실수",
+  "faq.h": "현장에서 자주 나오는 질문",
+  "faq.q1": "게이지가 교정되어 있으면 MSA를 건너뛰어도 되나요?",
+  "faq.a1": "아니요. 교정은 게이지가 알려진 표준을 바르게 읽는지 확인할 뿐이고, 작업자가 실제 부품에 그것을 어떻게 쓰는지는 말해 주지 않습니다. 재현성이 재는 것이 바로 그 부분입니다. 치공구가 나쁜 교정된 게이지도 부적합할 수 있습니다.",
+  "faq.q2": "공차 기준은 통과하는데 변동 기준은 실패하면?",
+  "faq.a2": "그 게이지는 출하 판정은 할 수 있지만 개선을 감지하지는 못합니다. 정당한 상태이니 기록해 두고, 개선 프로젝트에서는 더 정밀한 측정을 쓰거나 여러 번 재서 평균해 잡음을 줄이세요.",
+  "faq.q3": "부품과 반복은 몇 개면 충분한가요?",
+  "faq.a3": "표준 설계는 10개×3명×3회입니다. 부품 수가 적으면 제품 변동 추정의 불확실성이 커져 모든 비율이 불안정해집니다. 반복을 늘리면 반복성에는 도움이 되지만 재현성에는 크게 도움이 되지 않습니다.",
+  "rel.1": "<a href=\"/guides/cpk-ppk.html\">Cp·Cpk·Pp·Ppk</a> — 두 가지 방식으로 재는 공정능력",
+  "rel.2": "<a href=\"/guides/spc-control-charts.html\">SPC: 관리도</a> — 신호와 잡음을 가르는 일",
+  "rel.3": "<a href=\"/guides/dmaic.html\">DMAIC</a> — 검토를 견디는 프로젝트 구조",
+  "pager.prev.t": "Cp·Cpk·Pp·Ppk",
+  "pager.next.t": "FMEA와 리스크 우선순위"
+}
+</script>
+</body>
+</html>

@@ -189,3 +189,9 @@ footer.foot{margin-top:44px;border-top:1px solid var(--line);background:var(--pa
   header.top .tools,footer.foot .foot-links,.toc,.cta,.pager{display:none}
   body{background:#fff}
 }
+
+/* ---------- Korean line breaking ---------- */
+/* CJK text breaks at any character by default; keep words whole in prose. */
+.doc h1,.doc h2,.doc h3,.doc p,.doc li,.doc td,.doc th,
+.gcard h3,.gcard p,.toc a{word-break:keep-all}
+.doc,.gcard{overflow-wrap:break-word}

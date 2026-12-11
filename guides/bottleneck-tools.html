@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="light"
+      data-title-en="Five tools for finding the real bottleneck — IE Field Kit"
+      data-title-kr="진짜 병목을 찾는 다섯 가지 도구 — IE Field Kit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five tools for finding the real bottleneck — IE Field Kit</title>
+<meta name="description" content="Five practical ways to locate a production bottleneck: capacity and load tables, queue and WIP with Little's law, utilisation versus variability, measured losses, and work sampling. With a worked four-station example." data-desc-kr="생산 병목을 찾는 실무 진단 다섯 가지: 능력·부하표, 대기와 재공품(리틀의 법칙), 가동률과 변동성, 측정된 로스, 작업 샘플링. 공정 네 개 계산 예시 포함.">
+<meta name="theme-color" content="#0b1626">
+<meta name="google-adsense-account" content="ca-pub-4320194362581074">
+<link rel="canonical" href="https://juyongpark0330.github.io/guides/bottleneck-tools.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M9 23V9h3v14H9zm6 0V9h3l5 8V9h3v14h-3l-5-8v8h-3z' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IE Field Kit">
+<meta property="og:title" content="Five tools for finding the real bottleneck">
+<meta property="og:description" content="Five practical ways to locate a production bottleneck: capacity and load tables, queue and WIP with Little's law, utilisation versus variability, measured losses, and work sampling. With a worked four-station example.">
+<meta property="og:url" content="https://juyongpark0330.github.io/guides/bottleneck-tools.html">
+<meta name="twitter:card" content="summary">
+<script>
+try{
+  var st=localStorage.getItem('iekit.theme.v1');
+  if(st==='dark'||(!st&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){
+    document.documentElement.dataset.theme='dark';
+  }
+}catch(e){}
+</script>
+<link rel="stylesheet" href="/assets/doc.css">
+<script src="/assets/doc.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4320194362581074" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Five tools for finding the real bottleneck",
+ "description": "Five practical ways to locate a production bottleneck: capacity and load tables, queue and WIP with Little's law, utilisation versus variability, measured losses, and work sampling. With a worked four-station example.",
+ "url": "https://juyongpark0330.github.io/guides/bottleneck-tools.html",
+ "inLanguage": [
+  "en",
+  "ko"
+ ],
+ "datePublished": "2026-12-11",
+ "dateModified": "2026-12-11",
+ "author": {
+  "@type": "Person",
+  "name": "@Marin78826",
+  "url": "https://www.youtube.com/@Marin78826"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "IE Field Kit",
+  "url": "https://juyongpark0330.github.io/"
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "IE Field Kit",
+  "url": "https://juyongpark0330.github.io/"
+ },
+ "about": [
+  "Bottleneck analysis",
+  "Production capacity",
+  "Little's law"
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Can a line have more than one bottleneck?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Two stations can be within a few percent of each other, and then the bottleneck alternates with the product mix or with which one stops first. When that happens, treat the pair as one constraint and balance them together; improving only one just moves the limit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How long should a bottleneck diagnosis take?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A first answer from the capacity table takes an hour with existing data. Queue counts and work sampling take a shift each. Spending a week before moving any work is normally cheaper than moving the wrong work for a month."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "We already know our bottleneck. Why measure?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Because the label is often inherited and the line has changed since it was earned. Measuring also gives you the baseline and the convention, without which the improvement cannot be proved afterwards."
+   }
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "IE Field Kit",
+   "item": "https://juyongpark0330.github.io/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Guides",
+   "item": "https://juyongpark0330.github.io/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Five tools for finding the real bottleneck",
+   "item": "https://juyongpark0330.github.io/guides/bottleneck-tools.html"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true">IE</span>
+      <span>
+        <span class="bname">IE Field Kit</span>
+        <span class="btag" data-i18n="brand.tag">Shop-floor calculators for industrial engineers</span>
+      </span>
+    </a>
+    <div class="tools">
+      <a class="ghost" href="/" data-i18n="nav.calc">Calculators</a>
+      <a class="ghost" href="/guides/" data-i18n="nav.guides" aria-current="page">Guides</a>
+      <a class="ghost" href="/games/" data-i18n="nav.games">Games</a>
+      <div class="seg" role="group" aria-label="Language" data-i18n-aria="lang.label">
+        <button class="langbtn on" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="langbtn" type="button" data-lang="kr" aria-pressed="false">한국어</button>
+      </div>
+      <button class="iconbtn" type="button" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article class="doc">
+<p class="crumb"><a href="/guides/" data-i18n="crumb.guides">Guides</a><span aria-hidden="true">/</span><span data-i18n="crumb.here">Bottleneck</span></p>
+<span class="kicker" data-i18n="kicker">Method guide 05 · Line capacity</span>
+<h1 data-i18n="h1">Five tools for finding the real bottleneck</h1>
+<p class="lede" data-i18n="lede">Almost every line has a station everyone calls the bottleneck, and it is often not the one holding output back. These five diagnostics cost a shift of observation between them and disagree in ways that tell you where to look.</p>
+<p class="meta-line">
+  <span data-i18n="meta.time">About 11 minutes to read</span>
+  <span data-i18n="meta.level">Level: works with a calculator</span>
+  <span data-i18n="meta.updated">Updated 11 December 2026</span>
+</p>
+<div class="toc"><p class="tt" data-i18n="toc.t">On this page</p><ol>
+<li><a href="#what" data-i18n="toc.1">What a bottleneck is, exactly</a></li><li><a href="#tools" data-i18n="toc.2">The five diagnostics</a></li><li><a href="#example" data-i18n="toc.3">A worked example: four stations</a></li><li><a href="#act" data-i18n="toc.4">What to do once you know</a></li><li><a href="#mistakes" data-i18n="toc.5">Common mistakes</a></li></ol></div>
+<h2 id="what" data-i18n="s1.h">1. What a bottleneck is, exactly</h2>
+<p data-i18n="s1.p1">A bottleneck is the resource whose capacity is smallest relative to the work it is asked to do. Capacity is not a property of the machine alone; it is available time divided by the time one unit takes there, including every stop the resource really suffers. Change the demand, the shift pattern or the product mix and the bottleneck can move to a different station without anything on the floor changing.</p>
+<div class="formula"><p data-i18n="s1.f1">Capacity   = available time ÷ effective cycle time at the resource
+Utilisation = demand × cycle time ÷ available time
+Implied utilisation > 1  →  the plan cannot be met here</p><span class="sub" data-i18n="s1.f2">Effective cycle includes setup spread over the lot, minor stops and speed loss — not the nameplate cycle.</span></div>
+<p data-i18n="s1.p2">That definition gives three different candidates that people blur together: the <b>capacity</b> bottleneck (lowest capacity), the <b>scheduling</b> bottleneck (the resource with the longest queue today), and the <b>variability</b> bottleneck (a resource that is fast on average but starves and blocks because of how work arrives). The tools below find each of them.</p>
+<h2 id="tools" data-i18n="s2.h">2. The five diagnostics</h2>
+<h3 data-i18n="s2.h31">Tool 1 — Capacity and load table</h3>
+<p data-i18n="s2.p1">For every station, write available time, effective cycle and the quantity demanded in the same window. Divide. The station with the highest implied utilisation is the capacity bottleneck. Two cautions: use the same time window everywhere, and include the setup that belongs to the mix you actually run.</p>
+<h3 data-i18n="s2.h32">Tool 2 — Queue and WIP at each station</h3>
+<p data-i18n="s2.p2">Walk the line four times in a shift and count the units waiting before each station. The station with the persistent queue is where work arrives faster than it leaves. Little's law converts a count into time without a stopwatch.</p>
+<div class="formula"><p data-i18n="s2.f1">Flow time = WIP ÷ throughput
+
+Example: 120 units waiting, 450 units per 450 min
+→ throughput 1 unit/min → flow time 120 min</p><span class="sub" data-i18n="s2.f2">Count units, not pallets. Write down what you counted as well as the number.</span></div>
+<h3 data-i18n="s2.h33">Tool 3 — Utilisation against variability</h3>
+<p data-i18n="s2.p3">Queueing theory says waiting explodes as utilisation approaches 100%, and the explosion is faster when arrival and processing times vary. The VUT approximation makes the scale visible: wait ≈ (ρ ÷ (1 − ρ)) × ((CVa² + CVs²) ÷ 2) × cycle time. At ρ = 0.80 the factor is 4; at 0.92 it is 11. That is why a station at 92% with variable work behaves like a bottleneck even when its capacity looks adequate.</p>
+<div class="callout warn"><p class="ch" data-i18n="s2.ch1">Approximation, not a promise</p><p data-i18n="s2.cp1">The VUT formula assumes a single queue and stable variability. Use it to compare two stations and to show why 95% utilisation is a choice with a cost, not to promise a specific wait.</p></div>
+<h3 data-i18n="s2.h34">Tool 4 — Measured losses at each station</h3>
+<p data-i18n="s2.p4">Calculate OEE at each station for three shifts with the same definitions. A station with poor availability can be the real constraint while its cycle time looks comfortable. Keep the loss split, because losing 40 minutes to changeover and 40 minutes to micro-stops call for different fixes.</p>
+<h3 data-i18n="s2.h35">Tool 5 — Work sampling</h3>
+<p data-i18n="s2.p5">Take 400 random observations across a week and classify each: working, waiting for material, waiting for instruction, searching, walking, rework. The station or the material route with the largest waiting share is where the flow is broken, and the categories tell you whether the fix is a buffer, a signal or a layout change.</p>
+<h2 id="example" data-i18n="s3.h">3. A worked example: four stations</h2>
+<p data-i18n="s3.p1">One shift of 480 minutes with a 30-minute break and meeting leaves 450 minutes, or 27,000 seconds. Demand is 450 units, so takt is 60 seconds. The line has four manual stations.</p>
+<div class="tablewrap"><table><thead><tr><th data-i18n="s3.t1.h0">Station</th><th data-i18n="s3.t1.h1">Cycle (s)</th><th data-i18n="s3.t1.h2">Capacity (units)</th><th data-i18n="s3.t1.h3">Utilisation at 450</th></tr></thead><tbody><tr><td data-i18n="s3.t1.r0.c0">A — press-fit</td><td class="num" data-i18n="s3.t1.r0.c1">42</td><td class="num" data-i18n="s3.t1.r0.c2">642</td><td class="num" data-i18n="s3.t1.r0.c3">70.0%</td></tr><tr><td data-i18n="s3.t1.r1.c0">B — sub-assembly</td><td class="num" data-i18n="s3.t1.r1.c1">55</td><td class="num" data-i18n="s3.t1.r1.c2">490</td><td class="num" data-i18n="s3.t1.r1.c3">91.7%</td></tr><tr><td data-i18n="s3.t1.r2.c0">C — inspection</td><td class="num" data-i18n="s3.t1.r2.c1">48</td><td class="num" data-i18n="s3.t1.r2.c2">562</td><td class="num" data-i18n="s3.t1.r2.c3">80.0%</td></tr><tr><td data-i18n="s3.t1.r3.c0">D — final assembly</td><td class="num" data-i18n="s3.t1.r3.c1">51</td><td class="num" data-i18n="s3.t1.r3.c2">529</td><td class="num" data-i18n="s3.t1.r3.c3">85.0%</td></tr></tbody></table></div>
+<div class="formula"><p data-i18n="s3.f1">B is the capacity bottleneck: 27,000 ÷ 55 = 490.9 units
+It can make 490 against a demand of 450 — an 8% cushion at 91.7% utilisation.
+Work content = 42 + 55 + 48 + 51 = 196 s
+Balance efficiency = 196 ÷ (4 × 55) = 89.1%
+Idle per cycle = 4 × 55 − 196 = 24 s</p></div>
+<p data-i18n="s3.p2">Now look at what the queue count says. Suppose 120 units sit in front of C and none anywhere else. That is 120 minutes of flow time at C, and C is only at 80% utilisation. Nothing is wrong with C's capacity; something upstream releases work in bursts, or C's changeovers are long and lumpy. A scheduler who moves work off B would improve nothing here.</p>
+<p data-i18n="s3.p3">The capacity fix is still worth doing: move 7 seconds of work from B to A. A becomes 49 s, B becomes 48 s, and D at 51 s becomes the new bottleneck. Capacity rises from 490 to 529 units, output up 7.8%. Note that the move had to respect precedence — you can only transfer work that does not depend on what B does before it.</p>
+<div class="tablewrap"><table><thead><tr><th data-i18n="s3.t2.h0">Diagnostic</th><th data-i18n="s3.t2.h1">Answer here</th><th data-i18n="s3.t2.h2">First action</th></tr></thead><tbody><tr><td data-i18n="s3.t2.r0.c0">Capacity and load</td><td class="num" data-i18n="s3.t2.r0.c1">B at 91.7%</td><td class="num" data-i18n="s3.t2.r0.c2">Move 7 s from B to A</td></tr><tr><td data-i18n="s3.t2.r1.c0">Queue and WIP</td><td class="num" data-i18n="s3.t2.r1.c1">C, 120 min of waiting</td><td class="num" data-i18n="s3.t2.r1.c2">Release work evenly, cut C's setup</td></tr><tr><td data-i18n="s3.t2.r2.c0">Utilisation vs variability</td><td class="num" data-i18n="s3.t2.r2.c1">B: last 8 points of utilisation cost minutes of queue</td><td class="num" data-i18n="s3.t2.r2.c2">Buffer before B, reduce arrival variation</td></tr><tr><td data-i18n="s3.t2.r3.c0">Measured losses</td><td class="num" data-i18n="s3.t2.r3.c1">C loses 35 min per shift to changeover</td><td class="num" data-i18n="s3.t2.r3.c2">SMED on C, not more capacity</td></tr><tr><td data-i18n="s3.t2.r4.c0">Work sampling</td><td class="num" data-i18n="s3.t2.r4.c1">22% of D's time waiting for parts</td><td class="num" data-i18n="s3.t2.r4.c2">Small supermarket before D</td></tr></tbody></table></div>
+<p data-i18n="s3.p4">Five tools, five different answers — and all of them defensible. That is the point. The capacity table finds the structural constraint, the queue count finds where flow is lost, the loss measurement finds where time disappears, and together they stop the team from spending a quarter improving a station that was never the problem.</p>
+<h2 id="act" data-i18n="s4.h">4. What to do once you know</h2>
+<ol><li data-i18n="s4.l1.i1">Exploit it: make sure the bottleneck never waits for material, information or a decision, and never runs on suspect parts. Protecting the constraint is usually free.</li><li data-i18n="s4.l1.i2">Subordinate everything else: release work at the bottleneck's rate, not at the fastest machine's rate. Excess WIP elsewhere does not become output.</li><li data-i18n="s4.l1.i3">Elevate it: only after the first two, buy capacity — add a shift, a parallel station, a faster tool.</li><li data-i18n="s4.l1.i4">Re-check where it moved: once the constraint is relieved, the bottleneck relocates, and the diagnosis starts again with the new number.</li></ol>
+<div class="callout"><p class="ch" data-i18n="s4.ch1">The rule that saves money</p><p data-i18n="s4.cp1">An hour gained at a non-bottleneck is an hour of idle time added to the system. Before approving any capacity or improvement spend, say which station becomes the constraint when this one is fixed.</p></div>
+<h2 id="mistakes" data-i18n="s5.h">5. Common mistakes</h2>
+<ul><li data-i18n="s5.l1.i1">Measuring capacity with the nameplate cycle. Every real resource loses time; use the demonstrated effective cycle and say which shifts you measured.</li><li data-i18n="s5.l1.i2">Averaging the demand over a year. The bottleneck in the peak week is the one the customer experiences; check the load at the busiest mix, not the annual mean.</li><li data-i18n="s5.l1.i3">Calling the longest cycle the bottleneck without checking availability. A 45-second station that stops for 90 minutes a shift can constrain more than a 55-second one that never stops.</li><li data-i18n="s5.l1.i4">Improving the bottleneck before protecting it. If the constraint still waits for material, extra speed buys nothing.</li><li data-i18n="s5.l1.i5">Treating one queue count as a trend. Count at different times; a queue that exists only after lunch is a scheduling pattern, not a capacity limit.</li></ul>
+<h2 id="faq" data-i18n="faq.h">Questions that come up on the floor</h2>
+<h3 data-i18n="faq.q1">Can a line have more than one bottleneck?</h3>
+<p data-i18n="faq.a1">Yes. Two stations can be within a few percent of each other, and then the bottleneck alternates with the product mix or with which one stops first. When that happens, treat the pair as one constraint and balance them together; improving only one just moves the limit.</p>
+<h3 data-i18n="faq.q2">How long should a bottleneck diagnosis take?</h3>
+<p data-i18n="faq.a2">A first answer from the capacity table takes an hour with existing data. Queue counts and work sampling take a shift each. Spending a week before moving any work is normally cheaper than moving the wrong work for a month.</p>
+<h3 data-i18n="faq.q3">We already know our bottleneck. Why measure?</h3>
+<p data-i18n="faq.a3">Because the label is often inherited and the line has changed since it was earned. Measuring also gives you the baseline and the convention, without which the improvement cannot be proved afterwards.</p>
+<h2 id="related" data-i18n="rel.h">Related guides</h2>
+<ul class="rel"><li data-i18n="rel.1"><a href="/guides/line-balancing.html">Line balancing and bottlenecks</a> — how the work is shared out between stations</li><li data-i18n="rel.2"><a href="/guides/oee.html">OEE and the six big losses</a> — where the planned output actually went</li><li data-i18n="rel.3"><a href="/guides/uph.html">UPH and shift planning</a> — turning a cycle time into an hour and a shift</li></ul>
+<div class="cta"><div><p class="ct" data-i18n="cta.t">Put your stations into the balance table</p><p class="cs" data-i18n="cta.s">Enter cycle times and available time to see utilisation, the bottleneck and the balance efficiency, then save the result.</p></div><a href="/#balance" data-i18n="cta.a">Open the line balancing calculator →</a></div>
+<nav class="pager" aria-label="Guides">
+<a href="/guides/vsm.html"><span class="pl" data-i18n="pager.next">Next</span><span class="pt" data-i18n="pager.next.t">Value stream mapping</span></a>
+</nav>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <div class="bname">IE Field Kit</div>
+      <p data-i18n="foot.note">No account, no tracking. Every calculation runs in your browser and saved results stay on your device.</p>
+    </div>
+    <nav class="foot-links" aria-label="Site information">
+      <a href="/" data-i18n="nav.calc">Calculators</a>
+      <a href="/guides/" data-i18n="foot.guides">Guides</a>
+      <a href="/about.html" data-i18n="foot.about">About</a>
+      <a href="/privacy.html" data-i18n="foot.privacy">Privacy Policy</a>
+      <a href="/contact.html" data-i18n="foot.contact">Contact</a>
+      <a href="/games/" data-i18n="foot.games">Games</a>
+      <a href="/chajazak/" data-i18n="foot.chajazak">Chajazak app</a>
+      <a href="https://www.youtube.com/@Marin78826" target="_blank" rel="noopener">YouTube · @Marin78826</a>
+    </nav>
+    <p class="copy" data-i18n="foot.rights">© 2026 IE Field Kit · Built by an industrial engineer · Content and videos © @Marin78826</p>
+  </div>
+</footer>
+
+<script type="application/json" id="i18n-kr">
+{
+  "brand.tag": "산업공학 엔지니어를 위한 현장 계산기",
+  "nav.calc": "계산기",
+  "nav.guides": "가이드",
+  "nav.games": "게임",
+  "lang.label": "언어",
+  "foot.note": "회원가입도 추적도 없습니다. 계산은 브라우저 안에서만 이루어지고 저장한 결과는 이 기기에 남습니다.",
+  "foot.guides": "가이드",
+  "foot.about": "소개",
+  "foot.privacy": "개인정보 처리방침",
+  "foot.contact": "문의",
+  "foot.games": "게임",
+  "foot.chajazak": "차자작 앱",
+  "foot.rights": "© 2026 IE Field Kit · 현장에서 쓴 도구 · 콘텐츠 © @Marin78826",
+  "crumb.guides": "가이드",
+  "crumb.here": "병목",
+  "kicker": "방법론 가이드 05 · 라인 능력",
+  "h1": "진짜 병목을 찾는 다섯 가지 도구",
+  "lede": "거의 모든 라인에 모두가 병목이라고 부르는 공정이 있고, 그 공정이 생산량을 붙잡고 있는 경우는 의외로 많지 않습니다. 아래 다섯 가지 진단은 합쳐서 한 교대조면 충분하고, 서로 다른 답을 내놓는 방식 자체가 어디를 봐야 하는지 알려 줍니다.",
+  "meta.time": "약 11분",
+  "meta.level": "수준: 계산기만 있으면 됨",
+  "meta.updated": "2026년 12월 11일 갱신",
+  "toc.t": "이 페이지에서",
+  "rel.h": "관련 가이드",
+  "pager.prev": "이전 가이드",
+  "pager.next": "다음 가이드",
+  "cta.t": "공정 사이클을 밸런스 표에 넣어 보세요",
+  "cta.s": "사이클타임과 가용시간을 넣으면 가동률·병목·밸런스 효율이 바로 나오고, 결과를 저장할 수 있습니다.",
+  "cta.a": "라인 밸런싱 계산기 열기 →",
+  "s1.h": "1. 병목이란 정확히 무엇인가",
+  "s1.p1": "병목은 맡은 일에 비해 능력이 가장 작은 자원입니다. 능력은 설비 자체의 성질이 아니라, 가용시간을 그 자원에서 한 개를 만드는 데 걸리는 시간(실제로 겪는 모든 정지를 포함)으로 나눈 값입니다. 수요·교대조·제품 구성이 바뀌면 현장에서 아무것도 손대지 않았는데 병목이 다른 공정으로 옮겨 갈 수 있습니다.",
+  "s1.f1": "능력   = 가용시간 ÷ 그 자원의 유효 사이클타임\n가동률 = 수요 × 사이클타임 ÷ 가용시간\n암묵 가동률 > 1  →  이 공정에서는 계획을 맞출 수 없음",
+  "s1.f2": "Effective cycle includes setup spread over the lot, minor stops and speed loss — not the nameplate cycle.",
+  "s1.p2": "이 정의에서 사람들이 자주 뒤섞는 후보 세 가지가 나옵니다. <b>능력</b> 병목(능력이 가장 작음), <b>일정</b> 병목(오늘 대기가 가장 긴 자원), <b>변동성</b> 병목(평균은 빠르지만 일이 도착하는 방식 때문에 굶거나 막히는 자원)입니다. 아래 도구들이 각각을 찾아냅니다.",
+  "s2.h": "2. 다섯 가지 진단",
+  "s2.h31": "도구 1 — 능력·부하표",
+  "s2.p1": "모든 공정에 대해 같은 기간의 가용시간, 유효 사이클, 수요 수량을 적고 나눕니다. 암묵 가동률이 가장 높은 공정이 능력 병목입니다. 주의할 점 둘: 모든 공정에 같은 기간을 쓰고, 실제로 도는 제품 구성의 셋업을 포함해야 합니다.",
+  "s2.h32": "도구 2 — 공정별 대기와 재공품",
+  "s2.p2": "한 교대조에 네 번 라인을 걸으며 각 공정 앞에 쌓인 수량을 셉니다. 대기가 지속되는 공정이 들어오는 일이 나가는 일보다 빠른 곳입니다. 리틀의 법칙을 쓰면 스톱워치 없이 개수를 시간으로 바꿀 수 있습니다.",
+  "s2.f1": "흐름시간 = 재공품 ÷ 처리율\n\n예: 120개 대기, 450분에 450개 생산\n→ 처리율 분당 1개 → 흐름시간 120분",
+  "s2.f2": "Count units, not pallets. Write down what you counted as well as the number.",
+  "s2.h33": "도구 3 — 가동률과 변동성",
+  "s2.p3": "대기행렬 이론에 따르면 가동률이 100%에 가까워질수록 대기가 폭발하고, 도착·처리 시간이 변할수록 더 빨리 폭발합니다. VUT 근사식은 그 규모를 보여 줍니다. 대기 ≈ (ρ ÷ (1−ρ)) × ((CVa²+CVs²) ÷ 2) × 사이클타임. ρ=0.80이면 계수 4, 0.92면 11입니다. 변동이 큰 작업을 하는 92% 공정이 능력은 충분해 보여도 병목처럼 행동하는 이유입니다.",
+  "s2.ch1": "근사식이지 보장이 아님",
+  "s2.cp1": "VUT 식은 대기열 하나와 일정한 변동성을 가정합니다. 두 공정을 비교하거나 95% 가동률이 비용을 동반한 선택임을 보여 주는 데 쓰고, 특정 대기시간을 약속하는 데는 쓰지 마세요.",
+  "s2.h34": "도구 4 — 공정별 로스 측정",
+  "s2.p4": "같은 정의로 사흘치 교대조의 공정별 OEE를 계산합니다. 사이클타임은 넉넉해 보여도 가용성이 나쁜 공정이 실제 제약일 수 있습니다. 로스를 나눠서 보세요. 교체에 40분을 잃는 것과 순간 정지에 40분을 잃는 것은 대책이 다릅니다.",
+  "s2.h35": "도구 5 — 작업 샘플링",
+  "s2.p5": "일주일 동안 무작위로 400번 관찰하고 분류합니다. 작업 중, 자재 대기, 지시 대기, 찾기, 이동, 재작업. 대기 비중이 가장 큰 공정이나 자재 경로가 흐름이 끊긴 곳이고, 범주를 보면 대책이 버퍼인지 신호인지 배치 변경인지 판단할 수 있습니다.",
+  "s3.h": "3. 계산 예시: 공정 네 개",
+  "s3.p1": "480분 교대조에서 휴식과 조회 30분을 빼면 450분, 27,000초입니다. 수요는 450개이므로 탁트는 60초입니다. 라인에는 수작업 공정이 네 개 있습니다.",
+  "s3.t1.h0": "공정",
+  "s3.t1.h1": "사이클(초)",
+  "s3.t1.h2": "능력(개)",
+  "s3.t1.h3": "450개 기준 가동률",
+  "s3.t1.r0.c0": "A — 압입",
+  "s3.t1.r0.c1": "42",
+  "s3.t1.r0.c2": "642",
+  "s3.t1.r0.c3": "70.0%",
+  "s3.t1.r1.c0": "B — 부분조립",
+  "s3.t1.r1.c1": "55",
+  "s3.t1.r1.c2": "490",
+  "s3.t1.r1.c3": "91.7%",
+  "s3.t1.r2.c0": "C — 검사",
+  "s3.t1.r2.c1": "48",
+  "s3.t1.r2.c2": "562",
+  "s3.t1.r2.c3": "80.0%",
+  "s3.t1.r3.c0": "D — 최종조립",
+  "s3.t1.r3.c1": "51",
+  "s3.t1.r3.c2": "529",
+  "s3.t1.r3.c3": "85.0%",
+  "s3.f1": "능력 병목은 B: 27,000 ÷ 55 = 490.9개\n수요 450개에 490개를 만들 수 있어 91.7% 가동률로 8% 여유가 있습니다.\n작업량 합계 = 42+55+48+51 = 196초\n밸런스 효율 = 196 ÷ (4×55) = 89.1%\n사이클당 유휴 = 4×55 − 196 = 24초",
+  "s3.p2": "이제 대기 수량이 말하는 것을 봅니다. C 앞에 120개가 쌓여 있고 다른 곳에는 없다고 합시다. C의 흐름시간은 120분인데 C의 가동률은 80%입니다. C의 능력에는 문제가 없습니다. 앞 공정이 일을 몰아서 내보내거나, C의 교체가 길고 불규칙한 것입니다. 여기서 B의 작업을 덜어 내는 일정 담당자는 아무것도 개선하지 못합니다.",
+  "s3.p3": "능력 대책도 여전히 값어치가 있습니다. B의 작업 7초를 A로 옮깁니다. A는 49초, B는 48초가 되고 D의 51초가 새 병목이 됩니다. 능력은 490개에서 529개로, 생산량은 7.8% 늘어납니다. 선후 관계를 지켜야 한다는 점을 기억하세요. B가 먼저 하는 일에 의존하지 않는 작업만 옮길 수 있습니다.",
+  "s3.t2.h0": "진단",
+  "s3.t2.h1": "이 예의 답",
+  "s3.t2.h2": "첫 조치",
+  "s3.t2.r0.c0": "능력·부하",
+  "s3.t2.r0.c1": "B, 91.7%",
+  "s3.t2.r0.c2": "B의 7초를 A로 이동",
+  "s3.t2.r1.c0": "대기·재공",
+  "s3.t2.r1.c1": "C, 120분 대기",
+  "s3.t2.r1.c2": "일을 고르게 투입, C 셋업 단축",
+  "s3.t2.r2.c0": "가동률·변동성",
+  "s3.t2.r2.c1": "B: 마지막 8%p가 몇 분의 대기를 만듦",
+  "s3.t2.r2.c2": "B 앞 버퍼, 도착 변동 축소",
+  "s3.t2.r3.c0": "측정 로스",
+  "s3.t2.r3.c1": "C가 교체로 교대조당 35분 손실",
+  "s3.t2.r3.c2": "C에 SMED, 능력 증설 아님",
+  "s3.t2.r4.c0": "작업 샘플링",
+  "s3.t2.r4.c1": "D 시간의 22%가 부품 대기",
+  "s3.t2.r4.c2": "D 앞 소형 슈퍼마켓",
+  "s3.p4": "도구 다섯 개, 답 다섯 개, 그리고 모두 근거가 있습니다. 그것이 핵심입니다. 능력표는 구조적 제약을, 대기 수량은 흐름이 끊긴 곳을, 로스 측정은 시간이 사라지는 곳을 찾습니다. 셋을 합치면 문제가 아니었던 공정을 한 분기 동안 개선하는 일을 막을 수 있습니다.",
+  "s4.h": "4. 병목을 알았으면 무엇을 하나",
+  "s4.l1.i1": "활용: 병목이 자재·정보·판단을 기다리지 않게 하고, 의심스러운 부품으로 돌지 않게 합니다. 제약을 보호하는 일은 대개 비용이 들지 않습니다.",
+  "s4.l1.i2": "종속: 가장 빠른 설비의 속도가 아니라 병목의 속도로 일을 투입합니다. 다른 곳의 과잉 재공은 생산량이 되지 않습니다.",
+  "s4.l1.i3": "상승: 앞의 둘을 한 뒤에야 능력을 늘립니다. 교대조 추가, 병렬 공정, 더 빠른 공구.",
+  "s4.l1.i4": "이동 확인: 제약이 풀리면 병목은 다른 곳으로 옮겨 가고, 새 숫자로 진단을 다시 시작합니다.",
+  "s4.ch1": "돈을 아끼는 규칙",
+  "s4.cp1": "병목이 아닌 곳에서 얻은 한 시간은 시스템에 유휴시간 한 시간을 더한 것입니다. 능력·개선 투자를 승인하기 전에, 이 공정이 풀리면 어느 공정이 제약이 되는지 말해 보세요.",
+  "s5.h": "5. 흔한 실수",
+  "s5.l1.i1": "정격 사이클로 능력을 재기. 모든 자원은 시간을 잃습니다. 실증된 유효 사이클을 쓰고 어느 교대조를 측정했는지 밝히세요.",
+  "s5.l1.i2": "수요를 연간 평균내기. 고객이 겪는 것은 성수기 주의 병목입니다. 연평균이 아니라 가장 바쁜 제품 구성의 부하를 보세요.",
+  "s5.l1.i3": "가용성을 확인하지 않고 가장 긴 사이클을 병목이라 부르기. 교대조마다 90분씩 멈추는 45초 공정이 한 번도 안 멈추는 55초 공정보다 더 큰 제약일 수 있습니다.",
+  "s5.l1.i4": "제약을 보호하기 전에 개선하기. 병목이 아직 자재를 기다린다면 속도를 올려도 얻는 것이 없습니다.",
+  "s5.l1.i5": "한 번 센 대기를 추세로 읽기. 시간을 달리해 세어 보세요. 점심 뒤에만 생기는 대기는 능력 한계가 아니라 일정 패턴입니다.",
+  "toc.1": "병목이란 정확히 무엇인가",
+  "toc.2": "다섯 가지 진단",
+  "toc.3": "계산 예시: 공정 네 개",
+  "toc.4": "병목을 알았으면 무엇을 하나",
+  "toc.5": "흔한 실수",
+  "faq.h": "현장에서 자주 나오는 질문",
+  "faq.q1": "라인에 병목이 둘 이상일 수 있나요?",
+  "faq.a1": "그럴 수 있습니다. 두 공정이 몇 퍼센트 차이 안에 있으면 제품 구성이나 먼저 멈추는 쪽에 따라 병목이 오갑니다. 이때는 둘을 하나의 제약으로 보고 함께 균형을 맞추세요. 하나만 개선하면 한계가 옮겨 갈 뿐입니다.",
+  "faq.q2": "병목 진단에 얼마나 걸리나요?",
+  "faq.a2": "능력표로 첫 답을 내는 데 기존 데이터가 있다면 한 시간이면 됩니다. 대기 세기와 작업 샘플링은 각각 한 교대조입니다. 잘못된 작업을 한 달 옮기는 것보다 일주일 진단하는 편이 대개 쌉니다.",
+  "faq.q3": "병목은 이미 아는데 왜 측정하나요?",
+  "faq.a3": "그 이름은 대개 물려받은 것이고, 그 이름을 얻은 뒤 라인이 바뀌었기 때문입니다. 측정은 기준선과 관례도 남겨 주며, 그것이 없으면 개선을 나중에 입증할 수 없습니다.",
+  "rel.1": "<a href=\"/guides/line-balancing.html\">라인 밸런싱과 병목</a> — 작업이 공정 사이에 어떻게 나뉘는지",
+  "rel.2": "<a href=\"/guides/oee.html\">OEE와 6대 로스</a> — 계획한 생산량이 실제로 어디로 갔는지",
+  "rel.3": "<a href=\"/guides/uph.html\">UPH와 교대조 계획</a> — 사이클타임을 한 시간·한 교대조로 바꾸기",
+  "pager.next.t": "가치흐름지도"
+}
+</script>
+</body>
+</html>

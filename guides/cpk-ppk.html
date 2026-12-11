@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="light"
+      data-title-en="Cp, Cpk, Pp, Ppk: four indices, two questions — IE Field Kit"
+      data-title-kr="Cp·Cpk·Pp·Ppk: 지수 넷, 질문 둘 — IE Field Kit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cp, Cpk, Pp, Ppk: four indices, two questions — IE Field Kit</title>
+<meta name="description" content="Cp, Cpk, Pp and Ppk derived from one dataset: within-subgroup versus overall sigma, the worked arithmetic, ppm equivalents, and how the gap between Cpk and Ppk diagnoses instability." data-desc-kr="한 데이터에서 Cp·Cpk·Pp·Ppk 계산: 부분군 내 시그마와 전체 시그마, 계산 과정, ppm 환산, Cpk와 Ppk의 차이로 불안정성을 진단하는 법.">
+<meta name="theme-color" content="#0b1626">
+<meta name="google-adsense-account" content="ca-pub-4320194362581074">
+<link rel="canonical" href="https://juyongpark0330.github.io/guides/cpk-ppk.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M9 23V9h3v14H9zm6 0V9h3l5 8V9h3v14h-3l-5-8v8h-3z' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IE Field Kit">
+<meta property="og:title" content="Cp, Cpk, Pp, Ppk: four indices, two questions">
+<meta property="og:description" content="Cp, Cpk, Pp and Ppk derived from one dataset: within-subgroup versus overall sigma, the worked arithmetic, ppm equivalents, and how the gap between Cpk and Ppk diagnoses instability.">
+<meta property="og:url" content="https://juyongpark0330.github.io/guides/cpk-ppk.html">
+<meta name="twitter:card" content="summary">
+<script>
+try{
+  var st=localStorage.getItem('iekit.theme.v1');
+  if(st==='dark'||(!st&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){
+    document.documentElement.dataset.theme='dark';
+  }
+}catch(e){}
+</script>
+<link rel="stylesheet" href="/assets/doc.css">
+<script src="/assets/doc.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4320194362581074" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Cp, Cpk, Pp, Ppk: four indices, two questions",
+ "description": "Cp, Cpk, Pp and Ppk derived from one dataset: within-subgroup versus overall sigma, the worked arithmetic, ppm equivalents, and how the gap between Cpk and Ppk diagnoses instability.",
+ "url": "https://juyongpark0330.github.io/guides/cpk-ppk.html",
+ "inLanguage": [
+  "en",
+  "ko"
+ ],
+ "datePublished": "2026-12-11",
+ "dateModified": "2026-12-11",
+ "author": {
+  "@type": "Person",
+  "name": "@Marin78826",
+  "url": "https://www.youtube.com/@Marin78826"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "IE Field Kit",
+  "url": "https://juyongpark0330.github.io/"
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "IE Field Kit",
+  "url": "https://juyongpark0330.github.io/"
+ },
+ "about": [
+  "Process capability",
+  "Process capability index",
+  "Statistical process control"
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Why is Ppk always lower than Cpk?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Because overall sigma includes the variation between subgroups as well as within them. If the process never moved, the two would be nearly equal. A large gap is evidence of drift, not of a calculation error."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I use Pp/Ppk or Cp/Cpk for a customer report?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Report both, and say how each was computed. Customers often ask for Ppk because it reflects what they receive over time; internal improvement work usually needs Cpk to separate short-term spread from drift."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What if the data are not normal?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The ppm translation fails first. Use a transformation, a non-normal capability method, or convert to an attribute measure. Report the method, because two indices computed differently are not comparable."
+   }
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "IE Field Kit",
+   "item": "https://juyongpark0330.github.io/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Guides",
+   "item": "https://juyongpark0330.github.io/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Cp, Cpk, Pp, Ppk: four indices, two questions",
+   "item": "https://juyongpark0330.github.io/guides/cpk-ppk.html"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true">IE</span>
+      <span>
+        <span class="bname">IE Field Kit</span>
+        <span class="btag" data-i18n="brand.tag">Shop-floor calculators for industrial engineers</span>
+      </span>
+    </a>
+    <div class="tools">
+      <a class="ghost" href="/" data-i18n="nav.calc">Calculators</a>
+      <a class="ghost" href="/guides/" data-i18n="nav.guides" aria-current="page">Guides</a>
+      <a class="ghost" href="/games/" data-i18n="nav.games">Games</a>
+      <div class="seg" role="group" aria-label="Language" data-i18n-aria="lang.label">
+        <button class="langbtn on" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="langbtn" type="button" data-lang="kr" aria-pressed="false">한국어</button>
+      </div>
+      <button class="iconbtn" type="button" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article class="doc">
+<p class="crumb"><a href="/guides/" data-i18n="crumb.guides">Guides</a><span aria-hidden="true">/</span><span data-i18n="crumb.here">Cp, Cpk, Pp, Ppk</span></p>
+<span class="kicker" data-i18n="kicker">Method guide 17 · Quality statistics</span>
+<h1 data-i18n="h1">Cp, Cpk, Pp, Ppk: four indices, two questions</h1>
+<p class="lede" data-i18n="lede">Capability indices answer two questions: is the spread small enough for the tolerance, and is the process centred inside it? The four indices differ only in how they estimate sigma, and that difference is the most informative thing about them.</p>
+<p class="meta-line">
+  <span data-i18n="meta.time">About 10 minutes to read</span>
+  <span data-i18n="meta.level">Level: basic statistics helps</span>
+  <span data-i18n="meta.updated">Updated 11 December 2026</span>
+</p>
+<div class="toc"><p class="tt" data-i18n="toc.t">On this page</p><ol>
+<li><a href="#what" data-i18n="toc.1">Two questions, four indices</a></li><li><a href="#example" data-i18n="toc.2">One dataset, four answers</a></li><li><a href="#read" data-i18n="toc.3">Reading the numbers</a></li><li><a href="#mistakes" data-i18n="toc.4">Common mistakes</a></li></ol></div>
+<h2 id="what" data-i18n="s1.h">1. Two questions, four indices</h2>
+<p data-i18n="s1.p1">Cp compares the tolerance width with six sigma of the process. It is a statement about spread alone: a process with a huge Cp tells you it could fit inside the tolerance if it were centred. Cpk brings the mean into it by measuring the distance to the nearer specification limit in units of three sigma. This is why Cp and Cpk are equal only when the process is exactly centred.</p>
+<div class="formula"><p data-i18n="s1.f1">Cp  = (USL − LSL) ÷ 6σ_within          Cpk = min(USL − μ, μ − LSL) ÷ 3σ_within
+Pp  = (USL − LSL) ÷ 6s_overall           Ppk = min(USL − μ, μ − LSL) ÷ 3s_overall</p></div>
+<p data-i18n="s1.p2">The subscript is the whole story. Within-subgroup sigma is estimated from the short-term variation inside rational subgroups, usually R̄/d₂. Overall sigma is the ordinary sample standard deviation of every point, which includes the drift between subgroups. So Pp and Ppk can never be larger than Cp and Cpk on the same data: the overall spread contains the within spread plus any movement over time.</p>
+<h2 id="example" data-i18n="s2.h">2. One dataset, four answers</h2>
+<p data-i18n="s2.p1">The same 25 subgroups of five shaft diameters from the control-chart guide: X̄̄ = 50.02 mm, R̄ = 0.48 mm, specification 50.00 ± 0.60 mm. The overall standard deviation of all 125 points, calculated directly, is 0.28 mm.</p>
+<div class="formula"><p data-i18n="s2.f1">σ_within = 0.48 ÷ 2.326 = 0.206 mm
+Cp = 1.20 ÷ (6 × 0.206) = 1.20 ÷ 1.238 = 0.97
+Cpk = min(0.58, 0.62) ÷ (3 × 0.206) = 0.58 ÷ 0.619 = 0.94
+
+Pp = 1.20 ÷ (6 × 0.28) = 1.20 ÷ 1.68 = 0.71
+Ppk = min(0.58, 0.62) ÷ (3 × 0.28) = 0.58 ÷ 0.84 = 0.69</p></div>
+<p data-i18n="s2.p2">Read the pair. Cp 0.97 and Cpk 0.94 are close, so the process is nearly centred — the 0.02 mm offset from nominal costs only 0.03 of an index. But the overall indices are roughly 0.25 lower. That gap is not a measurement error; it is the process moving between subgroups. Something changes over the shift — a tool wears, a temperature drifts, material lots differ — and that movement is invisible in a within-subgroup estimate.</p>
+<div class="callout"><p class="ch" data-i18n="s2.ch1">The gap is the diagnosis</p><p data-i18n="s2.cp1">If Cpk − Ppk is small, the process is stable over time and the remaining problem is centring or spread. If the gap is large, the first job is to find the drift, not to recentre. Charting the subgroup means against time is the fastest way to see it.</p></div>
+<h2 id="read" data-i18n="s3.h">3. Reading the numbers</h2>
+<p data-i18n="s3.p1">For a centred, normal process, Cpk maps to an expected defect rate. The table is a translation, not a promise — it assumes normality and a process in control, and it is badly wrong when either fails.</p>
+<div class="tablewrap"><table><thead><tr><th data-i18n="s3.t1.h0">Cpk</th><th data-i18n="s3.t1.h1">Sigma to nearest limit</th><th data-i18n="s3.t1.h2">Expected ppm (two-sided)</th></tr></thead><tbody><tr><td class="num" data-i18n="s3.t1.r0.c0">0.67</td><td class="num" data-i18n="s3.t1.r0.c1">2σ</td><td class="num" data-i18n="s3.t1.r0.c2">45,500</td></tr><tr><td class="num" data-i18n="s3.t1.r1.c0">1.00</td><td class="num" data-i18n="s3.t1.r1.c1">3σ</td><td class="num" data-i18n="s3.t1.r1.c2">2,700</td></tr><tr><td class="num" data-i18n="s3.t1.r2.c0">1.33</td><td class="num" data-i18n="s3.t1.r2.c1">4σ</td><td class="num" data-i18n="s3.t1.r2.c2">63</td></tr><tr><td class="num" data-i18n="s3.t1.r3.c0">1.67</td><td class="num" data-i18n="s3.t1.r3.c1">5σ</td><td class="num" data-i18n="s3.t1.r3.c2">0.6</td></tr><tr><td class="num" data-i18n="s3.t1.r4.c0">2.00</td><td class="num" data-i18n="s3.t1.r4.c1">6σ</td><td class="num" data-i18n="s3.t1.r4.c2">0.002</td></tr></tbody></table></div>
+<p data-i18n="s3.p2">Practice varies on targets: 1.33 is the common minimum for an established process, 1.67 for safety-related or where the cost of failure is high, and 1.00 or lower is accepted during development or for a process about to be redesigned. What matters more than the threshold is that the same index, computed the same way, is used for the decision and for the follow-up.</p>
+<p data-i18n="s3.p3">Two cautions that decide whether the number means anything. First, capability is only meaningful for a process in statistical control; an out-of-control process has no stable sigma to divide by. Second, the specification has to reflect function. A Cpk of 2.00 against a tolerance nobody needs is a comfortable way to spend money on the wrong problem.</p>
+<h2 id="mistakes" data-i18n="s4.h">4. Common mistakes</h2>
+<ul><li data-i18n="s4.l1.i1">Reporting Ppk from 30 parts and calling it capability. Thirty points give a poor estimate of overall sigma and no view of drift; use at least 100 points spanning several days.</li><li data-i18n="s4.l1.i2">Quoting Cp for an off-centre process. Cp alone will look healthy while the process runs against one limit; always report Cpk with it.</li><li data-i18n="s4.l1.i3">Comparing Cpk values computed from different subgroup sizes or different sigma estimators. The index is not portable across conventions.</li><li data-i18n="s4.l1.i4">Ignoring bimodality. Two machines feeding one characteristic can give a Cpk of 1.3 while the histogram has a valley the specification sits in — and a real defect rate far above the table.</li><li data-i18n="s4.l1.i5">Treating the index as an annual KPI. Capability is a property of a process at a time; a yearly average hides the month the process was not capable.</li></ul>
+<h2 id="faq" data-i18n="faq.h">Questions that come up on the floor</h2>
+<h3 data-i18n="faq.q1">Why is Ppk always lower than Cpk?</h3>
+<p data-i18n="faq.a1">Because overall sigma includes the variation between subgroups as well as within them. If the process never moved, the two would be nearly equal. A large gap is evidence of drift, not of a calculation error.</p>
+<h3 data-i18n="faq.q2">Should I use Pp/Ppk or Cp/Cpk for a customer report?</h3>
+<p data-i18n="faq.a2">Report both, and say how each was computed. Customers often ask for Ppk because it reflects what they receive over time; internal improvement work usually needs Cpk to separate short-term spread from drift.</p>
+<h3 data-i18n="faq.q3">What if the data are not normal?</h3>
+<p data-i18n="faq.a3">The ppm translation fails first. Use a transformation, a non-normal capability method, or convert to an attribute measure. Report the method, because two indices computed differently are not comparable.</p>
+<h2 id="related" data-i18n="rel.h">Related guides</h2>
+<ul class="rel"><li data-i18n="rel.1"><a href="/guides/spc-control-charts.html">SPC: control charts</a> — separating signal from noise</li><li data-i18n="rel.2"><a href="/guides/msa-gauge-rr.html">Gauge R&R and MSA</a> — before you trust a capability number</li><li data-i18n="rel.3"><a href="/guides/dmaic.html">DMAIC</a> — a project structure that survives review</li></ul>
+<div class="cta"><div><p class="ct" data-i18n="cta.t">See what the process costs today</p><p class="cs" data-i18n="cta.s">Quality loss is one of OEE's three factors. Put your counts in and see how much of the plan the defects consume.</p></div><a href="/#oee" data-i18n="cta.a">Open the OEE calculator →</a></div>
+<nav class="pager" aria-label="Guides">
+<a href="/guides/spc-control-charts.html"><span class="pl" data-i18n="pager.prev">Previous</span><span class="pt" data-i18n="pager.prev.t">SPC: control charts</span></a>
+<a href="/guides/msa-gauge-rr.html"><span class="pl" data-i18n="pager.next">Next</span><span class="pt" data-i18n="pager.next.t">Gauge R&R and MSA</span></a>
+</nav>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <div class="bname">IE Field Kit</div>
+      <p data-i18n="foot.note">No account, no tracking. Every calculation runs in your browser and saved results stay on your device.</p>
+    </div>
+    <nav class="foot-links" aria-label="Site information">
+      <a href="/" data-i18n="nav.calc">Calculators</a>
+      <a href="/guides/" data-i18n="foot.guides">Guides</a>
+      <a href="/about.html" data-i18n="foot.about">About</a>
+      <a href="/privacy.html" data-i18n="foot.privacy">Privacy Policy</a>
+      <a href="/contact.html" data-i18n="foot.contact">Contact</a>
+      <a href="/games/" data-i18n="foot.games">Games</a>
+      <a href="/chajazak/" data-i18n="foot.chajazak">Chajazak app</a>
+      <a href="https://www.youtube.com/@Marin78826" target="_blank" rel="noopener">YouTube · @Marin78826</a>
+    </nav>
+    <p class="copy" data-i18n="foot.rights">© 2026 IE Field Kit · Built by an industrial engineer · Content and videos © @Marin78826</p>
+  </div>
+</footer>
+
+<script type="application/json" id="i18n-kr">
+{
+  "brand.tag": "산업공학 엔지니어를 위한 현장 계산기",
+  "nav.calc": "계산기",
+  "nav.guides": "가이드",
+  "nav.games": "게임",
+  "lang.label": "언어",
+  "foot.note": "회원가입도 추적도 없습니다. 계산은 브라우저 안에서만 이루어지고 저장한 결과는 이 기기에 남습니다.",
+  "foot.guides": "가이드",
+  "foot.about": "소개",
+  "foot.privacy": "개인정보 처리방침",
+  "foot.contact": "문의",
+  "foot.games": "게임",
+  "foot.chajazak": "차자작 앱",
+  "foot.rights": "© 2026 IE Field Kit · 현장에서 쓴 도구 · 콘텐츠 © @Marin78826",
+  "crumb.guides": "가이드",
+  "crumb.here": "Cp·Cpk·Pp·Ppk",
+  "kicker": "방법론 가이드 17 · 품질 통계",
+  "h1": "Cp·Cpk·Pp·Ppk: 지수 넷, 질문 둘",
+  "lede": "공정능력 지수는 두 가지를 답합니다. 산포가 공차에 비해 충분히 작은가, 공정이 공차 안에서 중심에 있는가? 네 지수의 차이는 시그마를 추정하는 방식뿐이고, 그 차이가 이 지수들에서 가장 많은 것을 알려 줍니다.",
+  "meta.time": "약 10분",
+  "meta.level": "수준: 기초 통계를 알면 좋음",
+  "meta.updated": "2026년 12월 11일 갱신",
+  "toc.t": "이 페이지에서",
+  "rel.h": "관련 가이드",
+  "pager.prev": "이전 가이드",
+  "pager.next": "다음 가이드",
+  "cta.t": "오늘 공정이 치르는 비용을 보세요",
+  "cta.s": "품질 로스는 OEE의 세 요인 중 하나입니다. 수량을 넣으면 불량이 계획을 얼마나 잡아먹는지 보입니다.",
+  "cta.a": "OEE 계산기 열기 →",
+  "s1.h": "1. 질문 둘, 지수 넷",
+  "s1.p1": "Cp는 공차 폭을 공정의 6시그마와 비교합니다. 산포만에 대한 진술입니다. Cp가 아주 큰 공정은 중심만 맞추면 공차 안에 들어갈 수 있다는 뜻입니다. Cpk는 평균을 끌어들여 더 가까운 규격한계까지의 거리를 3시그마 단위로 잽니다. Cp와 Cpk가 정확히 중심에 있을 때만 같은 이유입니다.",
+  "s1.f1": "Cp  = (USL − LSL) ÷ 6σ_부분군내        Cpk = min(USL − μ, μ − LSL) ÷ 3σ_부분군내\nPp  = (USL − LSL) ÷ 6s_전체            Ppk = min(USL − μ, μ − LSL) ÷ 3s_전체",
+  "s1.p2": "아래첨자가 핵심입니다. 부분군 내 시그마는 합리적 부분군 내부의 단기 변동에서 추정하며 대개 R̄/d₂를 씁니다. 전체 시그마는 모든 점의 보통 표본 표준편차로, 부분군 사이의 이동까지 포함합니다. 그래서 같은 데이터에서 Pp·Ppk가 Cp·Cpk보다 클 수 없습니다. 전체 산포는 부분군 내 산포에 시간에 따른 움직임을 더한 것이기 때문입니다.",
+  "s2.h": "2. 데이터 하나, 답 넷",
+  "s2.p1": "관리도 가이드와 같은 25개 부분군, 5개씩 측정한 축 지름입니다. X̄̄ = 50.02mm, R̄ = 0.48mm, 규격 50.00 ± 0.60mm. 125개 점 전체의 표준편차를 직접 계산하면 0.28mm입니다.",
+  "s2.f1": "σ_부분군내 = 0.48 ÷ 2.326 = 0.206mm\nCp = 1.20 ÷ (6×0.206) = 1.20 ÷ 1.238 = 0.97\nCpk = min(0.58, 0.62) ÷ (3×0.206) = 0.58 ÷ 0.619 = 0.94\n\nPp = 1.20 ÷ (6×0.28) = 1.20 ÷ 1.68 = 0.71\nPpk = min(0.58, 0.62) ÷ (3×0.28) = 0.58 ÷ 0.84 = 0.69",
+  "s2.p2": "두 쌍을 읽습니다. Cp 0.97과 Cpk 0.94는 가까워서 공정이 거의 중심에 있습니다. 공칭에서 0.02mm 벗어난 것이 지수 0.03만 잃게 했습니다. 그런데 전체 지수는 약 0.25 낮습니다. 이 차이는 측정 오류가 아니라 부분군 사이에서 공정이 움직인 것입니다. 교대조 동안 무언가가 변합니다. 공구 마모, 온도 흐름, 자재 로트 차이. 그리고 그 움직임은 부분군 내 추정에서 보이지 않습니다.",
+  "s2.ch1": "그 차이가 진단",
+  "s2.cp1": "Cpk − Ppk가 작으면 공정이 시간에 대해 안정적이고 남은 문제는 중심이나 산포입니다. 차이가 크면 첫 일은 중심을 다시 잡는 것이 아니라 흐름을 찾는 것입니다. 부분군 평균을 시간에 대해 그려 보는 것이 가장 빠른 방법입니다.",
+  "s3.h": "3. 숫자 읽기",
+  "s3.p1": "중심이 맞은 정규 공정에서 Cpk는 기대 불량률로 환산됩니다. 아래 표는 약속이 아니라 번역입니다. 정규성과 관리 상태를 가정하며, 둘 중 하나가 깨지면 크게 틀립니다.",
+  "s3.t1.h0": "Cpk",
+  "s3.t1.h1": "가까운 한계까지",
+  "s3.t1.h2": "기대 ppm(양측)",
+  "s3.t1.r0.c0": "0.67",
+  "s3.t1.r0.c1": "2σ",
+  "s3.t1.r0.c2": "45,500",
+  "s3.t1.r1.c0": "1.00",
+  "s3.t1.r1.c1": "3σ",
+  "s3.t1.r1.c2": "2,700",
+  "s3.t1.r2.c0": "1.33",
+  "s3.t1.r2.c1": "4σ",
+  "s3.t1.r2.c2": "63",
+  "s3.t1.r3.c0": "1.67",
+  "s3.t1.r3.c1": "5σ",
+  "s3.t1.r3.c2": "0.6",
+  "s3.t1.r4.c0": "2.00",
+  "s3.t1.r4.c1": "6σ",
+  "s3.t1.r4.c2": "0.002",
+  "s3.p2": "목표는 관행에 따라 다릅니다. 안정된 공정의 흔한 최소값은 1.33, 안전 관련이거나 실패 비용이 큰 경우는 1.67, 개발 중이거나 곧 재설계할 공정은 1.00 이하도 받아들입니다. 기준값보다 중요한 것은 같은 지수를 같은 방식으로 계산해 결정과 후속 확인에 쓰는 일입니다.",
+  "s3.p3": "숫자의 의미를 결정하는 주의점 둘. 첫째, 공정능력은 통계적 관리 상태의 공정에서만 의미가 있습니다. 관리 상태가 아닌 공정에는 나눌 안정된 시그마가 없습니다. 둘째, 규격은 기능을 반영해야 합니다. 아무도 필요로 하지 않는 공차에 대한 Cpk 2.00은 엉뚱한 문제에 돈을 쓰는 편안한 방법입니다.",
+  "s4.h": "4. 흔한 실수",
+  "s4.l1.i1": "30개로 Ppk를 계산해 공정능력이라 부르기. 30개는 전체 시그마 추정이 나쁘고 흐름도 보이지 않습니다. 며칠에 걸친 100개 이상을 쓰세요.",
+  "s4.l1.i2": "중심이 어긋난 공정에 Cp만 말하기. Cp만 보면 건전해 보이지만 공정은 한쪽 한계에 붙어 돕니다. 항상 Cpk와 함께 보고하세요.",
+  "s4.l1.i3": "부분군 크기나 시그마 추정법이 다른 Cpk를 비교하기. 지수는 관례를 넘어 이식되지 않습니다.",
+  "s4.l1.i4": "쌍봉 분포를 무시하기. 두 설비가 한 특성을 만들면 Cpk 1.3이 나오면서 히스토그램에 골이 생기고, 실제 불량률은 표보다 훨씬 높을 수 있습니다.",
+  "s4.l1.i5": "지수를 연간 KPI로 쓰기. 공정능력은 특정 시점 공정의 성질입니다. 연평균은 공정이 능력이 없던 달을 숨깁니다.",
+  "toc.1": "질문 둘, 지수 넷",
+  "toc.2": "데이터 하나, 답 넷",
+  "toc.3": "숫자 읽기",
+  "toc.4": "흔한 실수",
+  "faq.h": "현장에서 자주 나오는 질문",
+  "faq.q1": "Ppk가 항상 Cpk보다 낮은 이유는?",
+  "faq.a1": "전체 시그마가 부분군 내 변동뿐 아니라 부분군 사이 변동까지 포함하기 때문입니다. 공정이 전혀 움직이지 않았다면 둘은 거의 같습니다. 큰 차이는 계산 오류가 아니라 흐름의 증거입니다.",
+  "faq.q2": "고객 보고에는 Pp/Ppk와 Cp/Cpk 중 무엇을 쓰나요?",
+  "faq.a2": "둘 다 보고하고 각각 어떻게 계산했는지 밝히세요. 고객은 시간에 걸쳐 받는 것을 반영하는 Ppk를 요구하는 경우가 많고, 내부 개선에는 단기 산포와 흐름을 가르는 Cpk가 필요합니다.",
+  "faq.q3": "데이터가 정규분포가 아니면?",
+  "faq.a3": "ppm 환산이 먼저 무너집니다. 변환, 비정규 공정능력 방법, 계수형 지표로의 전환 중 하나를 쓰세요. 방법이 다르면 두 지수는 비교할 수 없으므로 방법을 함께 보고하세요.",
+  "rel.1": "<a href=\"/guides/spc-control-charts.html\">SPC: 관리도</a> — 신호와 잡음을 가르는 일",
+  "rel.2": "<a href=\"/guides/msa-gauge-rr.html\">게이지 R&R과 측정시스템분석</a> — 공정능력 숫자를 믿기 전에",
+  "rel.3": "<a href=\"/guides/dmaic.html\">DMAIC</a> — 검토를 견디는 프로젝트 구조",
+  "pager.prev.t": "SPC: 관리도",
+  "pager.next.t": "게이지 R&R과 측정시스템분석"
+}
+</script>
+</body>
+</html>

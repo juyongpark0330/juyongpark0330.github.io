@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="light"
+      data-title-en="FMEA: scoring failure modes without fooling yourself — IE Field Kit"
+      data-title-kr="FMEA: 스스로를 속이지 않고 고장모드 점수 매기기 — IE Field Kit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FMEA: scoring failure modes without fooling yourself — IE Field Kit</title>
+<meta name="description" content="FMEA structure and scoring: severity, occurrence and detection anchors, the RPN trap, AIAG-VDA action priority, a four-row worked example, and the actions that actually reduce risk." data-desc-kr="FMEA 구조와 점수: 심각도·발생도·검출도 기준, RPN의 함정, AIAG-VDA 조치 우선순위, 네 줄 계산 예시, 실제로 리스크를 줄이는 조치.">
+<meta name="theme-color" content="#0b1626">
+<meta name="google-adsense-account" content="ca-pub-4320194362581074">
+<link rel="canonical" href="https://juyongpark0330.github.io/guides/fmea.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M9 23V9h3v14H9zm6 0V9h3l5 8V9h3v14h-3l-5-8v8h-3z' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IE Field Kit">
+<meta property="og:title" content="FMEA: scoring failure modes without fooling yourself">
+<meta property="og:description" content="FMEA structure and scoring: severity, occurrence and detection anchors, the RPN trap, AIAG-VDA action priority, a four-row worked example, and the actions that actually reduce risk.">
+<meta property="og:url" content="https://juyongpark0330.github.io/guides/fmea.html">
+<meta name="twitter:card" content="summary">
+<script>
+try{
+  var st=localStorage.getItem('iekit.theme.v1');
+  if(st==='dark'||(!st&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){
+    document.documentElement.dataset.theme='dark';
+  }
+}catch(e){}
+</script>
+<link rel="stylesheet" href="/assets/doc.css">
+<script src="/assets/doc.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4320194362581074" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "FMEA: scoring failure modes without fooling yourself",
+ "description": "FMEA structure and scoring: severity, occurrence and detection anchors, the RPN trap, AIAG-VDA action priority, a four-row worked example, and the actions that actually reduce risk.",
+ "url": "https://juyongpark0330.github.io/guides/fmea.html",
+ "inLanguage": [
+  "en",
+  "ko"
+ ],
+ "datePublished": "2026-12-11",
+ "dateModified": "2026-12-11",
+ "author": {
+  "@type": "Person",
+  "name": "@Marin78826",
+  "url": "https://www.youtube.com/@Marin78826"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "IE Field Kit",
+  "url": "https://juyongpark0330.github.io/"
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "IE Field Kit",
+  "url": "https://juyongpark0330.github.io/"
+ },
+ "about": [
+  "Failure mode and effects analysis",
+  "Risk management"
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is a higher RPN always worse?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. RPN mixes severity with frequency and detectability, and the multiplication lets a nuisance score high. Read severity first for any row at 9 or 10, then use RPN or action priority to order the rest."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Who should own the FMEA?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A named engineer for the document, with the cross-functional team owning the content. If it is owned by one department alone, the effect and cause columns reflect that department's blind spots."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many failure modes should an FMEA have?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "As many as the flow has credible failure modes — usually several per step for a complex product. A short FMEA is often an unfinished one, but padding it with implausible modes is worse than leaving them out."
+   }
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "IE Field Kit",
+   "item": "https://juyongpark0330.github.io/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Guides",
+   "item": "https://juyongpark0330.github.io/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "FMEA: scoring failure modes without fooling yourself",
+   "item": "https://juyongpark0330.github.io/guides/fmea.html"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true">IE</span>
+      <span>
+        <span class="bname">IE Field Kit</span>
+        <span class="btag" data-i18n="brand.tag">Shop-floor calculators for industrial engineers</span>
+      </span>
+    </a>
+    <div class="tools">
+      <a class="ghost" href="/" data-i18n="nav.calc">Calculators</a>
+      <a class="ghost" href="/guides/" data-i18n="nav.guides" aria-current="page">Guides</a>
+      <a class="ghost" href="/games/" data-i18n="nav.games">Games</a>
+      <div class="seg" role="group" aria-label="Language" data-i18n-aria="lang.label">
+        <button class="langbtn on" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="langbtn" type="button" data-lang="kr" aria-pressed="false">한국어</button>
+      </div>
+      <button class="iconbtn" type="button" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article class="doc">
+<p class="crumb"><a href="/guides/" data-i18n="crumb.guides">Guides</a><span aria-hidden="true">/</span><span data-i18n="crumb.here">FMEA</span></p>
+<span class="kicker" data-i18n="kicker">Method guide 19 · Quality planning</span>
+<h1 data-i18n="h1">FMEA: scoring failure modes without fooling yourself</h1>
+<p class="lede" data-i18n="lede">A failure mode and effects analysis is a structured argument about what can go wrong, how bad it would be, and whether you would notice. Its value depends less on the arithmetic than on the honesty of three scores.</p>
+<p class="meta-line">
+  <span data-i18n="meta.time">About 11 minutes to read</span>
+  <span data-i18n="meta.level">Level: cross-functional team</span>
+  <span data-i18n="meta.updated">Updated 11 December 2026</span>
+</p>
+<div class="toc"><p class="tt" data-i18n="toc.t">On this page</p><ol>
+<li><a href="#what" data-i18n="toc.1">The columns that matter</a></li><li><a href="#rpn" data-i18n="toc.2">RPN and its trap</a></li><li><a href="#example" data-i18n="toc.3">A worked example</a></li><li><a href="#use" data-i18n="toc.4">Making it a working document</a></li></ol></div>
+<h2 id="what" data-i18n="s1.h">1. The columns that matter</h2>
+<p data-i18n="s1.p1">Each row describes one way a function can fail. From left to right: the item and its function, the failure mode (how it fails), the effect on the customer or the next process, the severity of that effect, the cause, the occurrence of that cause, the current prevention control, the current detection control, and the detection score. The order is deliberate: effect before cause, because severity belongs to the effect and not to the cause.</p>
+<div class="tablewrap"><table><thead><tr><th data-i18n="s1.t1.h0">Score</th><th data-i18n="s1.t1.h1">Severity (effect on customer)</th><th data-i18n="s1.t1.h2">Occurrence (cause frequency)</th><th data-i18n="s1.t1.h3">Detection (chance of escape)</th></tr></thead><tbody><tr><td class="num" data-i18n="s1.t1.r0.c0">1–3</td><td data-i18n="s1.t1.r0.c1">Slight annoyance, no function loss</td><td data-i18n="s1.t1.r0.c2">Very low, capable process</td><td data-i18n="s1.t1.r0.c3">Almost certain to be caught</td></tr><tr><td class="num" data-i18n="s1.t1.r1.c0">4–6</td><td data-i18n="s1.t1.r1.c1">Degraded function, rework for the customer</td><td data-i18n="s1.t1.r1.c2">Moderate, occasional</td><td data-i18n="s1.t1.r1.c3">Moderate, sampled inspection</td></tr><tr><td class="num" data-i18n="s1.t1.r2.c0">7–8</td><td data-i18n="s1.t1.r2.c1">Loss of primary function, complaint</td><td data-i18n="s1.t1.r2.c2">High, frequent</td><td data-i18n="s1.t1.r2.c3">Low, only by chance</td></tr><tr><td class="num" data-i18n="s1.t1.r3.c0">9–10</td><td data-i18n="s1.t1.r3.c1">Safety or regulatory failure, with or without warning</td><td data-i18n="s1.t1.r3.c2">Very high, near-constant</td><td data-i18n="s1.t1.r3.c3">No control, or control not able to detect</td></tr></tbody></table></div>
+<p data-i18n="s1.p2">Write the anchors for your own product before scoring, and use the same anchor table across the team. Most FMEA arguments are not about the product; they are about one person scoring a severity 8 where another means 6. A shared anchor table ends those arguments faster than any discussion.</p>
+<h2 id="rpn" data-i18n="s2.h">2. RPN and its trap</h2>
+<div class="formula"><p data-i18n="s2.f1">RPN = Severity × Occurrence × Detection   (each 1–10, so 1–1000)</p></div>
+<p data-i18n="s2.p1">RPN is convenient and misleading in the same breath. Because it is a product, a frequent cosmetic defect (S 3, O 9, D 5 = 135) can outrank a rare but severe one (S 8, O 2, D 6 = 96). Teams that sort by RPN and stop at the top ten will spend the quarter polishing labels while the safety-relevant failure waits.</p>
+<div class="callout"><p class="ch" data-i18n="s2.ch1">The 2019 change</p><p data-i18n="s2.cp1">AIAG-VDA replaced RPN thresholds with an Action Priority table that reads severity first, then occurrence and detection together. You do not have to adopt it, but you do have to decide explicitly how severity 9–10 rows are handled regardless of RPN.</p></div>
+<h2 id="example" data-i18n="s3.h">3. A worked example</h2>
+<p data-i18n="s3.p1">A pump housing has four credible failure modes. The team scores them against the anchors above.</p>
+<div class="tablewrap"><table><thead><tr><th data-i18n="s3.t1.h0">Failure mode</th><th data-i18n="s3.t1.h1">Effect</th><th data-i18n="s3.t1.h2">S</th><th data-i18n="s3.t1.h3">Cause</th><th data-i18n="s3.t1.h4">O</th><th data-i18n="s3.t1.h5">D</th><th data-i18n="s3.t1.h6">RPN</th></tr></thead><tbody><tr><td data-i18n="s3.t1.r0.c0">Housing crack</td><td data-i18n="s3.t1.r0.c1">Leak, loss of function</td><td class="num" data-i18n="s3.t1.r0.c2">10</td><td data-i18n="s3.t1.r0.c3">Casting porosity</td><td class="num" data-i18n="s3.t1.r0.c4">3</td><td class="num" data-i18n="s3.t1.r0.c5">7</td><td class="num" data-i18n="s3.t1.r0.c6">210</td></tr><tr><td data-i18n="s3.t1.r1.c0">Label smudged</td><td data-i18n="s3.t1.r1.c1">Cosmetic, no function loss</td><td class="num" data-i18n="s3.t1.r1.c2">3</td><td data-i18n="s3.t1.r1.c3">Ink viscosity drift</td><td class="num" data-i18n="s3.t1.r1.c4">9</td><td class="num" data-i18n="s3.t1.r1.c5">5</td><td class="num" data-i18n="s3.t1.r1.c6">135</td></tr><tr><td data-i18n="s3.t1.r2.c0">O-ring missing</td><td data-i18n="s3.t1.r2.c1">Leak at pressure</td><td class="num" data-i18n="s3.t1.r2.c2">8</td><td data-i18n="s3.t1.r2.c3">Manual fitment skip</td><td class="num" data-i18n="s3.t1.r2.c4">2</td><td class="num" data-i18n="s3.t1.r2.c5">6</td><td class="num" data-i18n="s3.t1.r2.c6">96</td></tr><tr><td data-i18n="s3.t1.r3.c0">Wrong firmware</td><td data-i18n="s3.t1.r3.c1">Wrong speed curve</td><td class="num" data-i18n="s3.t1.r3.c2">9</td><td data-i18n="s3.t1.r3.c3">Two part numbers in one bin</td><td class="num" data-i18n="s3.t1.r3.c4">2</td><td class="num" data-i18n="s3.t1.r3.c5">3</td><td class="num" data-i18n="s3.t1.r3.c6">54</td></tr></tbody></table></div>
+<p data-i18n="s3.p2">Sorted by RPN, the crack is first and that happens to be right. But the label outranks the missing O-ring despite a severity of 3 against 8, and the firmware error — a severity 9 — sits last. Sorting by RPN alone would put the team's attention in the wrong order.</p>
+<div class="tablewrap"><table><thead><tr><th data-i18n="s3.t2.h0">Priority</th><th data-i18n="s3.t2.h1">Mode</th><th data-i18n="s3.t2.h2">Action</th><th data-i18n="s3.t2.h3">New S/O/D</th></tr></thead><tbody><tr><td class="num" data-i18n="s3.t2.r0.c0">1</td><td data-i18n="s3.t2.r0.c1">Housing crack</td><td data-i18n="s3.t2.r0.c2">Add porosity inspection at the casting source, and a 100% pressure test with a calibrated gauge</td><td class="num" data-i18n="s3.t2.r0.c3">10 / 2 / 3 = 60</td></tr><tr><td class="num" data-i18n="s3.t2.r1.c0">2</td><td data-i18n="s3.t2.r1.c1">O-ring missing</td><td data-i18n="s3.t2.r1.c2">Poka-yoke: fixture that will not close without the ring</td><td class="num" data-i18n="s3.t2.r1.c3">8 / 1 / 2 = 16</td></tr><tr><td class="num" data-i18n="s3.t2.r2.c0">3</td><td data-i18n="s3.t2.r2.c1">Wrong firmware</td><td data-i18n="s3.t2.r2.c2">Separate bins and a scan check before flashing</td><td class="num" data-i18n="s3.t2.r2.c3">9 / 1 / 2 = 18</td></tr><tr><td class="num" data-i18n="s3.t2.r3.c0">4</td><td data-i18n="s3.t2.r3.c1">Label smudged</td><td data-i18n="s3.t2.r3.c2">Ink viscosity control chart; accept the remaining risk</td><td class="num" data-i18n="s3.t2.r3.c3">3 / 4 / 5 = 60</td></tr></tbody></table></div>
+<p data-i18n="s3.p3">Note what changed and what did not. Severity almost never moves: a crack is still a crack. The gains come from occurrence (removing the cause) and detection (catching it earlier). Any action plan that claims a lower severity should be challenged — usually the team has redefined the effect rather than improved the product.</p>
+<h2 id="use" data-i18n="s4.h">4. Making it a working document</h2>
+<ul><li data-i18n="s4.l1.i1">Start from the process flow, one row per step, so no step is skipped. A blank row is an invitation nobody accepts.</li><li data-i18n="s4.l1.i2">Have the person who does the work in the room. Their occurrence estimates are closer than the engineer's optimism.</li><li data-i18n="s4.l1.i3">Record the evidence behind each occurrence score: complaint counts, scrap data, a test. Without it, occurrence is opinion on a 1–10 scale.</li><li data-i18n="s4.l1.i4">Close the loop: every action gets an owner, a date, and a re-score. An FMEA with open actions and no re-score cannot show that risk fell.</li><li data-i18n="s4.l1.i5">Review it when the design, process or supplier changes, and after every field failure. A three-year-old FMEA describes a product you no longer make.</li></ul>
+<h2 id="faq" data-i18n="faq.h">Questions that come up on the floor</h2>
+<h3 data-i18n="faq.q1">Is a higher RPN always worse?</h3>
+<p data-i18n="faq.a1">No. RPN mixes severity with frequency and detectability, and the multiplication lets a nuisance score high. Read severity first for any row at 9 or 10, then use RPN or action priority to order the rest.</p>
+<h3 data-i18n="faq.q2">Who should own the FMEA?</h3>
+<p data-i18n="faq.a2">A named engineer for the document, with the cross-functional team owning the content. If it is owned by one department alone, the effect and cause columns reflect that department's blind spots.</p>
+<h3 data-i18n="faq.q3">How many failure modes should an FMEA have?</h3>
+<p data-i18n="faq.a3">As many as the flow has credible failure modes — usually several per step for a complex product. A short FMEA is often an unfinished one, but padding it with implausible modes is worse than leaving them out.</p>
+<h2 id="related" data-i18n="rel.h">Related guides</h2>
+<ul class="rel"><li data-i18n="rel.1"><a href="/guides/poka-yoke.html">Poka-yoke</a> — make the defect impossible, not unlikely</li><li data-i18n="rel.2"><a href="/guides/a3-problem-solving.html">A3 problem solving</a> — one page that forces clear thinking</li><li data-i18n="rel.3"><a href="/guides/tpm.html">TPM and autonomous maintenance</a> — keeping the equipment able to run</li></ul>
+<div class="cta"><div><p class="ct" data-i18n="cta.t">Measure the loss the failure modes cause</p><p class="cs" data-i18n="cta.s">FMEA ranks the risk; OEE shows what it costs. Put the shift numbers in and see the quality loss.</p></div><a href="/#oee" data-i18n="cta.a">Open the OEE calculator →</a></div>
+<nav class="pager" aria-label="Guides">
+<a href="/guides/msa-gauge-rr.html"><span class="pl" data-i18n="pager.prev">Previous</span><span class="pt" data-i18n="pager.prev.t">Gauge R&R and MSA</span></a>
+<a href="/guides/doe.html"><span class="pl" data-i18n="pager.next">Next</span><span class="pt" data-i18n="pager.next.t">Design of experiments</span></a>
+</nav>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <div class="bname">IE Field Kit</div>
+      <p data-i18n="foot.note">No account, no tracking. Every calculation runs in your browser and saved results stay on your device.</p>
+    </div>
+    <nav class="foot-links" aria-label="Site information">
+      <a href="/" data-i18n="nav.calc">Calculators</a>
+      <a href="/guides/" data-i18n="foot.guides">Guides</a>
+      <a href="/about.html" data-i18n="foot.about">About</a>
+      <a href="/privacy.html" data-i18n="foot.privacy">Privacy Policy</a>
+      <a href="/contact.html" data-i18n="foot.contact">Contact</a>
+      <a href="/games/" data-i18n="foot.games">Games</a>
+      <a href="/chajazak/" data-i18n="foot.chajazak">Chajazak app</a>
+      <a href="https://www.youtube.com/@Marin78826" target="_blank" rel="noopener">YouTube · @Marin78826</a>
+    </nav>
+    <p class="copy" data-i18n="foot.rights">© 2026 IE Field Kit · Built by an industrial engineer · Content and videos © @Marin78826</p>
+  </div>
+</footer>
+
+<script type="application/json" id="i18n-kr">
+{
+  "brand.tag": "산업공학 엔지니어를 위한 현장 계산기",
+  "nav.calc": "계산기",
+  "nav.guides": "가이드",
+  "nav.games": "게임",
+  "lang.label": "언어",
+  "foot.note": "회원가입도 추적도 없습니다. 계산은 브라우저 안에서만 이루어지고 저장한 결과는 이 기기에 남습니다.",
+  "foot.guides": "가이드",
+  "foot.about": "소개",
+  "foot.privacy": "개인정보 처리방침",
+  "foot.contact": "문의",
+  "foot.games": "게임",
+  "foot.chajazak": "차자작 앱",
+  "foot.rights": "© 2026 IE Field Kit · 현장에서 쓴 도구 · 콘텐츠 © @Marin78826",
+  "crumb.guides": "가이드",
+  "crumb.here": "FMEA",
+  "kicker": "방법론 가이드 19 · 품질 기획",
+  "h1": "FMEA: 스스로를 속이지 않고 고장모드 점수 매기기",
+  "lede": "FMEA는 무엇이 잘못될 수 있고, 얼마나 나쁘고, 알아챌 수 있는지에 대한 구조화된 논증입니다. 가치는 산수보다 세 가지 점수의 정직함에 달려 있습니다.",
+  "meta.time": "약 11분",
+  "meta.level": "수준: 여러 부서가 함께",
+  "meta.updated": "2026년 12월 11일 갱신",
+  "toc.t": "이 페이지에서",
+  "rel.h": "관련 가이드",
+  "pager.prev": "이전 가이드",
+  "pager.next": "다음 가이드",
+  "cta.t": "고장모드가 만드는 로스를 재세요",
+  "cta.s": "FMEA는 리스크 순서를, OEE는 그 비용을 보여 줍니다. 교대조 숫자를 넣어 품질 로스를 보세요.",
+  "cta.a": "OEE 계산기 열기 →",
+  "s1.h": "1. 중요한 열",
+  "s1.p1": "각 행은 하나의 기능이 실패하는 방식 하나를 설명합니다. 왼쪽부터 품목과 기능, 고장모드(어떻게 실패하는가), 고객이나 다음 공정에 대한 영향, 그 영향의 심각도, 원인, 그 원인의 발생도, 현재 예방 관리, 현재 검출 관리, 검출도 점수입니다. 순서는 의도적입니다. 영향이 원인보다 먼저입니다. 심각도는 원인이 아니라 영향의 성질이기 때문입니다.",
+  "s1.t1.h0": "점수",
+  "s1.t1.h1": "심각도(고객 영향)",
+  "s1.t1.h2": "발생도(원인 빈도)",
+  "s1.t1.h3": "검출도(유출 가능성)",
+  "s1.t1.r0.c0": "1~3",
+  "s1.t1.r0.c1": "약간의 불편, 기능 손실 없음",
+  "s1.t1.r0.c2": "매우 낮음, 능력 있는 공정",
+  "s1.t1.r0.c3": "거의 확실히 검출",
+  "s1.t1.r1.c0": "4~6",
+  "s1.t1.r1.c1": "기능 저하, 고객 재작업",
+  "s1.t1.r1.c2": "보통, 이따금",
+  "s1.t1.r1.c3": "보통, 샘플링 검사",
+  "s1.t1.r2.c0": "7~8",
+  "s1.t1.r2.c1": "주 기능 상실, 클레임",
+  "s1.t1.r2.c2": "높음, 빈번",
+  "s1.t1.r2.c3": "낮음, 우연히만",
+  "s1.t1.r3.c0": "9~10",
+  "s1.t1.r3.c1": "안전·법규 위반, 경고 유무와 무관",
+  "s1.t1.r3.c2": "매우 높음, 거의 항상",
+  "s1.t1.r3.c3": "관리 없음 또는 검출 불가",
+  "s1.p2": "점수를 매기기 전에 자사 제품에 맞는 기준표를 쓰고 팀 전체가 같은 표를 쓰세요. 대부분의 FMEA 논쟁은 제품에 대한 것이 아니라, 한 사람의 8과 다른 사람의 6이 같은 뜻이 아니라는 데서 옵니다. 공유 기준표가 어떤 토론보다 빨리 그 논쟁을 끝냅니다.",
+  "s2.h": "2. RPN과 그 함정",
+  "s2.f1": "RPN = 심각도 × 발생도 × 검출도   (각 1~10, 따라서 1~1000)",
+  "s2.p1": "RPN은 편리하면서 동시에 오해를 부릅니다. 곱이기 때문에 잦은 외관 불량(S 3, O 9, D 5 = 135)이 드물지만 심각한 고장(S 8, O 2, D 6 = 96)보다 위에 올 수 있습니다. RPN으로 정렬해 상위 10개만 처리하는 팀은 라벨을 닦는 데 분기를 쓰는 동안 안전 관련 고장을 기다리게 합니다.",
+  "s2.ch1": "2019년의 변화",
+  "s2.cp1": "AIAG-VDA는 RPN 기준값을 심각도를 먼저 읽고 발생도·검출도를 함께 보는 조치 우선순위 표로 바꿨습니다. 반드시 채택할 필요는 없지만, RPN과 무관하게 심각도 9~10 행을 어떻게 다룰지는 명시적으로 정해야 합니다.",
+  "s3.h": "3. 계산 예시",
+  "s3.p1": "펌프 하우징에 그럴듯한 고장모드가 네 가지 있습니다. 팀이 위 기준표로 점수를 매깁니다.",
+  "s3.t1.h0": "고장모드",
+  "s3.t1.h1": "영향",
+  "s3.t1.h2": "S",
+  "s3.t1.h3": "원인",
+  "s3.t1.h4": "O",
+  "s3.t1.h5": "D",
+  "s3.t1.h6": "RPN",
+  "s3.t1.r0.c0": "하우징 균열",
+  "s3.t1.r0.c1": "누유, 기능 상실",
+  "s3.t1.r0.c2": "10",
+  "s3.t1.r0.c3": "주조 기공",
+  "s3.t1.r0.c4": "3",
+  "s3.t1.r0.c5": "7",
+  "s3.t1.r0.c6": "210",
+  "s3.t1.r1.c0": "라벨 번짐",
+  "s3.t1.r1.c1": "외관, 기능 손실 없음",
+  "s3.t1.r1.c2": "3",
+  "s3.t1.r1.c3": "잉크 점도 변화",
+  "s3.t1.r1.c4": "9",
+  "s3.t1.r1.c5": "5",
+  "s3.t1.r1.c6": "135",
+  "s3.t1.r2.c0": "O링 누락",
+  "s3.t1.r2.c1": "압력 누유",
+  "s3.t1.r2.c2": "8",
+  "s3.t1.r2.c3": "수작업 장착 누락",
+  "s3.t1.r2.c4": "2",
+  "s3.t1.r2.c5": "6",
+  "s3.t1.r2.c6": "96",
+  "s3.t1.r3.c0": "펌웨어 오적용",
+  "s3.t1.r3.c1": "속도 곡선 오류",
+  "s3.t1.r3.c2": "9",
+  "s3.t1.r3.c3": "한 통에 두 품번",
+  "s3.t1.r3.c4": "2",
+  "s3.t1.r3.c5": "3",
+  "s3.t1.r3.c6": "54",
+  "s3.p2": "RPN 순으로 보면 균열이 첫째이고 그것은 우연히도 옳습니다. 하지만 라벨은 심각도 3 대 8인 O링 누락보다 위에 있고, 심각도 9인 펌웨어 오적용은 맨 아래입니다. RPN만으로 정렬하면 팀의 관심이 틀린 순서로 갑니다.",
+  "s3.t2.h0": "우선순위",
+  "s3.t2.h1": "모드",
+  "s3.t2.h2": "조치",
+  "s3.t2.h3": "새 S/O/D",
+  "s3.t2.r0.c0": "1",
+  "s3.t2.r0.c1": "하우징 균열",
+  "s3.t2.r0.c2": "주조 원천에 기공 검사 추가, 교정된 게이지로 전수 압력시험",
+  "s3.t2.r0.c3": "10 / 2 / 3 = 60",
+  "s3.t2.r1.c0": "2",
+  "s3.t2.r1.c1": "O링 누락",
+  "s3.t2.r1.c2": "포카요케: 링 없이는 닫히지 않는 치공구",
+  "s3.t2.r1.c3": "8 / 1 / 2 = 16",
+  "s3.t2.r2.c0": "3",
+  "s3.t2.r2.c1": "펌웨어 오적용",
+  "s3.t2.r2.c2": "통 분리, 플래싱 전 스캔 확인",
+  "s3.t2.r2.c3": "9 / 1 / 2 = 18",
+  "s3.t2.r3.c0": "4",
+  "s3.t2.r3.c1": "라벨 번짐",
+  "s3.t2.r3.c2": "잉크 점도 관리도, 남은 리스크는 수용",
+  "s3.t2.r3.c3": "3 / 4 / 5 = 60",
+  "s3.p3": "무엇이 바뀌고 무엇이 그대로인지 보세요. 심각도는 거의 움직이지 않습니다. 균열은 여전히 균열입니다. 성과는 발생도(원인 제거)와 검출도(더 일찍 발견)에서 나옵니다. 심각도가 낮아졌다고 주장하는 조치 계획은 의심해 보세요. 대개 제품을 개선한 것이 아니라 영향을 다시 정의한 것입니다.",
+  "s4.h": "4. 살아 있는 문서로 만들기",
+  "s4.l1.i1": "공정 흐름에서 시작해 단계마다 한 행씩 두어 빠지는 단계가 없게 합니다. 빈 행은 아무도 받아들이지 않는 초대입니다.",
+  "s4.l1.i2": "그 일을 하는 사람을 방에 들입니다. 그들의 발생도 추정이 엔지니어의 낙관보다 정확합니다.",
+  "s4.l1.i3": "각 발생도 점수의 근거를 적습니다. 클레임 수, 폐기 데이터, 시험. 없으면 발생도는 1~10 척도의 의견입니다.",
+  "s4.l1.i4": "순환을 닫습니다. 모든 조치에 담당자, 날짜, 재점수가 붙습니다. 미완 조치가 있고 재점수가 없는 FMEA는 리스크가 줄었다는 것을 보여 줄 수 없습니다.",
+  "s4.l1.i5": "설계·공정·공급사가 바뀔 때, 그리고 모든 필드 고장 후에 검토합니다. 3년 된 FMEA는 더 이상 만들지 않는 제품을 설명합니다.",
+  "toc.1": "중요한 열",
+  "toc.2": "RPN과 그 함정",
+  "toc.3": "계산 예시",
+  "toc.4": "살아 있는 문서로 만들기",
+  "faq.h": "현장에서 자주 나오는 질문",
+  "faq.q1": "RPN이 높으면 항상 더 나쁜가요?",
+  "faq.a1": "아니요. RPN은 심각도를 빈도·검출 가능성과 섞고, 곱셈 때문에 사소한 것이 높게 나올 수 있습니다. 심각도 9~10인 행은 먼저 심각도로 읽고, 나머지 순서를 RPN이나 조치 우선순위로 정하세요.",
+  "faq.q2": "FMEA는 누가 주관해야 하나요?",
+  "faq.a2": "문서는 이름이 있는 엔지니어가 관리하되 내용은 여러 부서 팀이 소유해야 합니다. 한 부서만 소유하면 영향과 원인 열이 그 부서의 사각지대를 반영합니다.",
+  "faq.q3": "FMEA에 고장모드가 몇 개나 있어야 하나요?",
+  "faq.a3": "흐름에 그럴듯한 고장모드가 있는 만큼입니다. 복잡한 제품은 단계마다 여러 개인 경우가 많습니다. 짧은 FMEA는 대개 미완성이지만, 그럴듯하지 않은 모드로 채우는 것은 빼는 것보다 나쁩니다.",
+  "rel.1": "<a href=\"/guides/poka-yoke.html\">포카요케(실수방지)</a> — 불량을 드물게가 아니라 불가능하게",
+  "rel.2": "<a href=\"/guides/a3-problem-solving.html\">A3 문제해결</a> — 생각을 정리하게 만드는 한 장",
+  "rel.3": "<a href=\"/guides/tpm.html\">TPM과 자주보전</a> — 설비가 돌 수 있는 상태를 유지하기",
+  "pager.prev.t": "게이지 R&R과 측정시스템분석",
+  "pager.next.t": "실험계획법"
+}
+</script>
+</body>
+</html>

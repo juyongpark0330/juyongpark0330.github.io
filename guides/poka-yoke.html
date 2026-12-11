@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="light"
+      data-title-en="Poka-yoke: devices that make the error impossible — IE Field Kit"
+      data-title-kr="포카요케: 실수를 불가능하게 만드는 장치 — IE Field Kit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poka-yoke: devices that make the error impossible — IE Field Kit</title>
+<meta name="description" content="Prevention versus detection, the three poka-yoke methods — contact, fixed value and motion step — a fixture that pays back in five months, and why devices get bypassed." data-desc-kr="예방과 검출, 접촉·정수·동작 단계의 세 가지 방식, 5개월에 회수되는 치공구, 장치가 우회되는 이유.">
+<meta name="theme-color" content="#0b1626">
+<meta name="google-adsense-account" content="ca-pub-4320194362581074">
+<link rel="canonical" href="https://juyongpark0330.github.io/guides/poka-yoke.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M9 23V9h3v14H9zm6 0V9h3l5 8V9h3v14h-3l-5-8v8h-3z' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IE Field Kit">
+<meta property="og:title" content="Poka-yoke: devices that make the error impossible">
+<meta property="og:description" content="Prevention versus detection, the three poka-yoke methods — contact, fixed value and motion step — a fixture that pays back in five months, and why devices get bypassed.">
+<meta property="og:url" content="https://juyongpark0330.github.io/guides/poka-yoke.html">
+<meta name="twitter:card" content="summary">
+<script>
+try{
+  var st=localStorage.getItem('iekit.theme.v1');
+  if(st==='dark'||(!st&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){
+    document.documentElement.dataset.theme='dark';
+  }
+}catch(e){}
+</script>
+<link rel="stylesheet" href="/assets/doc.css">
+<script src="/assets/doc.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4320194362581074" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Poka-yoke: devices that make the error impossible",
+ "description": "Prevention versus detection, the three poka-yoke methods — contact, fixed value and motion step — a fixture that pays back in five months, and why devices get bypassed.",
+ "url": "https://juyongpark0330.github.io/guides/poka-yoke.html",
+ "inLanguage": [
+  "en",
+  "ko"
+ ],
+ "datePublished": "2026-12-11",
+ "dateModified": "2026-12-11",
+ "author": {
+  "@type": "Person",
+  "name": "@Marin78826",
+  "url": "https://www.youtube.com/@Marin78826"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "IE Field Kit",
+  "url": "https://juyongpark0330.github.io/"
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "IE Field Kit",
+  "url": "https://juyongpark0330.github.io/"
+ },
+ "about": [
+  "Poka-yoke",
+  "Mistake-proofing"
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is poka-yoke only for manual assembly?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It applies to paperwork (a form that cannot be submitted incomplete), software (a field that will not accept an invalid code), and logistics (a tote that only fits the right shelf). Any process where a predictable error exists is a candidate."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much should I spend?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Start with the payback: device cost divided by monthly loss. Under 12 months is usually an easy case; over 36 months needs a severity or safety argument. Cheap shape-based devices usually beat expensive sensors."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What if operators resist the device?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Find out what it costs them. Usually the device adds a motion, a wait or a false alarm. Fix that, or the resistance is correct and the design is wrong."
+   }
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "IE Field Kit",
+   "item": "https://juyongpark0330.github.io/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Guides",
+   "item": "https://juyongpark0330.github.io/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Poka-yoke: devices that make the error impossible",
+   "item": "https://juyongpark0330.github.io/guides/poka-yoke.html"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true">IE</span>
+      <span>
+        <span class="bname">IE Field Kit</span>
+        <span class="btag" data-i18n="brand.tag">Shop-floor calculators for industrial engineers</span>
+      </span>
+    </a>
+    <div class="tools">
+      <a class="ghost" href="/" data-i18n="nav.calc">Calculators</a>
+      <a class="ghost" href="/guides/" data-i18n="nav.guides" aria-current="page">Guides</a>
+      <a class="ghost" href="/games/" data-i18n="nav.games">Games</a>
+      <div class="seg" role="group" aria-label="Language" data-i18n-aria="lang.label">
+        <button class="langbtn on" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="langbtn" type="button" data-lang="kr" aria-pressed="false">한국어</button>
+      </div>
+      <button class="iconbtn" type="button" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article class="doc">
+<p class="crumb"><a href="/guides/" data-i18n="crumb.guides">Guides</a><span aria-hidden="true">/</span><span data-i18n="crumb.here">Poka-yoke</span></p>
+<span class="kicker" data-i18n="kicker">Method guide 13 · Built-in quality</span>
+<h1 data-i18n="h1">Poka-yoke: devices that make the error impossible</h1>
+<p class="lede" data-i18n="lede">Telling people to be careful is not a control. Poka-yoke changes the process so that the error cannot be made, or cannot leave the station — and it costs far less than most teams expect.</p>
+<p class="meta-line">
+  <span data-i18n="meta.time">About 9 minutes to read</span>
+  <span data-i18n="meta.level">Level: operator and tooling engineer</span>
+  <span data-i18n="meta.updated">Updated 11 December 2026</span>
+</p>
+<div class="toc"><p class="tt" data-i18n="toc.t">On this page</p><ol>
+<li><a href="#levels" data-i18n="toc.1">Three levels of protection</a></li><li><a href="#methods" data-i18n="toc.2">The three methods</a></li><li><a href="#example" data-i18n="toc.3">A device that pays for itself</a></li><li><a href="#bypass" data-i18n="toc.4">Why devices get bypassed</a></li><li><a href="#mistakes" data-i18n="toc.5">Common mistakes</a></li></ol></div>
+<h2 id="levels" data-i18n="s1.h">1. Three levels of protection</h2>
+<div class="tablewrap"><table><thead><tr><th data-i18n="s1.t1.h0">Level</th><th data-i18n="s1.t1.h1">What it does</th><th data-i18n="s1.t1.h2">Example</th></tr></thead><tbody><tr><td class="num" data-i18n="s1.t1.r0.c0">Prevent at source</td><td class="num" data-i18n="s1.t1.r0.c1">The error cannot be made</td><td data-i18n="s1.t1.r0.c2">A fixture that only accepts the part one way round</td></tr><tr><td class="num" data-i18n="s1.t1.r1.c0">Detect at the station</td><td class="num" data-i18n="s1.t1.r1.c1">The error is caught before the part leaves</td><td data-i18n="s1.t1.r1.c2">A sensor that stops the press if the part is not seated</td></tr><tr><td class="num" data-i18n="s1.t1.r2.c0">Detect downstream</td><td class="num" data-i18n="s1.t1.r2.c1">The error is caught later, with cost</td><td data-i18n="s1.t1.r2.c2">100% end-of-line gauge</td></tr></tbody></table></div>
+<p data-i18n="s1.p1">Only the first level removes the defect. The second removes the escape. The third is inspection with extra steps and should be a temporary measure while a better device is built. When a team presents a poka-yoke that is really a reminder or a double-check, ask which level it is.</p>
+<h2 id="methods" data-i18n="s2.h">2. The three methods</h2>
+<ul><li data-i18n="s2.l1.i1"><b>Contact</b> — the part physically cannot be placed wrongly: asymmetrical pins, a shaped nest, a different hole spacing for left and right. Cheap, robust, and the best choice when geometry allows.</li><li data-i18n="s2.l1.i2"><b>Fixed value</b> — a count or weight must match: a dispenser that releases exactly four screws, a scale that rejects a carton with a missing part.</li><li data-i18n="s2.l1.i3"><b>Motion step</b> — the sequence cannot skip a step: the next operation will not start until the previous one is complete, or a tool is held in a way that prevents the skip.</li></ul>
+<div class="callout"><p class="ch" data-i18n="s2.ch1">The cheapest device is a shape</p><p data-i18n="s2.cp1">Before buying sensors, ask the tooling engineer whether a pin, a slot or an offset can make the wrong assembly physically impossible. A shape costs once and cannot be ignored; a sensor costs again every time it fails.</p></div>
+<h2 id="example" data-i18n="s3.h">3. A device that pays for itself</h2>
+<p data-i18n="s3.p1">A bracket is assembled with two identical-looking spacers, 12 mm and 15 mm. Operators occasionally fit the wrong one; the defect is found at final test, after the bracket is buried inside the product.</p>
+<div class="tablewrap"><table><thead><tr><th data-i18n="s3.t1.h0">Item</th><th data-i18n="s3.t1.h1">Before</th><th data-i18n="s3.t1.h2">After</th></tr></thead><tbody><tr><td data-i18n="s3.t1.r0.c0">Wrong spacer escapes</td><td class="num" data-i18n="s3.t1.r0.c1">30 per month</td><td class="num" data-i18n="s3.t1.r0.c2">0 observed in 6 months</td></tr><tr><td data-i18n="s3.t1.r1.c0">Scrap and rework cost</td><td class="num" data-i18n="s3.t1.r1.c1">240,000 KRW per month</td><td class="num" data-i18n="s3.t1.r1.c2">0</td></tr><tr><td data-i18n="s3.t1.r2.c0">Device cost</td><td class="num" data-i18n="s3.t1.r2.c1">—</td><td class="num" data-i18n="s3.t1.r2.c2">1,200,000 KRW</td></tr><tr><td data-i18n="s3.t1.r3.c0">Payback</td><td class="num" data-i18n="s3.t1.r3.c1">—</td><td class="num" data-i18n="s3.t1.r3.c2">5 months</td></tr></tbody></table></div>
+<p data-i18n="s3.p2">The device is a nest with two different pin diameters: the 12 mm spacer drops into the 12 mm pin and the 15 mm spacer physically will not. No sensor, no software, no training. The cost is a machined block and half a day of tooling time.</p>
+<p data-i18n="s3.p3">Note the payback arithmetic: 1,200,000 ÷ 240,000 = 5 months. Most poka-yoke business cases look like this, and they are rejected not because the arithmetic is wrong but because nobody wrote it down. A device with a five-month payback that removes a chronic annoyance should be an easy yes.</p>
+<h2 id="bypass" data-i18n="s4.h">4. Why devices get bypassed</h2>
+<p data-i18n="s4.p1">A poka-yoke that stops the line for a false alarm will be taped over within a week. Design for the false-positive rate first: a device that rejects one good part in a hundred will be defeated; one that rejects one in ten thousand will be trusted.</p>
+<ul><li data-i18n="s4.l1.i1">No reset procedure. If clearing the device needs a supervisor, the operator finds a way around it at 3 a.m.</li><li data-i18n="s4.l1.i2">Slower than the error. If the correct method takes longer than fixing the defect, the device is competing with the operator's judgment and losing.</li><li data-i18n="s4.l1.i3">Not in the standard. A device that is not in the standard work sheet is an obstacle, not a control.</li><li data-i18n="s4.l1.i4">No ownership. Every device needs someone who checks it monthly and a date on it.</li></ul>
+<h2 id="mistakes" data-i18n="s5.h">5. Common mistakes</h2>
+<ul><li data-i18n="s5.l1.i1">Calling a checklist a poka-yoke. A checklist depends on memory, which is the source of the error.</li><li data-i18n="s5.l1.i2">Building the device for the current part only, with no thought for the next variant. It gets removed at the next model change.</li><li data-i18n="s5.l1.i3">Adding detection downstream and calling it prevention. The cost of the defect is already in the product.</li><li data-i18n="s5.l1.i4">Ignoring the human side of the alarm. Who responds, in what time, and what do they do? A device without a response is a noise source.</li><li data-i18n="s5.l1.i5">Never measuring the false-alarm rate. Without it, nobody knows whether the device is protecting or annoying.</li></ul>
+<h2 id="faq" data-i18n="faq.h">Questions that come up on the floor</h2>
+<h3 data-i18n="faq.q1">Is poka-yoke only for manual assembly?</h3>
+<p data-i18n="faq.a1">No. It applies to paperwork (a form that cannot be submitted incomplete), software (a field that will not accept an invalid code), and logistics (a tote that only fits the right shelf). Any process where a predictable error exists is a candidate.</p>
+<h3 data-i18n="faq.q2">How much should I spend?</h3>
+<p data-i18n="faq.a2">Start with the payback: device cost divided by monthly loss. Under 12 months is usually an easy case; over 36 months needs a severity or safety argument. Cheap shape-based devices usually beat expensive sensors.</p>
+<h3 data-i18n="faq.q3">What if operators resist the device?</h3>
+<p data-i18n="faq.a3">Find out what it costs them. Usually the device adds a motion, a wait or a false alarm. Fix that, or the resistance is correct and the design is wrong.</p>
+<h2 id="related" data-i18n="rel.h">Related guides</h2>
+<ul class="rel"><li data-i18n="rel.1"><a href="/guides/standard-work.html">Standard work</a> — the baseline any improvement is measured against</li><li data-i18n="rel.2"><a href="/guides/fmea.html">FMEA and risk priority</a> — finding the failure before the customer does</li><li data-i18n="rel.3"><a href="/guides/jidoka-andon.html">Jidoka and andon</a> — stop the line before the defect travels</li></ul>
+<div class="cta"><div><p class="ct" data-i18n="cta.t">Price the defect the device prevents</p><p class="cs" data-i18n="cta.s">Quality loss is visible in OEE. Put the reject count in and see what it costs per shift.</p></div><a href="/#oee" data-i18n="cta.a">Open the OEE calculator →</a></div>
+<nav class="pager" aria-label="Guides">
+<a href="/guides/five-s.html"><span class="pl" data-i18n="pager.prev">Previous</span><span class="pt" data-i18n="pager.prev.t">5S</span></a>
+<a href="/guides/kaizen.html"><span class="pl" data-i18n="pager.next">Next</span><span class="pt" data-i18n="pager.next.t">Kaizen</span></a>
+</nav>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <div class="bname">IE Field Kit</div>
+      <p data-i18n="foot.note">No account, no tracking. Every calculation runs in your browser and saved results stay on your device.</p>
+    </div>
+    <nav class="foot-links" aria-label="Site information">
+      <a href="/" data-i18n="nav.calc">Calculators</a>
+      <a href="/guides/" data-i18n="foot.guides">Guides</a>
+      <a href="/about.html" data-i18n="foot.about">About</a>
+      <a href="/privacy.html" data-i18n="foot.privacy">Privacy Policy</a>
+      <a href="/contact.html" data-i18n="foot.contact">Contact</a>
+      <a href="/games/" data-i18n="foot.games">Games</a>
+      <a href="/chajazak/" data-i18n="foot.chajazak">Chajazak app</a>
+      <a href="https://www.youtube.com/@Marin78826" target="_blank" rel="noopener">YouTube · @Marin78826</a>
+    </nav>
+    <p class="copy" data-i18n="foot.rights">© 2026 IE Field Kit · Built by an industrial engineer · Content and videos © @Marin78826</p>
+  </div>
+</footer>
+
+<script type="application/json" id="i18n-kr">
+{
+  "brand.tag": "산업공학 엔지니어를 위한 현장 계산기",
+  "nav.calc": "계산기",
+  "nav.guides": "가이드",
+  "nav.games": "게임",
+  "lang.label": "언어",
+  "foot.note": "회원가입도 추적도 없습니다. 계산은 브라우저 안에서만 이루어지고 저장한 결과는 이 기기에 남습니다.",
+  "foot.guides": "가이드",
+  "foot.about": "소개",
+  "foot.privacy": "개인정보 처리방침",
+  "foot.contact": "문의",
+  "foot.games": "게임",
+  "foot.chajazak": "차자작 앱",
+  "foot.rights": "© 2026 IE Field Kit · 현장에서 쓴 도구 · 콘텐츠 © @Marin78826",
+  "crumb.guides": "가이드",
+  "crumb.here": "포카요케",
+  "kicker": "방법론 가이드 13 · 내재 품질",
+  "h1": "포카요케: 실수를 불가능하게 만드는 장치",
+  "lede": "조심하라고 말하는 것은 관리가 아닙니다. 포카요케는 실수를 할 수 없게, 또는 실수가 공정을 떠날 수 없게 공정을 바꿉니다. 그리고 대개 팀이 생각하는 것보다 훨씬 쌉니다.",
+  "meta.time": "약 9분",
+  "meta.level": "수준: 작업자와 치공구 엔지니어",
+  "meta.updated": "2026년 12월 11일 갱신",
+  "toc.t": "이 페이지에서",
+  "rel.h": "관련 가이드",
+  "pager.prev": "이전 가이드",
+  "pager.next": "다음 가이드",
+  "cta.t": "장치가 막는 불량의 값을 매기세요",
+  "cta.s": "품질 로스는 OEE에 보입니다. 불량 수를 넣으면 교대조당 비용이 나옵니다.",
+  "cta.a": "OEE 계산기 열기 →",
+  "s1.h": "1. 보호의 세 수준",
+  "s1.t1.h0": "수준",
+  "s1.t1.h1": "하는 일",
+  "s1.t1.h2": "예",
+  "s1.t1.r0.c0": "원천 예방",
+  "s1.t1.r0.c1": "실수를 할 수 없음",
+  "s1.t1.r0.c2": "부품을 한 방향으로만 받는 치공구",
+  "s1.t1.r1.c0": "공정 검출",
+  "s1.t1.r1.c1": "부품이 공정을 떠나기 전에 잡음",
+  "s1.t1.r1.c2": "부품이 안착되지 않으면 프레스를 멈추는 센서",
+  "s1.t1.r2.c0": "후속 검출",
+  "s1.t1.r2.c1": "나중에 잡지만 비용이 듦",
+  "s1.t1.r2.c2": "전수 최종 검사",
+  "s1.p1": "첫 수준만 불량을 없앱니다. 둘째는 유출을 없앱니다. 셋째는 단계가 늘어난 검사이며 더 나은 장치를 만드는 동안의 임시 조치여야 합니다. 당부나 이중 확인일 뿐인 포카요케가 제안되면 어느 수준인지 물으세요.",
+  "s2.h": "2. 세 가지 방식",
+  "s2.l1.i1": "<b>접촉</b> — 부품이 물리적으로 잘못 놓일 수 없습니다. 비대칭 핀, 모양이 있는 안착부, 좌우 구멍 간격 차이. 싸고 강건하며 형상이 허락하면 최선입니다.",
+  "s2.l1.i2": "<b>정수</b> — 개수나 무게가 맞아야 합니다. 나사 네 개를 정확히 내놓는 디스펜서, 누락 부품이 있는 상자를 거부하는 저울.",
+  "s2.l1.i3": "<b>동작 단계</b> — 순서를 건너뛸 수 없습니다. 앞 공정이 끝나야 다음이 시작되거나, 건너뛰기를 막는 방식으로 공구가 잡힙니다.",
+  "s2.ch1": "가장 싼 장치는 형상",
+  "s2.cp1": "센서를 사기 전에 치공구 엔지니어에게 핀·슬롯·오프셋으로 잘못된 조립을 물리적으로 불가능하게 만들 수 있는지 물으세요. 형상은 한 번 들고 무시할 수 없으며, 센서는 고장 때마다 다시 듭니다.",
+  "s3.h": "3. 스스로 값을 회수하는 장치",
+  "s3.p1": "브래킷에 12mm와 15mm의 비슷하게 생긴 스페이서 두 개를 조립합니다. 작업자가 이따금 잘못 끼우고, 불량은 제품 안에 브래킷이 묻힌 뒤 최종 검사에서 발견됩니다.",
+  "s3.t1.h0": "항목",
+  "s3.t1.h1": "전",
+  "s3.t1.h2": "후",
+  "s3.t1.r0.c0": "잘못된 스페이서 유출",
+  "s3.t1.r0.c1": "월 30건",
+  "s3.t1.r0.c2": "6개월간 0건",
+  "s3.t1.r1.c0": "폐기·재작업 비용",
+  "s3.t1.r1.c1": "월 240,000원",
+  "s3.t1.r1.c2": "0",
+  "s3.t1.r2.c0": "장치 비용",
+  "s3.t1.r2.c1": "—",
+  "s3.t1.r2.c2": "1,200,000원",
+  "s3.t1.r3.c0": "회수 기간",
+  "s3.t1.r3.c1": "—",
+  "s3.t1.r3.c2": "5개월",
+  "s3.p2": "장치는 핀 지름이 다른 안착부입니다. 12mm 스페이서는 12mm 핀에 들어가고 15mm는 물리적으로 들어가지 않습니다. 센서도 소프트웨어도 교육도 없습니다. 비용은 가공 블록 하나와 치공구 시간 반나절입니다.",
+  "s3.p3": "회수 계산을 보세요. 1,200,000 ÷ 240,000 = 5개월. 대부분의 포카요케 사업성은 이렇게 생겼고, 산수가 틀려서가 아니라 아무도 적지 않아서 거절됩니다. 만성적인 골칫거리를 없애는 5개월 회수 장치는 쉬운 승인이어야 합니다.",
+  "s4.h": "4. 장치가 우회되는 이유",
+  "s4.p1": "거짓 경보로 라인을 세우는 포카요케는 일주일 안에 테이프로 막힙니다. 먼저 거짓 양성률을 설계하세요. 좋은 부품 100개에 하나를 거부하는 장치는 무력화되고, 1만 개에 하나를 거부하는 장치는 신뢰받습니다.",
+  "s4.l1.i1": "해제 절차가 없음. 장치 해제에 관리자가 필요하면 작업자는 새벽 3시에 우회 방법을 찾습니다.",
+  "s4.l1.i2": "오류보다 느림. 올바른 방법이 불량을 고치는 것보다 오래 걸리면 장치는 작업자의 판단과 경쟁하다 집니다.",
+  "s4.l1.i3": "표준에 없음. 표준작업서에 없는 장치는 관리가 아니라 장애물입니다.",
+  "s4.l1.i4": "소유자가 없음. 모든 장치에는 월간 점검하는 사람과 날짜가 붙어야 합니다.",
+  "s5.h": "5. 흔한 실수",
+  "s5.l1.i1": "체크리스트를 포카요케라 부르기. 체크리스트는 기억에 의존하고, 기억이 오류의 원인입니다.",
+  "s5.l1.i2": "현재 부품만을 위한 장치를 만들어 다음 변종을 생각하지 않기. 다음 모델 변경 때 제거됩니다.",
+  "s5.l1.i3": "후속 검출을 추가하고 예방이라 부르기. 불량 비용은 이미 제품 안에 들어 있습니다.",
+  "s5.l1.i4": "경보의 사람 쪽을 무시하기. 누가, 언제까지, 무엇을 하는가? 대응 없는 장치는 소음원입니다.",
+  "s5.l1.i5": "거짓 경보율을 재지 않기. 없으면 장치가 보호하는지 괴롭히는지 아무도 모릅니다.",
+  "toc.1": "보호의 세 수준",
+  "toc.2": "세 가지 방식",
+  "toc.3": "스스로 값을 회수하는 장치",
+  "toc.4": "장치가 우회되는 이유",
+  "toc.5": "흔한 실수",
+  "faq.h": "현장에서 자주 나오는 질문",
+  "faq.q1": "포카요케는 수작업 조립에만 쓰나요?",
+  "faq.a1": "아니요. 서류(미완성으로 제출할 수 없는 양식), 소프트웨어(잘못된 코드를 받지 않는 필드), 물류(맞는 선반에만 들어가는 통)에도 적용됩니다. 예측 가능한 오류가 있는 모든 공정이 후보입니다.",
+  "faq.q2": "얼마나 써야 하나요?",
+  "faq.a2": "회수 기간에서 시작하세요. 장치 비용을 월 손실로 나눕니다. 12개월 이하면 대개 쉬운 사안이고, 36개월을 넘으면 심각도나 안전 논거가 필요합니다. 값싼 형상 장치가 대개 비싼 센서를 이깁니다.",
+  "faq.q3": "작업자가 장치를 싫어하면?",
+  "faq.a3": "그들이 무엇을 잃는지 찾으세요. 대개 동작 하나, 대기 하나, 거짓 경보 하나가 늘어납니다. 그것을 고치세요. 그렇지 않다면 저항이 옳고 설계가 틀린 것입니다.",
+  "rel.1": "<a href=\"/guides/standard-work.html\">표준작업</a> — 모든 개선의 기준선",
+  "rel.2": "<a href=\"/guides/fmea.html\">FMEA와 리스크 우선순위</a> — 고객보다 먼저 고장을 찾기",
+  "rel.3": "<a href=\"/guides/jidoka-andon.html\">자주화와 안돈</a> — 불량이 흘러가기 전에 라인을 세우기",
+  "pager.prev.t": "5S",
+  "pager.next.t": "카이젠"
+}
+</script>
+</body>
+</html>

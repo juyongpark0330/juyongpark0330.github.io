@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="light"
+      data-title-en="5 Whys: how to get past the first plausible answer — IE Field Kit"
+      data-title-kr="5Why: 그럴듯한 첫 답을 지나치는 법 — IE Field Kit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 Whys: how to get past the first plausible answer — IE Field Kit</title>
+<meta name="description" content="How to run a 5 Whys analysis that survives scrutiny: an evidence-backed chain, branching causes, the human-error dead end, and a test for whether you stopped at an actionable root cause." data-desc-kr="검증을 견디는 5Why 분석: 증거를 붙인 원인 사슬, 갈라지는 원인, 사람 탓이라는 막다른 길, 조치 가능한 근본원인에서 멈췄는지 확인하는 시험.">
+<meta name="theme-color" content="#0b1626">
+<meta name="google-adsense-account" content="ca-pub-4320194362581074">
+<link rel="canonical" href="https://juyongpark0330.github.io/guides/five-whys.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M9 23V9h3v14H9zm6 0V9h3l5 8V9h3v14h-3l-5-8v8h-3z' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IE Field Kit">
+<meta property="og:title" content="5 Whys: how to get past the first plausible answer">
+<meta property="og:description" content="How to run a 5 Whys analysis that survives scrutiny: an evidence-backed chain, branching causes, the human-error dead end, and a test for whether you stopped at an actionable root cause.">
+<meta property="og:url" content="https://juyongpark0330.github.io/guides/five-whys.html">
+<meta name="twitter:card" content="summary">
+<script>
+try{
+  var st=localStorage.getItem('iekit.theme.v1');
+  if(st==='dark'||(!st&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){
+    document.documentElement.dataset.theme='dark';
+  }
+}catch(e){}
+</script>
+<link rel="stylesheet" href="/assets/doc.css">
+<script src="/assets/doc.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4320194362581074" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "5 Whys: how to get past the first plausible answer",
+ "description": "How to run a 5 Whys analysis that survives scrutiny: an evidence-backed chain, branching causes, the human-error dead end, and a test for whether you stopped at an actionable root cause.",
+ "url": "https://juyongpark0330.github.io/guides/five-whys.html",
+ "inLanguage": [
+  "en",
+  "ko"
+ ],
+ "datePublished": "2026-12-11",
+ "dateModified": "2026-12-11",
+ "author": {
+  "@type": "Person",
+  "name": "@Marin78826",
+  "url": "https://www.youtube.com/@Marin78826"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "IE Field Kit",
+  "url": "https://juyongpark0330.github.io/"
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "IE Field Kit",
+  "url": "https://juyongpark0330.github.io/"
+ },
+ "about": [
+  "Five whys",
+  "Root cause analysis"
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does it have to be exactly five whys?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Stop when you reach a cause you can act on and that would prevent recurrence. Sometimes that is three links; sometimes the chain branches and you run two shorter chains."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What if the team cannot agree on the answer?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Treat the disagreement as a measurement request. Split the data by the competing hypotheses and check which one the evidence supports; a vote on causes is not evidence."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is 5 Whys enough for a complex problem?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For a complex problem with many variables, use it to generate hypotheses and then test them with data, stratification or a designed experiment. The chain structures the thinking; it does not replace the analysis."
+   }
+  }
+ ]
+}
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "IE Field Kit",
+   "item": "https://juyongpark0330.github.io/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Guides",
+   "item": "https://juyongpark0330.github.io/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "5 Whys: how to get past the first plausible answer",
+   "item": "https://juyongpark0330.github.io/guides/five-whys.html"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true">IE</span>
+      <span>
+        <span class="bname">IE Field Kit</span>
+        <span class="btag" data-i18n="brand.tag">Shop-floor calculators for industrial engineers</span>
+      </span>
+    </a>
+    <div class="tools">
+      <a class="ghost" href="/" data-i18n="nav.calc">Calculators</a>
+      <a class="ghost" href="/guides/" data-i18n="nav.guides" aria-current="page">Guides</a>
+      <a class="ghost" href="/games/" data-i18n="nav.games">Games</a>
+      <div class="seg" role="group" aria-label="Language" data-i18n-aria="lang.label">
+        <button class="langbtn on" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="langbtn" type="button" data-lang="kr" aria-pressed="false">한국어</button>
+      </div>
+      <button class="iconbtn" type="button" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article class="doc">
+<p class="crumb"><a href="/guides/" data-i18n="crumb.guides">Guides</a><span aria-hidden="true">/</span><span data-i18n="crumb.here">5 Whys</span></p>
+<span class="kicker" data-i18n="kicker">Method guide 22 · Problem solving</span>
+<h1 data-i18n="h1">5 Whys: how to get past the first plausible answer</h1>
+<p class="lede" data-i18n="lede">The method is not five questions. It is a chain of causes in which every link is checked against evidence and every link ends somewhere you can act.</p>
+<p class="meta-line">
+  <span data-i18n="meta.time">About 9 minutes to read</span>
+  <span data-i18n="meta.level">Level: 20 minutes with the team</span>
+  <span data-i18n="meta.updated">Updated 11 December 2026</span>
+</p>
+<div class="toc"><p class="tt" data-i18n="toc.t">On this page</p><ol>
+<li><a href="#what" data-i18n="toc.1">What the method actually does</a></li><li><a href="#example" data-i18n="toc.2">A chain with evidence</a></li><li><a href="#branch" data-i18n="toc.3">When the chain splits</a></li><li><a href="#mistakes" data-i18n="toc.4">Common mistakes</a></li><li><a href="#limits" data-i18n="toc.5">Where it stops working</a></li></ol></div>
+<h2 id="what" data-i18n="s1.h">1. What the method actually does</h2>
+<p data-i18n="s1.p1">A 5 Whys analysis walks backwards from an observed problem, asking why at each step, until it reaches a cause whose removal would prevent the problem from recurring. The number five is a habit, not a rule: some problems need three links, some need seven, and some need the chain to split.</p>
+<p data-i18n="s1.p2">The discipline that separates a real analysis from a conversation is a second column: evidence. Every answer must be something you checked — a record, a measurement, a physical inspection — not something you believe. A chain without evidence is a story that sounds like an analysis.</p>
+<div class="formula"><p data-i18n="s1.f1">Problem → Why 1 → Why 2 → Why 3 → … → root cause
+At each link: (a) is this true? (b) if removed, would the problem disappear?</p></div>
+<h2 id="example" data-i18n="s2.h">2. A chain with evidence</h2>
+<p data-i18n="s2.p1">A machining line stopped for 20 minutes. Here is the chain the team wrote, with what they checked at each step.</p>
+<div class="tablewrap"><table><thead><tr><th data-i18n="s2.t1.h0">Question</th><th data-i18n="s2.t1.h1">Answer</th><th data-i18n="s2.t1.h2">Evidence checked</th></tr></thead><tbody><tr><td class="num" data-i18n="s2.t1.r0.c0">Why did the line stop?</td><td class="num" data-i18n="s2.t1.r0.c1">The operator stopped it for an out-of-tolerance bore</td><td data-i18n="s2.t1.r0.c2">Andon log 14:32, first-off inspection sheet</td></tr><tr><td class="num" data-i18n="s2.t1.r1.c0">Why was the bore out of tolerance?</td><td class="num" data-i18n="s2.t1.r1.c1">The tool had worn past its limit</td><td data-i18n="s2.t1.r1.c2">Tool wear image, 0.04 mm oversize on 12 consecutive parts</td></tr><tr><td class="num" data-i18n="s2.t1.r2.c0">Why had it worn past the limit?</td><td class="num" data-i18n="s2.t1.r2.c1">The change interval is 900 parts, but this material ran harder than the one the interval was set on</td><td data-i18n="s2.t1.r2.c2">Tool-life log, 40% shorter life on this material lot</td></tr><tr><td class="num" data-i18n="s2.t1.r3.c0">Why is the interval fixed at 900?</td><td class="num" data-i18n="s2.t1.r3.c1">It was set from a trial on one material grade and never revised</td><td data-i18n="s2.t1.r3.c2">Setup sheet dated three years ago, no revision history</td></tr><tr><td class="num" data-i18n="s2.t1.r4.c0">Why was it never revised?</td><td class="num" data-i18n="s2.t1.r4.c1">Tool-life data has no owner and is not reviewed</td><td data-i18n="s2.t1.r4.c2">No review record; data kept in a notebook at the machine</td></tr></tbody></table></div>
+<p data-i18n="s2.p2">The root cause is not "the tool wore out". It is the absence of a review loop for tool-life data. That distinction decides the countermeasure: changing the interval fixes this incident, while assigning the data and a quarterly review prevents the class of incident.</p>
+<h2 id="branch" data-i18n="s3.h">3. When the chain splits</h2>
+<p data-i18n="s3.p1">Most real problems have more than one contributing cause. Forcing them into one chain produces a tidy diagram and a countermeasure that only half works. At any step, ask whether a second answer is also true; if so, start a branch and follow it to its own root.</p>
+<p data-i18n="s3.p2">Two branches are usually enough to act on. Three or more is a sign that the problem statement is too broad and should be split into separate analyses with their own metrics.</p>
+<div class="callout"><p class="ch" data-i18n="s3.ch1">The test before you stop</p><p data-i18n="s3.cp1">Ask three questions of your last link. Would removing it prevent recurrence? Can someone actually change it? Would the answer still be true next month? If any answer is no, the chain is not finished.</p></div>
+<h2 id="mistakes" data-i18n="s4.h">4. Common mistakes</h2>
+<ul><li data-i18n="s4.l1.i1">Ending at "operator error". The operator is part of the system; the useful question is why the system allowed the error to reach the product.</li><li data-i18n="s4.l1.i2">Writing the chain after the meeting, from memory. The evidence column collapses into plausible-sounding assertions.</li><li data-i18n="s4.l1.i3">Asking why five times about one incident and calling the last answer the root. A root cause explains a class of incidents, not one event.</li><li data-i18n="s4.l1.i4">Choosing a countermeasure that is another reminder, a poster or a training session when the cause is physical. Training is a weak control against a design that permits the error.</li><li data-i18n="s4.l1.i5">Skipping the check that the countermeasure worked. A 5 Whys that ends without a verification date is an opinion with a diagram.</li></ul>
+<h2 id="limits" data-i18n="s5.h">5. Where it stops working</h2>
+<p data-i18n="s5.p1">5 Whys stops working when the problem is a rate rather than an event. "Defects are 4% this month" has no single chain; it has a distribution of causes that must be stratified and tested. Use the chain for a specific incident, and use data to explain a rate. The second limitation is organizational: if the root cause sits in a department that is not in the room, the chain will conveniently stop one link earlier.</p>
+<h2 id="faq" data-i18n="faq.h">Questions that come up on the floor</h2>
+<h3 data-i18n="faq.q1">Does it have to be exactly five whys?</h3>
+<p data-i18n="faq.a1">No. Stop when you reach a cause you can act on and that would prevent recurrence. Sometimes that is three links; sometimes the chain branches and you run two shorter chains.</p>
+<h3 data-i18n="faq.q2">What if the team cannot agree on the answer?</h3>
+<p data-i18n="faq.a2">Treat the disagreement as a measurement request. Split the data by the competing hypotheses and check which one the evidence supports; a vote on causes is not evidence.</p>
+<h3 data-i18n="faq.q3">Is 5 Whys enough for a complex problem?</h3>
+<p data-i18n="faq.a3">For a complex problem with many variables, use it to generate hypotheses and then test them with data, stratification or a designed experiment. The chain structures the thinking; it does not replace the analysis.</p>
+<h2 id="related" data-i18n="rel.h">Related guides</h2>
+<ul class="rel"><li data-i18n="rel.1"><a href="/guides/a3-problem-solving.html">A3 problem solving</a> — one page that forces clear thinking</li><li data-i18n="rel.2"><a href="/guides/dmaic.html">DMAIC</a> — a project structure that survives review</li><li data-i18n="rel.3"><a href="/guides/gemba-walk.html">Gemba walk</a> — go and see, with a question</li></ul>
+<div class="cta"><div><p class="ct" data-i18n="cta.t">Measure the loss before you fix it</p><p class="cs" data-i18n="cta.s">A root cause is worth finding when the loss is big enough. Put the shift data in and size it.</p></div><a href="/#oee" data-i18n="cta.a">Open the OEE calculator →</a></div>
+<nav class="pager" aria-label="Guides">
+<a href="/guides/dmaic.html"><span class="pl" data-i18n="pager.prev">Previous</span><span class="pt" data-i18n="pager.prev.t">DMAIC</span></a>
+<a href="/guides/a3-problem-solving.html"><span class="pl" data-i18n="pager.next">Next</span><span class="pt" data-i18n="pager.next.t">A3 problem solving</span></a>
+</nav>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <div class="bname">IE Field Kit</div>
+      <p data-i18n="foot.note">No account, no tracking. Every calculation runs in your browser and saved results stay on your device.</p>
+    </div>
+    <nav class="foot-links" aria-label="Site information">
+      <a href="/" data-i18n="nav.calc">Calculators</a>
+      <a href="/guides/" data-i18n="foot.guides">Guides</a>
+      <a href="/about.html" data-i18n="foot.about">About</a>
+      <a href="/privacy.html" data-i18n="foot.privacy">Privacy Policy</a>
+      <a href="/contact.html" data-i18n="foot.contact">Contact</a>
+      <a href="/games/" data-i18n="foot.games">Games</a>
+      <a href="/chajazak/" data-i18n="foot.chajazak">Chajazak app</a>
+      <a href="https://www.youtube.com/@Marin78826" target="_blank" rel="noopener">YouTube · @Marin78826</a>
+    </nav>
+    <p class="copy" data-i18n="foot.rights">© 2026 IE Field Kit · Built by an industrial engineer · Content and videos © @Marin78826</p>
+  </div>
+</footer>
+
+<script type="application/json" id="i18n-kr">
+{
+  "brand.tag": "산업공학 엔지니어를 위한 현장 계산기",
+  "nav.calc": "계산기",
+  "nav.guides": "가이드",
+  "nav.games": "게임",
+  "lang.label": "언어",
+  "foot.note": "회원가입도 추적도 없습니다. 계산은 브라우저 안에서만 이루어지고 저장한 결과는 이 기기에 남습니다.",
+  "foot.guides": "가이드",
+  "foot.about": "소개",
+  "foot.privacy": "개인정보 처리방침",
+  "foot.contact": "문의",
+  "foot.games": "게임",
+  "foot.chajazak": "차자작 앱",
+  "foot.rights": "© 2026 IE Field Kit · 현장에서 쓴 도구 · 콘텐츠 © @Marin78826",
+  "crumb.guides": "가이드",
+  "crumb.here": "5Why",
+  "kicker": "방법론 가이드 22 · 문제해결",
+  "h1": "5Why: 그럴듯한 첫 답을 지나치는 법",
+  "lede": "이 방법은 질문 다섯 개가 아닙니다. 모든 연결이 증거로 확인되고, 마지막 연결이 조치할 수 있는 곳에서 끝나는 원인의 사슬입니다.",
+  "meta.time": "약 9분",
+  "meta.level": "수준: 팀과 20분",
+  "meta.updated": "2026년 12월 11일 갱신",
+  "toc.t": "이 페이지에서",
+  "rel.h": "관련 가이드",
+  "pager.prev": "이전 가이드",
+  "pager.next": "다음 가이드",
+  "cta.t": "고치기 전에 로스를 재세요",
+  "cta.s": "로스가 충분히 클 때 근본원인을 찾을 값어치가 있습니다. 교대조 데이터를 넣어 크기를 재 보세요.",
+  "cta.a": "OEE 계산기 열기 →",
+  "s1.h": "1. 이 방법이 실제로 하는 일",
+  "s1.p1": "5Why 분석은 관찰된 문제에서 거꾸로 걸어가며 매 단계 왜를 물어, 제거하면 문제의 재발을 막을 수 있는 원인에 도달합니다. 다섯이라는 숫자는 규칙이 아니라 습관입니다. 어떤 문제는 세 연결이면 되고, 어떤 것은 일곱이 필요하고, 어떤 것은 사슬이 갈라져야 합니다.",
+  "s1.p2": "진짜 분석과 대화를 가르는 규율은 두 번째 열, 증거입니다. 모든 답은 확인한 것이어야 합니다. 기록, 측정, 실물 확인. 믿는 것이 아니라 확인한 것. 증거 없는 사슬은 분석처럼 들리는 이야기입니다.",
+  "s1.f1": "문제 → 왜 1 → 왜 2 → 왜 3 → … → 근본원인\n각 연결에서: (a) 이것이 사실인가? (b) 이것을 없애면 문제가 사라지는가?",
+  "s2.h": "2. 증거를 붙인 사슬",
+  "s2.p1": "가공 라인이 20분 멈췄습니다. 팀이 적은 사슬과 각 단계에서 확인한 것입니다.",
+  "s2.t1.h0": "질문",
+  "s2.t1.h1": "답",
+  "s2.t1.h2": "확인한 증거",
+  "s2.t1.r0.c0": "라인이 왜 멈췄나?",
+  "s2.t1.r0.c1": "작업자가 보어 치수 이탈로 정지",
+  "s2.t1.r0.c2": "안돈 기록 14:32, 초물 검사표",
+  "s2.t1.r1.c0": "보어가 왜 규격을 벗어났나?",
+  "s2.t1.r1.c1": "공구가 한계를 넘어 마모",
+  "s2.t1.r1.c2": "공구 마모 사진, 연속 12개 0.04mm 과대",
+  "s2.t1.r2.c0": "왜 한계를 넘도록 마모됐나?",
+  "s2.t1.r2.c1": "교체 주기는 900개인데 이 자재가 주기 설정 당시 자재보다 단단했음",
+  "s2.t1.r2.c2": "공구 수명 기록, 이 자재 로트에서 수명 40% 짧음",
+  "s2.t1.r3.c0": "주기가 왜 900개로 고정인가?",
+  "s2.t1.r3.c1": "한 자재 등급 시험으로 정해진 뒤 개정된 적 없음",
+  "s2.t1.r3.c2": "3년 전 설정표, 개정 이력 없음",
+  "s2.t1.r4.c0": "왜 개정된 적이 없나?",
+  "s2.t1.r4.c1": "공구 수명 데이터에 담당자가 없고 검토되지 않음",
+  "s2.t1.r4.c2": "검토 기록 없음, 데이터는 설비 옆 노트",
+  "s2.p2": "근본원인은 “공구가 마모됐다”가 아닙니다. 공구 수명 데이터의 검토 순환이 없다는 것입니다. 이 구분이 대책을 정합니다. 주기를 바꾸면 이번 사건이 해결되고, 데이터 담당자와 분기 검토를 정하면 같은 부류의 사건이 막힙니다.",
+  "s3.h": "3. 사슬이 갈라질 때",
+  "s3.p1": "실제 문제는 대개 기여 원인이 둘 이상입니다. 하나의 사슬로 밀어 넣으면 깔끔한 그림과 절반만 듣는 대책이 나옵니다. 어느 단계에서든 두 번째 답도 사실인지 물으세요. 그렇다면 가지를 만들어 그 나름의 뿌리까지 따라가세요.",
+  "s3.p2": "대개 가지 둘이면 조치할 수 있습니다. 셋 이상이면 문제 정의가 너무 넓다는 신호이므로 각자의 지표를 가진 별도 분석으로 나누어야 합니다.",
+  "s3.ch1": "멈추기 전의 시험",
+  "s3.cp1": "마지막 연결에 세 가지를 물으세요. 그것을 없애면 재발이 막히는가? 실제로 누군가 바꿀 수 있는가? 다음 달에도 그 답이 사실인가? 하나라도 아니면 사슬은 끝나지 않은 것입니다.",
+  "s4.h": "4. 흔한 실수",
+  "s4.l1.i1": "“작업자 실수”에서 끝내기. 작업자도 시스템의 일부입니다. 쓸모 있는 질문은 왜 시스템이 그 실수를 제품까지 허용했는가입니다.",
+  "s4.l1.i2": "회의가 끝난 뒤 기억으로 사슬 쓰기. 증거 열이 그럴듯한 주장으로 무너집니다.",
+  "s4.l1.i3": "한 사건에 왜를 다섯 번 물어 마지막 답을 근본원인이라 부르기. 근본원인은 한 사건이 아니라 사건의 부류를 설명합니다.",
+  "s4.l1.i4": "원인이 물리적인데 대책을 또 하나의 당부, 포스터, 교육으로 고르기. 실수를 허용하는 설계에 교육은 약한 관리입니다.",
+  "s4.l1.i5": "대책이 효과가 있었는지 확인을 건너뛰기. 확인 날짜 없이 끝나는 5Why는 그림이 붙은 의견입니다.",
+  "s5.h": "5. 쓸모가 끝나는 지점",
+  "s5.p1": "5Why는 문제가 사건이 아니라 비율일 때 쓸모가 끝납니다. “이번 달 불량이 4%”에는 하나의 사슬이 없고, 층별해 검정해야 할 원인의 분포가 있습니다. 사슬은 특정 사건에 쓰고, 비율을 설명할 때는 데이터를 쓰세요. 두 번째 한계는 조직적입니다. 근본원인이 방에 없는 부서에 있으면 사슬은 편리하게 한 연결 앞에서 멈춥니다.",
+  "toc.1": "이 방법이 실제로 하는 일",
+  "toc.2": "증거를 붙인 사슬",
+  "toc.3": "사슬이 갈라질 때",
+  "toc.4": "흔한 실수",
+  "toc.5": "쓸모가 끝나는 지점",
+  "faq.h": "현장에서 자주 나오는 질문",
+  "faq.q1": "꼭 다섯 번이어야 하나요?",
+  "faq.a1": "아니요. 조치할 수 있고 재발을 막을 원인에 닿으면 멈추세요. 세 연결일 때도 있고, 사슬이 갈라져 짧은 사슬 둘을 돌릴 때도 있습니다.",
+  "faq.q2": "팀이 답에 합의하지 못하면?",
+  "faq.a2": "이견을 측정 요청으로 바꾸세요. 경쟁 가설별로 데이터를 층별해 어느 쪽을 증거가 지지하는지 확인합니다. 원인에 대한 투표는 증거가 아닙니다.",
+  "faq.q3": "복잡한 문제에도 5Why로 충분한가요?",
+  "faq.a3": "변수가 많은 복잡한 문제에서는 가설을 만드는 데 쓰고, 데이터·층별·실험계획으로 검정하세요. 사슬은 사고를 구조화할 뿐 분석을 대신하지 않습니다.",
+  "rel.1": "<a href=\"/guides/a3-problem-solving.html\">A3 문제해결</a> — 생각을 정리하게 만드는 한 장",
+  "rel.2": "<a href=\"/guides/dmaic.html\">DMAIC</a> — 검토를 견디는 프로젝트 구조",
+  "rel.3": "<a href=\"/guides/gemba-walk.html\">겐바 워크</a> — 질문을 들고 가서 보기",
+  "pager.prev.t": "DMAIC",
+  "pager.next.t": "A3 문제해결"
+}
+</script>
+</body>
+</html>
